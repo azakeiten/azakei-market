@@ -6356,6 +6356,48 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .rcy-3r{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.rcy-3r>b{font-size:12.5px}
 .rcy-3r>div{display:flex;gap:8px;align-items:center;font-size:12px;line-height:1.45}.rcy-3r i{font-style:normal;font-size:20px}.rcy-3r span b{color:#7cf29a}
 @media (prefers-reduced-motion:reduce){.rcy-ln *,.rcy-score{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🥪 サンドイッチ工房 */
+.sdw{display:flex;flex-direction:column;gap:10px}.sdw>*{flex:none}
+.sdw-sand{position:relative;width:110px;height:64px}.sdw-sand i{position:absolute;left:50%;bottom:calc(var(--i) * 11px);transform:translateX(-50%);display:block;animation:sdwDrop .25s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes sdwDrop{from{transform:translate(-50%,-24px);opacity:0}to{transform:translateX(-50%);opacity:1}}
+.sdw-sand .bot{width:104px;height:14px;border-radius:4px 4px 8px 8px;background:linear-gradient(180deg,#f6d79a,#d8a050);box-shadow:inset 0 -3px 0 #b8803a}
+.sdw-sand .ham{width:108px;height:9px;border-radius:6px;background:linear-gradient(180deg,#ffb0b8,#e87a8a)}
+.sdw-sand .let{width:112px;height:10px;border-radius:50%;background:radial-gradient(circle at 10% 50%,#8ad85a 30%,transparent 32%) 0 0/14px 10px,#6ac84a}
+.sdw-sand .top{width:104px;height:22px;border-radius:40px 40px 6px 6px;background:linear-gradient(180deg,#e8a850,#f6d79a);box-shadow:inset 0 3px 0 #ffe8b8}
+.sdw-hero{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgb(255 200 120 / .2),var(--panel2))}.sdw-hero>div:last-child{display:flex;flex-direction:column;gap:3px}.sdw-hero b{font-size:15px}.sdw-hero small{font-size:11.5px;font-weight:700;line-height:1.5;opacity:.85}
+.sdw-how{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.sdw-how>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5;font-weight:700}.sdw-how i{font-style:normal;font-size:18px}.sdw-how b{color:var(--gold)}
+.sdw-cd{display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 0;border-radius:16px;background:var(--panel2)}.sdw-cd b{font:400 72px var(--display,sans-serif);color:var(--gold);min-height:80px}.sdw-cd b.go{animation:fxrPop .5s both}.sdw-cd small{font-weight:900}
+.sdw-hud{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--panel2);font-weight:800}.sdw-hud b{font:900 20px "Courier New",monospace;color:var(--gold)}
+.sdw-tb{flex:1;height:10px;border-radius:99px;background:rgb(255 255 255 / .08);overflow:hidden}.sdw-tb i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#ff8c5a,#ffc83a);transition:width .1s linear}
+.sdw-desk{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px 10px;border-radius:16px;background:linear-gradient(180deg,#5a3a2a,#3a2418);box-shadow:inset 0 0 0 2px #7a5a3a}
+.sdw-stack{position:relative;display:grid;place-items:end center;height:84px;width:100%}
+.sdw-cool{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:4px 10px;border-radius:99px;background:#1a1a22;color:#ffd84a;font-size:11.5px;font-weight:900;white-space:nowrap;animation:sdwBlink .5s ease-in-out infinite alternate}
+@keyframes sdwBlink{to{opacity:.5}}
+.sdw-plate{min-height:24px;font-size:18px;letter-spacing:-4px;text-align:center}.sdw-plate.big{min-height:30px;font-size:22px;padding:6px;border-radius:12px;background:rgb(255 255 255 / .05)}
+.sdw-sts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sdw-st{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 2px;border:0;border-radius:14px;background:var(--panel2);box-shadow:inset 0 0 0 2px var(--line);color:inherit;cursor:pointer;transition:transform .08s}
+.sdw-st:active{transform:scale(.93)}.sdw-st span{font-size:28px}.sdw-st b{font-size:12px}.sdw-st:disabled{opacity:.45}
+.sdw-st.nx{box-shadow:inset 0 0 0 3px var(--gold),0 0 14px rgb(255 200 58 / .4);animation:sdwGlow .8s ease-in-out infinite alternate}@keyframes sdwGlow{to{box-shadow:inset 0 0 0 3px var(--gold),0 0 4px rgb(255 200 58 / .2)}}
+.sdw-st.ng{animation:rcyShake .35s both}
+.sdw-mid{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border-radius:14px;background:var(--panel2);text-align:center}.sdw-mid span{font-size:20px;letter-spacing:-3px}.sdw-mid p{margin:0;font-size:12.5px;font-weight:700;line-height:1.6}
+.sdw-line{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:12px 6px;border-radius:16px;background:linear-gradient(180deg,#2a3a4a,#1a2430);box-shadow:inset 0 0 0 2px #3a4a5a}
+.sdw-line.pv{background:var(--panel2);box-shadow:none}
+.sdw-wk{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:52px}.sdw-wk span{display:grid;place-items:center;width:44px;height:44px;font-size:28px;border-radius:50%;background:rgb(255 255 255 / .08)}.sdw-wk small{font-size:9.5px;font-weight:900;white-space:nowrap}
+.sdw-wk.me span{background:rgb(255 200 58 / .25);box-shadow:0 0 0 2.5px var(--gold)}.sdw-wk.w span{animation:sdwWork .3s both}@keyframes sdwWork{50%{transform:translateY(-5px) rotate(-8deg)}}
+.sdw-ar{font-style:normal;opacity:.5}
+.sdw-buf{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:2px;width:22px;height:44px;padding:2px;border-radius:6px;background:rgb(0 0 0 / .3)}.sdw-buf i{display:block;width:16px;height:10px;border-radius:3px;background:linear-gradient(180deg,#f6d79a,#d8a050)}
+.sdw-buf.full{box-shadow:0 0 0 2px #ff5a5a;animation:sdwBlink .4s ease-in-out infinite alternate}
+.sdw-me{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px;border:0;border-radius:20px;color:#2a1a0a;background:linear-gradient(180deg,#ffd84a,#ffa83a);box-shadow:0 6px 0 #c8782a;cursor:pointer;transition:transform .06s}
+.sdw-me:active{transform:translateY(4px);box-shadow:0 2px 0 #c8782a}.sdw-me span{font-size:40px;line-height:1}.sdw-me b{font-size:17px}.sdw-me small{font-size:11px;font-weight:800;opacity:.75}.sdw-me.ng{animation:rcyShake .3s both}
+.sdw-cmp{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.sdw-cmp>small{font-size:11px;opacity:.7;text-align:right}
+.sdw-cmp .r{display:grid;grid-template-columns:1fr 54px;gap:2px 8px;align-items:center;font-size:12px;font-weight:800;animation:sgIn .3s var(--d) both}.sdw-cmp .r>span{grid-column:1/3}
+.sdw-cmp .r>i{height:16px;border-radius:99px;background:rgb(255 255 255 / .08);overflow:hidden}.sdw-cmp em{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4fa8ff,#8ac8ff);animation:skdW 1.2s calc(var(--d) + .3s) cubic-bezier(.3,.7,.4,1) forwards}.sdw-cmp em.g{background:linear-gradient(90deg,#ffc83a,#ff8c5a)}
+.sdw-cmp .r>b{text-align:right;font-family:"Courier New",monospace;font-size:14px}
+.sdw-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.sdw-why>b{font-size:13px}
+.sdw-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5}.sdw-why i{font-style:normal;font-size:18px}.sdw-why .bn{padding:6px 8px;border-radius:10px;background:rgb(255 90 90 / .12)}.sdw-why .bn b{color:#ff9a9a}.sdw-why span b{color:var(--gold)}
+.sdw-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif;animation:sgIn .4s both}
+.sdw-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.sdw-pin b{font-size:17px}.sdw-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}.sdw-pin p b{font-size:13px;color:#a03a2a}
+@media (prefers-reduced-motion:reduce){.sdw-cmp *,.sdw-pin{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -10740,6 +10782,84 @@ function rcyBody(){ const X=RCX||(RCX=rcyNew(todayKey()*37+11,true)), V=rcyS();
 AST.push({n:'リサイクル工場',ic:'♻️',c:'#2a9a6a',a:'#eafff4',h:150,f:()=>rcyOpen(),b:()=>rcyS().day===todayKey()?0:'!'});
 try{ SMAP_G[0].shops.push('リサイクル工場'); }catch(e){}
 try{ const C={id:'3r',ic:'♻️',n:'3R（スリーアール）',d:'リデュース（へらす）→ リユース（くり返し使う）→ リサイクル（資源にもどす）。きれいに分けた資源は 材料として 取り引きされる',shop:'リサイクル工場',fn:'rcyFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- 🥪 サンドイッチ工房：ひとりで全部つくる（道具のもちかえ時間あり）vs 4人で分業ライン（あなたは ハム係）を 15秒ずつ。
+   1人あたりの数をくらべて「分業」と「ボトルネック（つまるところ）」を体感。アダム・スミスのピン工場（『国富論』1776年）は実際の話 ---- */
+const SDW_ST=[{k:0,ic:'🍞',n:'パン'},{k:1,ic:'🍖',n:'ハム'},{k:2,ic:'🥬',n:'レタス'},{k:3,ic:'✋',n:'とじる'}];
+const SDW_SEC=15, SDW_SW=500, SDW_AUTO=450;
+let SDX=null, SDT=0;
+function sdwS(){ const P=S.prof; if(!P.sdw) P.sdw={day:0,n:0,best:0}; return P.sdw; }
+function sdwNew(daily){ return {ph:'intro', solo:0, line:0, step:0, last:-1, cool:0, b:[0,0,0], jam:0, starve:0, t0:0, daily}; }
+function sdwOpen(){ SDX=sdwNew(true); openSheet('sdw'); sfx('open'); }
+function sdwStop(){ if(SDT){ clearInterval(SDT); SDT=0; } }
+function sdwGo(mode){ const X=SDX; sdwStop(); X.ph=mode+'Ready'; renderSheet(); let c=3; const el=()=>document.getElementById('sdwCd');
+  const tick=()=>{ if(S.sheet!=='sdw'||X.ph!==mode+'Ready') return; if(c>0){ const e=el(); if(e){ e.textContent=c; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); } sfx('click'); c--; setTimeout(tick,650); } else { X.ph=mode; X.t0=Date.now(); sfx('select'); renderSheet(); SDT=setInterval(()=>sdwTick(mode),100); } };
+  setTimeout(tick,200); }
+function sdwTick(mode){ const X=SDX; if(S.sheet!=='sdw'||X.ph!==mode){ sdwStop(); return; } const el=Date.now()-X.t0, left=Math.max(0,SDW_SEC*1000-el), bar=document.getElementById('sdwT');
+  if(bar) bar.style.width=(left/(SDW_SEC*10))+'%'; const tx=document.getElementById('sdwTx'); if(tx) tx.textContent=Math.ceil(left/1000);
+  if(mode==='line'){ const now=Date.now(); X.auto=X.auto||[0,0,0];
+    if(now-X.auto[0]>=SDW_AUTO){ if(X.b[0]<3){ X.b[0]++; X.auto[0]=now; sdwPing(0); } else X.jam+=.1; }
+    if(X.b[0]===0) X.starve+=0;
+    if(now-X.auto[1]>=SDW_AUTO && X.b[1]>0 && X.b[2]<3){ X.b[1]--; X.b[2]++; X.auto[1]=now; sdwPing(2); }
+    if(now-X.auto[2]>=SDW_AUTO && X.b[2]>0){ X.b[2]--; X.line++; X.auto[2]=now; sdwPing(3); }
+    if(X.b[1]===0 && X.b[2]===0 && now-X.auto[2]>SDW_AUTO) X.starve+=.1;
+    sdwLineDom(); }
+  if(left<=0){ sdwStop(); X.ph=mode+'End'; sfx('slam'); haptic(15); renderSheet(); } }
+function sdwPing(i){ const e=document.querySelector('.sdw-wk[data-i="'+i+'"]'); if(!e) return; e.classList.remove('w'); void e.offsetWidth; e.classList.add('w'); }
+function sdwLayers(n){ const L=['bot','ham','let','top']; return `<div class="sdw-sand">${L.slice(0,n).map((c,i)=>`<i class="${c}" style="--i:${i}"></i>`).join('')}</div>`; }
+function sdwSolo(k){ const X=SDX; if(X.ph!=='solo'||X.cool) return; if(k!==X.step){ const b=document.querySelector('.sdw-st[data-k="'+k+'"]'); if(b){ b.classList.remove('ng'); void b.offsetWidth; b.classList.add('ng'); } haptic(20); return; }
+  const apply=()=>{ X.cool=0; X.last=k; X.step++; sfx('coin'); haptic(5); if(X.step>=4){ X.solo++; X.step=0; sfx('select'); const p=document.getElementById('sdwPlate'); if(p){ p.textContent='🥪'.repeat(Math.min(X.solo,12)); } } sdwSoloDom(); };
+  if(X.last!==-1 && X.last!==k){ X.cool=1; sdwSoloDom(); setTimeout(()=>{ if(X.ph==='solo') apply(); },SDW_SW); } else apply(); }
+function sdwSoloDom(){ const X=SDX, st=document.getElementById('sdwStack'); if(st) st.innerHTML=sdwLayers(X.step)+(X.cool?'<span class="sdw-cool">🔧 道具を もちかえ中…</span>':'');
+  document.querySelectorAll('.sdw-st').forEach(b=>{ b.classList.toggle('nx',+b.dataset.k===X.step&&!X.cool); b.disabled=!!X.cool; });
+  const n=document.getElementById('sdwN'); if(n) n.textContent=X.solo; }
+function sdwHam(){ const X=SDX; if(X.ph!=='line') return; if(X.b[0]===0){ const e=document.querySelector('.sdw-me'); if(e){ e.classList.remove('ng'); void e.offsetWidth; e.classList.add('ng'); } return; }
+  if(X.b[1]>=3){ haptic(20); return; } X.b[0]--; X.b[1]++; sfx('coin'); haptic(4); sdwPing(1); sdwLineDom(); }
+function sdwLineDom(){ const X=SDX; for(let i=0;i<3;i++){ const e=document.getElementById('sdwB'+i); if(e){ e.innerHTML='<i></i>'.repeat(X.b[i]); e.classList.toggle('full',X.b[i]>=3); } }
+  const n=document.getElementById('sdwN'); if(n) n.textContent=X.line; const p=document.getElementById('sdwPlate'); if(p) p.textContent='🥪'.repeat(Math.min(X.line,14)); }
+function sdwFin(){ const X=SDX, V=sdwS(); X.ph='result'; V.n=(V.n||0)+1; V.best=Math.max(V.best||0,X.line);
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('🥪 工房おつかれさま！ 🪙+10'),400); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function sdwBody(){ const X=SDX||(SDX=sdwNew(true)), V=sdwS();
+  const hd=`<span class="label">🥪 WORKSHOP · サンドイッチ工房</span>`;
+  const timer=`<div class="sdw-hud"><div class="sdw-tb"><i id="sdwT"></i></div><span>⏱ <b id="sdwTx">${SDW_SEC}</b></span><span>🥪 <b id="sdwN">0</b></span></div>`;
+  if(X.ph==='intro') return `<div class="sdw">${hd}<h3 class="ttl">サンドイッチ工房</h3>
+    <div class="sdw-hero">${sdwLayers(4)}<div><b>注文が いっぱい！</b><small>15秒で いくつ つくれる？<br>ひとりで つくる → 4人で 分けて つくる をくらべよう</small></div></div>
+    <div class="sdw-how"><div><i>1️⃣</i><span><b>ひとりで</b>：パン→ハム→レタス→とじる を じゅんばんに タップ。ちがう作業に うつるたび <b>道具の もちかえ</b>（0.5秒）</span></div>
+      <div><i>2️⃣</i><span><b>4人で 分業</b>：あなたは <b>ハム係</b>。パンが とどいたら ハムを のせてね</span></div></div>
+    <button class="btn gold big" style="width:100%" onclick="sdwGo('solo')">1️⃣ ひとりで つくる ▶</button>
+    <p class="note">${V.best?'分業ラインの ベスト '+V.best+'こ・':''}${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`;
+  if(X.ph==='soloReady'||X.ph==='lineReady') return `<div class="sdw">${hd}<h3 class="ttl">${X.ph==='soloReady'?'1️⃣ ひとりで つくる':'2️⃣ 4人で 分業'}</h3><div class="sdw-cd"><b id="sdwCd"></b><small>${X.ph==='soloReady'?'じゅんばんに タップ！':'パンが来たら 🍖 を タップ！'}</small></div></div>`;
+  if(X.ph==='solo') return `<div class="sdw">${hd}${timer}
+    <div class="sdw-desk"><div class="sdw-stack" id="sdwStack">${sdwLayers(0)}</div><div class="sdw-plate" id="sdwPlate"></div></div>
+    <div class="sdw-sts">${SDW_ST.map(t=>`<button class="sdw-st${t.k===0?' nx':''}" data-k="${t.k}" onclick="sdwSolo(${t.k})"><span>${t.ic}</span><b>${t.n}</b></button>`).join('')}</div>
+    <p class="note" style="text-align:center">光っている作業を タップ</p></div>`;
+  if(X.ph==='soloEnd') return `<div class="sdw">${hd}<h3 class="ttl">ひとりで：${X.solo}こ</h3>
+    <div class="sdw-mid"><span>${'🥪'.repeat(Math.max(1,Math.min(X.solo,12)))}</span><p>作業を かえるたびに、道具の もちかえで 時間が かかったね。<br>こんどは 4人で 作業を 分けてみよう</p></div>
+    <div class="sdw-line pv">${['🐻','🙋','🐰','🐼'].map((w,i)=>`<div class="sdw-wk${i===1?' me':''}"><span>${w}</span><small>${SDW_ST[i].ic}${SDW_ST[i].n}</small></div>`).join('<i class="sdw-ar">→</i>')}</div>
+    <button class="btn gold big" style="width:100%" onclick="sdwGo('line')">2️⃣ 4人で 分業する ▶</button></div>`;
+  if(X.ph==='line') return `<div class="sdw">${hd}${timer}
+    <div class="sdw-line">${['🐻','🙋','🐰','🐼'].map((w,i)=>`<div class="sdw-wk${i===1?' me':''}" data-i="${i}"><span>${w}</span><small>${SDW_ST[i].ic}${i===1?'あなた':SDW_ST[i].n}</small></div>${i<3?`<div class="sdw-buf" id="sdwB${i}"></div>`:''}`).join('')}</div>
+    <div class="sdw-plate big" id="sdwPlate"></div>
+    <button class="sdw-me" onclick="sdwHam()"><span>🍖</span><b>ハムを のせる！</b><small>パンが とどいたら タップ</small></button></div>`;
+  if(X.ph==='lineEnd'){ const pp=X.line/4, mx=Math.max(X.solo,pp,1), jam=Math.round(X.jam), st=Math.round(X.starve);
+    return `<div class="sdw">${hd}<h3 class="ttl">けっか くらべ</h3>
+      <div class="sdw-cmp"><div class="r" style="--d:0s"><span>🙋 ひとりで（1人）</span><i><em style="--w:${X.solo/mx*100}%"></em></i><b>${X.solo}こ</b></div>
+        <div class="r" style="--d:.3s"><span>👥 分業（4人で ${X.line}こ）</span><i><em class="g" style="--w:${pp/mx*100}%"></em></i><b>${pp.toFixed(1)}こ</b></div><small>1人あたりに すると…</small></div>
+      <div class="sdw-why"><b>${pp>X.solo?'🎉 分業のほうが 1人あたり たくさん つくれた！':pp>=X.solo-.5?'🤔 こんかいは ひとりと あまり かわらなかった…':'🤔 こんかいは ひとりのほうが 多かった… どこかで つまったかも？'}</b>
+        <div><i>🔧</i><span>もちかえが ない → 同じ作業を つづけられる</span></div><div><i>⚡</i><span>なれた作業は 速くなる（なかまは 0.45秒で 1つ）</span></div>
+        ${jam>=2?`<div class="bn"><i>🚧</i><span><b>あなたの ハム係で ${jam}秒 つまっていた！</b> 1か所が おそいと、ライン全体が おそくなる（ボトルネック）</span></div>`:`<div><i>👍</i><span>あなたの ところは ほとんど つまらなかった。ラインが スムーズに 流れたよ</span></div>`}</div>
+      <button class="btn gold big" style="width:100%" onclick="sdwFin()">📜 ふりかえる ›</button></div>`; }
+  return `<div class="sdw">${hd}<h3 class="ttl">分業のひみつ</h3>
+    <div class="sdw-pin"><small>📜 本物の話</small><b>アダム・スミスの ピン工場</b><p>1776年の本『国富論』に、ピン（針）づくりの話がある。ひとりで 全部つくると 1日に20本も つくれない。でも 作業を 分けた <b>10人の工場では 1日 4万8000本以上</b>（1人あたり 4800本）つくれた、と書かれているよ</p></div>
+    <div class="sdw-why"><b>分業すると…</b>
+      <div><i>🔄</i><span>みんな ひとつの物しか つくらないから、ほかの物は <b>交換</b>して 手に入れる → お金が 大活やく</span></div>
+      <div><i>⚠️</i><span>でも 同じ作業ばかりで あきることも。1か所が 止まると 全部 止まることも</span></div></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> パン屋さん、農家さん、トラックの運転手さん… まちの みんなが <span class="fk-em">それぞれの とくいを 分けあって</span> はたらいているから、わたしたちは いろんな物を 買えるんだね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="SDX=sdwNew(false);sfx('deal');renderSheet()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">ゲームの 速さは おはなしの数字。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'サンドイッチ工房',ic:'🥪',c:'#c8783a',a:'#fff4e8',h:30,f:()=>sdwOpen(),b:()=>sdwS().day===todayKey()?0:'!'});
+try{ SMAP_G[0].shops.push('サンドイッチ工房'); }catch(e){}
+try{ const C={id:'div',ic:'🥪',n:'分業',d:'作業を分けると、もちかえがなく なれて速くなるので たくさんつくれる。1か所が おそいと 全体が おそくなる（ボトルネック）',shop:'サンドイッチ工房',fn:'sdwFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -12024,6 +12144,7 @@ function renderSheet(){
   else if(k==='fxr') body=fxrBody();
   else if(k==='csl') body=cslBody();
   else if(k==='rcy') body=rcyBody();
+  else if(k==='sdw') body=sdwBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
