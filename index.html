@@ -6429,6 +6429,50 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .adt-chk{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.adt-chk>b{font-size:13px}.adt-chk>div{display:flex;gap:8px;align-items:center;font-size:12px;line-height:1.45}.adt-chk i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ff3a6a;font:900 11px sans-serif;font-style:normal;color:#fff}.adt-chk span b{color:#ff9ab8}
 .adt-fact{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:rgb(255 255 255 / .05);font-size:12px;line-height:1.6}.adt-fact b{font-size:13px}.adt-fact span b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.adt *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* ☕ はじめてのカフェ */
+.cfe{display:flex;flex-direction:column;gap:10px}.cfe>*{flex:none}
+.cfe-front{position:relative;height:96px;border-radius:14px;background:linear-gradient(180deg,#bfe4ff 0 55%,#c8a27a 55%);overflow:hidden}
+.cfe-front .aw,.cfe-scene .aw{position:absolute;left:12%;right:12%;top:18px;height:22px;background:repeating-linear-gradient(90deg,#e8434a 0 18px,#fff 18px 36px);border-radius:4px 4px 12px 12px;box-shadow:0 4px 0 rgb(0 0 0 / .15)}
+.cfe-front .sg{position:absolute;left:50%;top:44px;transform:translateX(-50%);padding:2px 10px;border-radius:6px;background:#3a2418;color:#ffe8c0;font:900 11px var(--body,sans-serif);letter-spacing:1px;white-space:nowrap}
+.cfe-front .dr{position:absolute;left:30%;bottom:2px;font-size:30px}.cfe-front .wd{position:absolute;right:28%;bottom:8px;font-size:24px;padding:2px 8px;border-radius:6px;background:rgb(255 255 255 / .6)}
+.cfe-q{display:flex;flex-direction:column;gap:6px}.cfe-q>b{font-size:13px}.cfe-q>small{font-size:11px;opacity:.7}
+.cfe-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cfe-op{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;border:0;border-radius:14px;background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--line);color:inherit;cursor:pointer;text-align:center}
+.cfe-op span{font-size:26px}.cfe-op b{font-size:13px}.cfe-op small{font-size:10px;font-weight:900;color:#ffb38a}.cfe-op em{font-style:normal;font-size:9.5px;font-weight:700;opacity:.75;line-height:1.35}
+.cfe-op.on{box-shadow:inset 0 0 0 2.5px var(--gold);background:linear-gradient(180deg,rgb(255 200 58 / .16),var(--panel2))}
+.cfe-seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--panel2)}.cfe-seg button{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 2px;border:0;border-radius:10px;background:none;color:inherit;font-weight:900;font-size:14px;cursor:pointer}.cfe-seg button small{font-size:9.5px;opacity:.7}
+.cfe-seg button.on{background:var(--gold);color:#2a1a0a}
+.cfe-pre{display:flex;justify-content:space-between;gap:6px;padding:8px 12px;border-radius:12px;background:rgb(255 255 255 / .05);font-size:11.5px;font-weight:800;animation:sgIn .3s both}.cfe-pre b{display:block;font-size:15px;color:var(--gold)}
+.cfe-top{display:flex;align-items:center;justify-content:space-between}.cfe-dots{display:flex;gap:4px}.cfe-dots i{width:9px;height:9px;border-radius:50%;background:rgb(255 255 255 / .15)}.cfe-dots i.d{background:#c8a27a}.cfe-dots i.n{background:var(--gold);box-shadow:0 0 0 3px rgb(255 200 58 / .3)}
+.cfe-scene{position:relative;height:130px;border-radius:16px;background:linear-gradient(180deg,#9ad4ff 0 62%,#b8b0a0 62%);overflow:hidden}.cfe-scene.w1{background:linear-gradient(180deg,#c8d8e8 0 62%,#b0a898 62%)}.cfe-scene.w2{background:linear-gradient(180deg,#7a8898 0 62%,#8a8478 62%)}
+.cfe-scene.w2::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 10px,rgb(255 255 255 / .35) 10px 11px);animation:cfeRain .5s linear infinite}@keyframes cfeRain{to{background-position:-11px 22px}}
+.cfe-scene .sky{position:absolute;left:12px;top:6px;font-size:26px}
+.cfe-scene .shop{position:absolute;right:10px;top:10px;width:46%;height:72px;border-radius:6px 6px 0 0;background:#f6e6d0;box-shadow:inset 0 -14px 0 #8a5a3a}.cfe-scene .shop .aw{left:-4%;right:-4%;top:8px}
+.cfe-scene .shop .sg{position:absolute;left:50%;top:36px;transform:translateX(-50%);padding:1px 8px;border-radius:5px;background:#3a2418;color:#ffe8c0;font:900 10px var(--body,sans-serif);white-space:nowrap}
+.cfe-scene .walk i{position:absolute;bottom:22px;left:-30px;font-style:normal;font-size:22px;animation:cfeIn 1.4s var(--d) cubic-bezier(.4,0,.6,1) both}
+.cfe-scene .walk i.out{animation:cfeOut 1.6s var(--d) ease-in both;font-size:18px}
+@keyframes cfeIn{0%{left:-30px;opacity:1}85%{opacity:1}100%{left:72%;opacity:0}}@keyframes cfeOut{0%{left:55%;opacity:0}20%{opacity:1}100%{left:-40px;opacity:.2}}
+.cfe-big{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cfe-big>div{display:flex;flex-direction:column;padding:8px 12px;border-radius:12px;background:var(--panel2)}.cfe-big small{font-size:10.5px;font-weight:900;opacity:.7}.cfe-big b{font:900 20px "Courier New",monospace;color:var(--gold)}.cfe-big em{font-style:normal;font-size:10.5px;font-weight:800;color:#ff9a9a}
+.cfe-led{display:flex;flex-direction:column;gap:0;padding:8px 12px;border-radius:6px;color:#2a2418;background:repeating-linear-gradient(0deg,#fffdf4 0 27px,#e8e0c8 27px 28px);box-shadow:0 6px 14px rgb(0 0 0 / .3)}
+.cfe-led .r{display:flex;justify-content:space-between;align-items:center;min-height:28px;font-size:12.5px;font-weight:800;animation:sgIn .3s var(--d) both}.cfe-led .r small{font-size:9.5px;opacity:.6;margin-left:4px}.cfe-led .r b{font-family:"Courier New",monospace;font-size:14px}
+.cfe-led .r.p b{color:#1a7a3a}.cfe-led .r.v b,.cfe-led .r.f b{color:#a03a2a}.cfe-led .r.t{margin-top:2px;border-top:2px double #6a5a40;font-weight:900}.cfe-led .r.t b{font-size:17px}.cfe-led .r.t.pos b{color:#1a7a3a}.cfe-led .r.t.neg b{color:#c0304a}
+.cfe-cum{text-align:center;font-size:12.5px;font-weight:800}.cfe-cum b{font-family:"Courier New",monospace;font-size:15px}.cfe-cum .pos,.cfe-res.pos b{color:#7cf29a}.cfe-cum .neg,.cfe-res.neg b{color:#ff8a8a}
+.cfe-res{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border-radius:16px;background:var(--panel2);animation:fxrPop .5s both}.cfe-res.pos{box-shadow:inset 0 0 0 2px #3ac87a}.cfe-res.neg{box-shadow:inset 0 0 0 2px #ff6a6a}
+.cfe-res small{font-size:11px;font-weight:800;opacity:.75}.cfe-res>b{font:900 30px "Courier New",monospace}.cfe-res>span{font-weight:900}
+.cfe-wk{display:flex;align-items:center;gap:6px;height:64px;margin-top:6px;width:100%;justify-content:center;border-top:1px dashed rgb(255 255 255 / .2);position:relative}
+.cfe-wk i{position:relative;width:28px;height:100%;font-style:normal}.cfe-wk i::before{content:'';position:absolute;left:0;right:0;border-radius:4px;height:0;animation:cfeBar .6s calc(var(--d) + .3s) cubic-bezier(.3,.7,.4,1) forwards}
+.cfe-wk i.pos::before{bottom:50%;background:#3ac87a;border-radius:4px 4px 0 0}.cfe-wk i.neg::before{top:50%;background:#ff6a6a;border-radius:0 0 4px 4px}
+@keyframes cfeBar{to{height:calc(var(--h) / 2)}}.cfe-wk em{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px}
+.cfe-wk::after{content:'';position:absolute;left:10%;right:10%;top:50%;height:1px;background:rgb(255 255 255 / .3)}
+.cfe-chw{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.cfe-chw>b{font-size:13px}
+.cfe-ch{width:100%;height:auto}.cfe-ch .g{stroke:rgb(255 255 255 / .1)}.cfe-ch .ax{fill:currentColor;opacity:.6;font-size:9px;font-weight:700}
+.cfe-ch .rev{stroke:#ffc83a;stroke-width:2.5}.cfe-ch .cost{stroke:#ff6a8a;stroke-width:2.5}.cfe-ch .win{fill:rgb(58 200 122 / .2)}.cfe-ch .lose{fill:rgb(255 106 106 / .16)}
+.cfe-ch .me{stroke:#8ac8ff;stroke-width:1.5;stroke-dasharray:4 3}.cfe-ch text.me{fill:#8ac8ff;stroke:none}.cfe-ch .lb{fill:currentColor;font-size:9.5px;font-weight:900}
+.cfe-ch .be{fill:#fff;stroke:#2a2a3a;stroke-width:2}
+.cfe-ch line.rev,.cfe-ch line.cost{stroke-dasharray:400;stroke-dashoffset:400;animation:cfeDraw 1s .2s ease-out forwards}@keyframes cfeDraw{to{stroke-dashoffset:0}}
+.cfe-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10.5px;font-weight:800}.cfe-lg i{display:inline-block;width:12px;height:4px;margin-right:4px;vertical-align:middle;border-radius:2px}.cfe-lg i.rev{background:#ffc83a}.cfe-lg i.cost{background:#ff6a8a}.cfe-lg i.win{height:10px;background:rgb(58 200 122 / .45)}.cfe-lg i.lose{height:10px;background:rgb(255 106 106 / .4)}
+.cfe-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.cfe-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5}.cfe-why i{font-style:normal;font-size:18px}.cfe-why span b{color:var(--gold)}.cfe-why .hint{padding:6px 8px;border-radius:10px;background:rgb(138 200 255 / .1)}
+@media (prefers-reduced-motion:reduce){.cfe *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -10959,6 +11003,79 @@ function adtBody(){ const X=ADTX||(ADTX=adtNew(todayKey()*41+7,true)), V=adtS();
 AST.push({n:'広告たんてい団',ic:'🕵️',c:'#c83a6a',a:'#fff0f6',h:330,f:()=>adtOpen(),b:()=>adtS().day===todayKey()?0:'!'});
 try{ SMAP_G[1].shops.push('広告たんてい団'); }catch(e){}
 try{ const C={id:'ad',ic:'🕵️',n:'広告のしかけ',d:'広告は 売りたい人が 作ったもの。大げさな ことば・小さい字・数字のない ほめことば・あせらせる ことばに 注意。広告をかくすステマは 禁止',shop:'広告たんてい団',fn:'adtFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- ☕ はじめてのカフェ：場所・ねだん・スタッフを えらんで 5日間 お店をひらく → 毎日の 帳簿（売上・材料費・家賃・人件費）→
+   「固定費」「変動費」「損益分岐点（何杯売れば 赤字にならないか）」をグラフで。数字は ぜんぶ ゲーム用 ---- */
+const CFE_L=[{ic:'🚉',n:'駅前',rent:10000,base:160,rain:.7,d:'人通りが多い。でも 家賃が高い'},{ic:'🏘️',n:'住宅街',rent:3500,base:70,rain:.8,d:'家賃は安い。お客さんは 少なめ'},{ic:'🌳',n:'公園の前',rent:6000,base:110,rain:.4,d:'晴れると にぎやか。雨だと ガラガラ'}];
+const CFE_P=[{p:200,k:1.5},{p:300,k:1},{p:400,k:.6}];
+const CFE_F=[{n:1,cost:5000,cap:50},{n:2,cost:10000,cap:100},{n:3,cost:15000,cap:150}];
+const CFE_W=[{ic:'☀️',n:'晴れ',k:1.1},{ic:'⛅',n:'くもり',k:1},{ic:'☔',n:'雨',k:0}];
+const CFE_MAT=70;
+let CFX=null;
+function cfeS(){ const P=S.prof; if(!P.cfe) P.cfe={day:0,n:0,best:null}; return P.cfe; }
+function cfeNew(seed,daily){ const R=mulberry(seed), w=[0,1,2,3,4].map(()=>{ const r=R(); return r<.45?0:r<.75?1:2; }), nz=[0,1,2,3,4].map(()=>.9+R()*.2);
+  return {loc:null, pr:1, st:1, w, nz, d:0, days:[], ph:'plan', daily}; }
+function cfeOpen(){ CFX=cfeNew(todayKey()*43+1,true); openSheet('cfe'); sfx('open'); }
+function cfeAgain(){ CFX=cfeNew((Math.random()*1e9)|0,false); sfx('deal'); renderSheet(); }
+function cfeSet(k,v){ CFX[k]=v; sfx('select'); haptic(4); renderSheet(); }
+function cfeFixed(X){ return CFE_L[X.loc].rent+CFE_F[X.st].cost; }
+function cfeDay(i){ const X=CFX, L=CFE_L[X.loc], P=CFE_P[X.pr], F=CFE_F[X.st], W=CFE_W[X.w[i]];
+  const dem=Math.round(L.base*P.k*(W.k||L.rain)*X.nz[i]), sold=Math.min(dem,F.cap), lost=dem-sold, rev=sold*P.p, mat=sold*CFE_MAT, fix=cfeFixed(X);
+  return {dem,sold,lost,rev,mat,rent:L.rent,staff:F.cost,profit:rev-mat-fix,W}; }
+function cfeStart(){ const X=CFX; if(X.loc===null){ toast('📍 場所を えらんでね'); return; } X.ph='day'; X.d=0; X.days=[cfeDay(0)]; sfx('whoosh'); renderSheet(); }
+function cfeNext(){ const X=CFX; if(X.d<4){ X.d++; X.days.push(cfeDay(X.d)); sfx('flip'); renderSheet(); } else cfeFin(); }
+function cfeFin(){ const X=CFX, V=cfeS(); X.ph='end'; V.n=(V.n||0)+1; const tot=X.days.reduce((a,d)=>a+d.profit,0); X.tot=tot; if(V.best===null||tot>V.best) V.best=tot;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('☕ 5日間 おつかれさま！ 🪙+10'),400); }
+  saveProfile(); sfx(tot>0?'fanfare':'flip'); if(tot>0) confetti(); renderSheet(); }
+function cfeYen(v){ return (v<0?'−':'')+Math.abs(v).toLocaleString()+'円'; }
+function cfeChart(X){ const P=CFE_P[X.pr].p, fix=cfeFixed(X), be=fix/(P-CFE_MAT), xm=Math.max(160,Math.ceil(be*1.3/20)*20), avg=X.days.reduce((a,d)=>a+d.sold,0)/X.days.length;
+  const W=300,H=170,l=36,r=10,t=12,b=26, ym=Math.max(P*xm,fix+CFE_MAT*xm), sx=v=>l+v/xm*(W-l-r), sy=v=>H-b-v/ym*(H-t-b);
+  const ticks=[0,.5,1].map(k=>Math.round(xm*k)), beOk=be<=xm;
+  return `<svg class="cfe-ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="売上と費用のグラフ">
+    ${[0,.5,1].map(k=>`<line x1="${l}" x2="${W-r}" y1="${sy(ym*k)}" y2="${sy(ym*k)}" class="g"/><text x="${l-4}" y="${sy(ym*k)+3}" class="ax" text-anchor="end">${Math.round(ym*k/10000)}万</text>`).join('')}
+    ${ticks.map((v,i)=>`<text x="${sx(v)}" y="${H-b+13}" class="ax" text-anchor="${['start','middle','end'][i]}">${v}杯</text>`).join('')}
+    ${beOk?`<path d="M${sx(be)} ${sy(P*be)}L${sx(xm)} ${sy(fix+CFE_MAT*xm)}L${sx(xm)} ${sy(P*xm)}Z" class="win"/><path d="M${sx(0)} ${sy(fix)}L${sx(be)} ${sy(P*be)}L${sx(0)} ${sy(0)}Z" class="lose"/>`:''}
+    <line x1="${sx(0)}" y1="${sy(fix)}" x2="${sx(xm)}" y2="${sy(fix+CFE_MAT*xm)}" class="cost"/><line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(xm)}" y2="${sy(P*xm)}" class="rev"/>
+    <line x1="${sx(avg)}" x2="${sx(avg)}" y1="${t}" y2="${H-b}" class="me"/><text x="${avg>xm*.6?sx(avg)-3:sx(avg)+3}" y="${H-b-5}" class="lb me" text-anchor="${avg>xm*.6?'end':'start'}">あなた 平均${Math.round(avg)}杯</text>
+    ${beOk?`<circle cx="${sx(be)}" cy="${sy(P*be)}" r="5" class="be"/><text x="${sx(be)-6}" y="${sy(P*be)-9}" class="lb" text-anchor="end">損益分岐点 ${Math.ceil(be)}杯</text>`:''}
+  </svg><div class="cfe-lg"><span><i class="rev"></i>売上</span><span><i class="cost"></i>費用（固定費＋変動費）</span><span><i class="win"></i>黒字</span><span><i class="lose"></i>赤字</span></div>`; }
+function cfeBody(){ const X=CFX||(CFX=cfeNew(todayKey()*43+1,true)), V=cfeS();
+  const hd=`<span class="label">☕ CAFE · はじめてのカフェ</span>`;
+  if(X.ph==='plan'){ const fx=X.loc===null?null:cfeFixed(X), be=fx===null?null:Math.ceil(fx/(CFE_P[X.pr].p-CFE_MAT));
+    return `<div class="cfe">${hd}<h3 class="ttl">カフェを ひらこう！</h3>
+    <div class="cfe-front"><div class="aw"></div><div class="sg">☕ AZAKEI CAFE</div><div class="dr">🚪</div><div class="wd">🧁</div></div>
+    <div class="cfe-q"><b>📍 どこに ひらく？</b><div class="cfe-ops">${CFE_L.map((L,i)=>`<button class="cfe-op${X.loc===i?' on':''}" onclick="cfeSet('loc',${i})"><span>${L.ic}</span><b>${L.n}</b><small>家賃 ${L.rent.toLocaleString()}円/日</small><em>${L.d}</em></button>`).join('')}</div></div>
+    <div class="cfe-q"><b>💰 コーヒー1杯の ねだん</b><div class="cfe-seg">${CFE_P.map((P,i)=>`<button class="${X.pr===i?'on':''}" onclick="cfeSet('pr',${i})">${P.p}円</button>`).join('')}</div><small>材料費は 1杯 ${CFE_MAT}円。安いほど お客さんは ふえるよ</small></div>
+    <div class="cfe-q"><b>🧑‍🍳 スタッフ</b><div class="cfe-seg">${CFE_F.map((F,i)=>`<button class="${X.st===i?'on':''}" onclick="cfeSet('st',${i})">${'🧑‍🍳'.repeat(F.n)}<small>${F.cap}杯まで</small></button>`).join('')}</div><small>1人 1日 5,000円。1人で 1日 50杯まで いれられる</small></div>
+    ${fx===null?'':`<div class="cfe-pre"><span>1日の 固定費 <b>${fx.toLocaleString()}円</b></span><span>赤字にならない ライン <b>${be}杯/日</b></span></div>`}
+    <button class="btn gold big" style="width:100%" onclick="cfeStart()" ${X.loc===null?'disabled':''}>🎉 開店！（5日間）</button>
+    <p class="note">数字は ゲーム用。${V.best!==null?'ベスト '+cfeYen(V.best)+'・':''}${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+  if(X.ph==='day'){ const D=X.days[X.d], cum=X.days.reduce((a,d)=>a+d.profit,0), nIn=Math.min(10,Math.round(D.sold/15)), nOut=Math.min(6,Math.round(D.lost/15));
+    return `<div class="cfe">${hd}<div class="cfe-top"><h3 class="ttl">${X.d+1}日目 ${D.W.ic}${D.W.n}</h3><span class="cfe-dots">${[0,1,2,3,4].map(i=>`<i class="${i<X.d?'d':i===X.d?'n':''}"></i>`).join('')}</span></div>
+      <div class="cfe-scene w${X.w[X.d]}" key="${X.d}"><div class="sky">${D.W.ic}</div><div class="shop"><div class="aw"></div><div class="sg">☕ ${CFE_L[X.loc].n}店</div></div>
+        <div class="walk">${Array.from({length:nIn},(_,i)=>`<i style="--d:${i*.18}s">${['🧑','👩','👦','👧','🧓','👨'][i%6]}</i>`).join('')}${Array.from({length:nOut},(_,i)=>`<i class="out" style="--d:${.6+i*.25}s">🙍💨</i>`).join('')}</div></div>
+      <div class="cfe-big"><div><small>お客さん</small><b>${D.sold}人</b>${D.lost?`<em>行列で 帰った ${D.lost}人</em>`:''}</div><div><small>売上</small><b>${D.rev.toLocaleString()}円</b></div></div>
+      <div class="cfe-led"><div class="r p" style="--d:.2s"><span>💰 売上</span><b>+${D.rev.toLocaleString()}</b></div>
+        <div class="r v" style="--d:.4s"><span>🫘 材料費 <small>変動費（売れた分だけ）</small></span><b>−${D.mat.toLocaleString()}</b></div>
+        <div class="r f" style="--d:.6s"><span>🏠 家賃 <small>固定費</small></span><b>−${D.rent.toLocaleString()}</b></div>
+        <div class="r f" style="--d:.8s"><span>🧑‍🍳 人件費 <small>固定費</small></span><b>−${D.staff.toLocaleString()}</b></div>
+        <div class="r t ${D.profit>=0?'pos':'neg'}" style="--d:1.1s"><span>${D.profit>=0?'📈 きょうの もうけ':'📉 きょうの 赤字'}</span><b>${cfeYen(D.profit)}</b></div></div>
+      <div class="cfe-cum">ここまでの 合計：<b class="${cum>=0?'pos':'neg'}">${cfeYen(cum)}</b></div>
+      <button class="btn gold big" style="width:100%" onclick="cfeNext()">${X.d<4?'つぎの日へ ›':'5日間の けっか ›'}</button></div>`; }
+  const tot=X.tot, lostT=X.days.reduce((a,d)=>a+d.lost,0);
+  return `<div class="cfe">${hd}<h3 class="ttl">5日間の けっか</h3>
+    <div class="cfe-res ${tot>=0?'pos':'neg'}"><small>${CFE_L[X.loc].ic}${CFE_L[X.loc].n}・${CFE_P[X.pr].p}円・スタッフ${CFE_F[X.st].n}人</small><b>${cfeYen(tot)}</b><span>${tot>0?'🎉 黒字！':tot===0?'とんとん（もうけ0）':'😣 赤字…'}</span>
+      <div class="cfe-wk">${X.days.map((d,i)=>`<i class="${d.profit>=0?'pos':'neg'}" style="--h:${Math.min(100,Math.abs(d.profit)/120)}%;--d:${i*.12}s" title="${i+1}日目"><em>${d.W.ic}</em></i>`).join('')}</div></div>
+    <div class="cfe-chw"><b>📊 何杯 売れば 赤字にならない？</b>${cfeChart(X)}</div>
+    <div class="cfe-why"><div><i>🏠</i><span><b>固定費</b>：家賃や 人件費。お客さんが 0人でも かかる</span></div>
+      <div><i>🫘</i><span><b>変動費</b>：材料費。売れた分だけ かかる</span></div>
+      <div><i>⚖️</i><span><b>損益分岐点</b>：売上と 費用が ちょうど 同じになる 杯数。これより 多く売れたら 黒字！</span></div>
+      ${lostT>30?`<div class="hint"><i>🙍</i><span>行列で 帰った お客さんが ${lostT}人。スタッフを ふやすと 売れたかも？（でも 固定費も ふえる）</span></div>`:''}</div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> 安くすると お客さんは ふえるけど、1杯の もうけが へる。人を ふやすと たくさん売れるけど、固定費が ふえる。お店の人は 毎日 この「<span class="fk-em">ちょうどいい ところ</span>」を さがしているんだね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="cfeAgain()">🔁 作戦を かえて</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">家賃・ねだん・お客さんの数は ゲーム用の数字。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'はじめてのカフェ',ic:'☕',c:'#8a5a3a',a:'#fff6ec',h:24,f:()=>cfeOpen(),b:()=>cfeS().day===todayKey()?0:'!'});
+try{ SMAP_G[1].shops.push('はじめてのカフェ'); }catch(e){}
+try{ const C={id:'bep',ic:'⚖️',n:'損益分岐点',d:'家賃などの固定費と、材料費などの変動費。売上が 費用と ちょうど同じになる ところが 損益分岐点。それより売れたら 黒字',shop:'はじめてのカフェ',fn:'cfeFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -12245,6 +12362,7 @@ function renderSheet(){
   else if(k==='rcy') body=rcyBody();
   else if(k==='sdw') body=sdwBody();
   else if(k==='adt') body=adtBody();
+  else if(k==='cfe') body=cfeBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
