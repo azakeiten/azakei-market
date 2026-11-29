@@ -6473,6 +6473,38 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .cfe-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10.5px;font-weight:800}.cfe-lg i{display:inline-block;width:12px;height:4px;margin-right:4px;vertical-align:middle;border-radius:2px}.cfe-lg i.rev{background:#ffc83a}.cfe-lg i.cost{background:#ff6a8a}.cfe-lg i.win{height:10px;background:rgb(58 200 122 / .45)}.cfe-lg i.lose{height:10px;background:rgb(255 106 106 / .4)}
 .cfe-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.cfe-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5}.cfe-why i{font-style:normal;font-size:18px}.cfe-why span b{color:var(--gold)}.cfe-why .hint{padding:6px 8px;border-radius:10px;background:rgb(138 200 255 / .1)}
 @media (prefers-reduced-motion:reduce){.cfe *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🏙️ 税金さがしタウン */
+.twn{display:flex;flex-direction:column;gap:10px}.twn>*{flex:none}
+.twn-hero{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgb(58 138 106 / .25),var(--panel2))}.twn-hero>span{font-size:44px}.twn-hero>div{display:flex;flex-direction:column;gap:3px}.twn-hero b{font-size:15px}.twn-hero small{font-size:11.5px;line-height:1.55;font-weight:700;opacity:.9}.twn-hero small b{font-size:11.5px;color:var(--gold)}
+.twn-how{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.twn-how>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;background:var(--panel2);font-size:11px;font-weight:800;text-align:center}.twn-how i{font-style:normal;font-size:22px}
+.twn-top{display:flex;align-items:center;justify-content:space-between}.twn-top .ttl b{color:var(--gold)}
+.twn-scroll{overflow-x:auto;overflow-y:hidden;border-radius:16px;box-shadow:inset 0 0 0 2px var(--line);scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.twn-scene{position:relative;width:760px;height:240px;background:linear-gradient(180deg,#8ad0ff 0,#c8ecff 140px,#d8d0c0 140px,#d8d0c0 160px,#4a4a52 160px,#4a4a52 214px,#d8d0c0 214px)}
+.twn-sun{position:absolute;left:700px;top:8px;font-style:normal;font-size:28px}.twn-cl{position:absolute;font-style:normal;font-size:26px;opacity:.9;animation:twnCl 30s linear infinite}.twn-cl.c1{top:10px;left:80px}.twn-cl.c2{top:26px;left:380px;animation-duration:40s}
+@keyframes twnCl{50%{transform:translateX(60px)}}
+.twn-x{border:0;padding:0;background:none;color:inherit;cursor:pointer;font:inherit}
+.twn-bd{position:absolute;bottom:100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:84px;height:82px;padding-bottom:4px;border-radius:6px 6px 0 0;background:#f0e6d8;box-shadow:inset 0 -6px 0 rgb(0 0 0 / .12),0 0 0 2px rgb(0 0 0 / .08)}
+.twn-bd .ic{font-size:30px;line-height:1}.twn-bd small{margin-top:2px;padding:0 5px;border-radius:4px;background:rgb(0 0 0 / .55);color:#fff;font-size:9.5px;font-weight:900;white-space:nowrap}
+.twn-bd.twn-big{width:110px;height:100px;background:#fff0e0}.twn-bd.twn-big .ic{font-size:44px}.twn-bd.twn-lib{background:#e0e8ff}.twn-bd.twn-cvs{background:#e8fff0;box-shadow:inset 0 10px 0 #3ac87a}.twn-bd.twn-kob{width:64px;height:66px;background:#f0f0f0;box-shadow:inset 0 8px 0 #3a5ab8}.twn-bd.twn-cine{background:#3a2a4a}.twn-bd.twn-cake{width:70px;background:#ffe8f0;box-shadow:inset 0 10px 0 #ff8ab0}
+.twn-park{position:absolute;left:542px;bottom:100px;width:112px;height:60px}.twn-pk{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;font-size:28px;position:relative}.twn-pk .sl{font-size:24px}.twn-pk small{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);padding:0 5px;border-radius:4px;background:rgb(0 0 0 / .55);color:#fff;font-size:9.5px;font-weight:900}
+.twn-ob{position:absolute;font-size:24px;line-height:1;z-index:2}
+.twn-pole{position:absolute;top:104px;width:4px;height:50px;background:#5a5a62;border-radius:2px}
+.twn-road{position:absolute;left:0;right:0;top:160px;height:54px;z-index:1}.twn-road i{position:absolute;left:0;right:0;top:25px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 24px,transparent 24px 48px);opacity:.8}
+.twn-car{position:absolute;z-index:3;font-size:34px;line-height:1;animation:twnDrive 9s linear infinite}.twn-car.twn-fire{top:166px;animation-delay:-1s}.twn-car.twn-pol{top:184px;animation-delay:-4s;animation-duration:7.5s}.twn-car.twn-amb{top:166px;animation-delay:-6.5s;animation-duration:10s}
+@keyframes twnDrive{from{left:780px}to{left:-60px}}
+.twn-x.f{filter:drop-shadow(0 0 0 #3ac87a) drop-shadow(0 0 6px #3ac87a)}.twn-bd.f{box-shadow:inset 0 -6px 0 rgb(0 0 0 / .12),0 0 0 3px #3ac87a}
+.twn-x.f::after{content:'✓';position:absolute;top:-6px;right:-4px;width:18px;height:18px;border-radius:50%;background:#3ac87a;color:#fff;font:900 12px/18px sans-serif;text-align:center}
+.twn-road.f::after{top:4px;right:8px}.twn-road.f{filter:none;box-shadow:inset 0 0 0 3px #3ac87a}
+.twn-x.ng{animation:rcyShake .35s both}.twn-car.ng{animation:twnDrive 9s linear infinite}
+.twn-x.hint{animation:twnHint 1.6s ease-in-out}@keyframes twnHint{0%,50%,100%{transform:none}25%,75%{transform:scale(1.25);filter:drop-shadow(0 0 8px #ffd84a)}}
+.twn-sw{margin:-4px 0 0;text-align:center;font-size:10.5px;font-weight:800;opacity:.6}
+.twn-info{min-height:52px;padding:9px 12px;border-radius:12px;font-size:12px;line-height:1.55;font-weight:700;animation:sgIn .25s both}.twn-info.ok{background:rgb(58 200 122 / .12);box-shadow:inset 3px 0 0 #3ac87a}.twn-info.ng{background:rgb(255 106 106 / .12);box-shadow:inset 3px 0 0 #ff6a6a}
+.twn-chips{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}.twn-chip{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:rgb(255 255 255 / .07);font-style:normal;font-size:14px;font-weight:900;color:rgb(255 255 255 / .35)}.twn-chip.on{background:rgb(58 200 122 / .22);animation:fxrPop .35s both}
+.twn-score{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border-radius:16px;background:linear-gradient(180deg,rgb(58 200 122 / .22),var(--panel2));box-shadow:inset 0 0 0 2px #3ac87a;animation:fxrPop .5s both}.twn-score b{font:400 26px var(--display,sans-serif);color:var(--gold)}.twn-score span{font-weight:900;font-size:12.5px}
+.twn-day{position:relative;display:flex;flex-direction:column;gap:6px;padding:10px 12px 10px 30px;border-radius:14px;background:var(--panel2)}.twn-day::before{content:'';position:absolute;left:19px;top:16px;bottom:16px;width:2px;background:rgb(255 255 255 / .15)}
+.twn-day>div{position:relative;display:grid;grid-template-columns:28px 52px 1fr;align-items:center;gap:4px;font-size:12px;line-height:1.45;animation:sgIn .3s var(--d) both}.twn-day i{font-style:normal;font-size:20px;margin-left:-22px;width:26px;text-align:center;background:var(--panel2)}.twn-day b{color:var(--gold);font-size:12px}
+.twn-fact{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:rgb(255 255 255 / .05);font-size:12px;line-height:1.65}.twn-fact>b{font-size:13px}.twn-fact span b{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.twn-car{animation-duration:20s!important}.twn-cl{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -11076,6 +11108,72 @@ function cfeBody(){ const X=CFX||(CFX=cfeNew(todayKey()*43+1,true)), V=cfeS();
 AST.push({n:'はじめてのカフェ',ic:'☕',c:'#8a5a3a',a:'#fff6ec',h:24,f:()=>cfeOpen(),b:()=>cfeS().day===todayKey()?0:'!'});
 try{ SMAP_G[1].shops.push('はじめてのカフェ'); }catch(e){}
 try{ const C={id:'bep',ic:'⚖️',n:'損益分岐点',d:'家賃などの固定費と、材料費などの変動費。売上が 費用と ちょうど同じになる ところが 損益分岐点。それより売れたら 黒字',shop:'はじめてのカフェ',fn:'cfeFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- 🏙️ 税金さがしタウン：横にスクロールする まちの絵から「税金で なりたっている物」を11こ さがす（走る消防車・パトカー・救急車も）。
+   ポスト・コンビニ・自販機などは ちがう（ひっかけ）。教科書の無償・救急車は無料・公立小中の授業料は無料 は実際の話。プレイ中は DOM を直接更新 ---- */
+const TWN_T=[
+  {k:'sch',ic:'🏫',n:'公立の小学校',e:'先生の給料や 校舎、教科書も 税金から。公立の小・中学校は 授業料が 無料'},
+  {k:'lib',ic:'📚',n:'図書館',e:'だれでも 無料で 本を かりられるのは、税金で 本を 買っているから'},
+  {k:'kob',ic:'👮',n:'交番',e:'おまわりさんの 給料や 交番は 税金から。まちの 安全を 守っている'},
+  {k:'prk',ic:'🛝',n:'公園',e:'遊具や トイレ、そうじも 税金から'},
+  {k:'sig',ic:'🚦',n:'信号機',e:'信号機や 横断歩道は 税金で つくって、点検している'},
+  {k:'lmp',ic:'💡',n:'街灯',e:'夜の 道を てらす 街灯の 電気代も 税金から'},
+  {k:'gom',ic:'🗑️',n:'ごみ集め',e:'ごみを 集めて もやす・リサイクルするのは まち（市区町村）の 仕事'},
+  {k:'road',ic:'🛣️',n:'道路',e:'道路を つくったり 直したりするのも 税金'},
+  {k:'fire',ic:'🚒',n:'消防車',e:'消防署・消防車は 税金から。火事のとき お金を はらわずに 来てくれる'},
+  {k:'pol',ic:'🚓',n:'パトカー',e:'パトカーも 警察の 仕事。税金で 動いている'},
+  {k:'amb',ic:'🚑',n:'救急車',e:'日本では 救急車を 呼ぶのは 無料。消防の 仕事として 税金で 動いている'}];
+const TWN_D={post:'ポストは 日本郵便という 会社のもの。切手や はがきの 料金で 動いているよ',cvs:'コンビニは お店。買い物の 代金で なりたっている',vend:'自動販売機は 飲み物の 会社のもの。ジュースの 代金で 動いている',cine:'映画館は チケット代で なりたっている お店',cake:'ケーキ屋さんは お店。ケーキの 代金で なりたっている'};
+let TWX=null;
+function twnS(){ const P=S.prof; if(!P.twn) P.twn={day:0,n:0}; return P.twn; }
+function twnOpen(){ TWX={got:[],miss:0,ph:'intro',daily:true}; openSheet('twn'); sfx('open'); }
+function twnInfo(html,ok){ const p=document.getElementById('twnInfo'); if(!p) return; p.className='twn-info '+(ok?'ok':'ng'); p.innerHTML=html; p.style.animation='none'; void p.offsetWidth; p.style.animation=''; }
+function twnTap(k,ev){ const X=TWX; if(!X||X.ph!=='play') return; if(ev) ev.stopPropagation();
+  if(TWN_D[k]){ X.miss++; sfx('click'); haptic(20); const el=document.querySelector('.twn-x[data-k="'+k+'"]'); if(el){ el.classList.remove('ng'); void el.offsetWidth; el.classList.add('ng'); } twnInfo('❌ <b>これは ちがう！</b> '+TWN_D[k],0); return; }
+  const T=TWN_T.find(t=>t.k===k); if(!T) return; if(X.got.includes(k)){ twnInfo('✅ '+T.n+' は もう 見つけたよ',1); return; }
+  X.got.push(k); sfx('coin'); haptic(8); document.querySelectorAll('.twn-x[data-k="'+k+'"]').forEach(e=>e.classList.add('f'));
+  const c=document.querySelector('.twn-chip[data-k="'+k+'"]'); if(c){ c.classList.add('on'); c.textContent=T.ic; }
+  const n=document.getElementById('twnN'); if(n) n.textContent=X.got.length;
+  twnInfo(`💴 <b>${T.ic} ${T.n}</b> ${T.e}`,1);
+  if(X.got.length===TWN_T.length){ sfx('fanfare'); confetti(); const b=document.getElementById('twnDone'); if(b) b.hidden=false; } }
+function twnHint(){ const X=TWX, k=TWN_T.find(t=>!X.got.includes(t.k)); if(!k) return; const el=document.querySelector('.twn-x[data-k="'+k.k+'"]'); if(!el) return; sfx('flip');
+  if(k.k==='fire'||k.k==='pol'||k.k==='amb'){ twnInfo('💡 ヒント：道路を 走っている 車を よく見て！',1); return; }
+  el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); el.classList.remove('hint'); void el.offsetWidth; el.classList.add('hint'); }
+function twnFin(){ const X=TWX, V=twnS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); const c=10+(X.miss<=1?5:0); S.prof.coin=(S.prof.coin||0)+c; setTimeout(()=>toast('🏙️ 税金マスター！ 🪙+'+c),400); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function twnScene(){ const b=(k,x,lab,ic,cls)=>`<button class="twn-x twn-bd ${cls?'twn-'+cls:''}" data-k="${k}" style="left:${x}px" onclick="twnTap('${k}',event)"><span class="ic">${ic}</span><small>${lab}</small></button>`;
+  const o=(k,x,ic,cls,y)=>`<button class="twn-x twn-ob" data-k="${k}" style="left:${x}px;top:${y||112}px" onclick="twnTap('${k}',event)">${ic}</button>`;
+  return `<div class="twn-scroll" id="twnScroll"><div class="twn-scene">
+    <i class="twn-sun">☀️</i><i class="twn-cl c1">☁️</i><i class="twn-cl c2">☁️</i>
+    ${b('sch',14,'小学校','🏫','big')}${b('lib',134,'図書館','📚','lib')}${b('cvs',258,'コンビニ','🏪','cvs')}${b('kob',372,'交番','👮','kob')}${b('cine',446,'映画館','🎬','cine')}
+    <div class="twn-park"><button class="twn-x twn-pk" data-k="prk" onclick="twnTap('prk',event)"><span>🌳</span><span class="sl">🛝</span><span>🌳</span><small>公園</small></button></div>
+    ${b('cake',666,'ケーキ屋','🎂','cake')}
+    ${o('sig',118,'🚦','sig',104)}<div class="twn-pole" style="left:358px"></div>${o('lmp',348,'💡','lmp',84)}${o('gom',222,'🗑️','gom',126)}${o('post',522,'📮','post',122)}${o('vend',640,'🥤','vend',118)}
+    <button class="twn-x twn-road" data-k="road" onclick="twnTap('road',event)"><i></i></button>
+    <button class="twn-x twn-car twn-fire" data-k="fire" onclick="twnTap('fire',event)">🚒</button><button class="twn-x twn-car twn-pol" data-k="pol" onclick="twnTap('pol',event)">🚓</button><button class="twn-x twn-car twn-amb" data-k="amb" onclick="twnTap('amb',event)">🚑</button>
+  </div></div>`; }
+function twnBody(){ const X=TWX||(TWX={got:[],miss:0,ph:'intro',daily:true}), V=twnS();
+  const hd=`<span class="label">🏙️ TAX TOWN · 税金さがしタウン</span>`;
+  if(X.ph==='intro') return `<div class="twn">${hd}<h3 class="ttl">税金さがしタウン</h3>
+    <div class="twn-hero"><span>💴</span><div><b>税金って 何に つかわれてる？</b><small>税金は まちの みんなで 出しあって、みんなのために つかう お金。まちの中から、<b>税金で なりたっている物</b>を 11こ さがそう！</small></div></div>
+    <div class="twn-how"><div><i>👆</i><span>タップして さがす</span></div><div><i>↔️</i><span>まちは 横に スクロール</span></div><div><i>🚒</i><span>走っている 車も！</span></div></div>
+    <button class="btn gold big" style="width:100%" onclick="TWX.ph='play';sfx('select');renderSheet()">🔍 さがしに 行く</button>
+    <p class="note">お店や 会社のものは ひっかけ。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10（ミス1回以内で +5）'}</p></div>`;
+  if(X.ph==='play') return `<div class="twn">${hd}<div class="twn-top"><h3 class="ttl">見つけた <b id="twnN">${X.got.length}</b> / ${TWN_T.length}</h3><button class="btn ghost" style="padding:6px 12px" onclick="twnHint()">💡 ヒント</button></div>
+    ${twnScene()}<p class="twn-sw">← スワイプで まちを 見わたせるよ →</p>
+    <div class="twn-info ok" id="twnInfo">👆 税金で なりたっていそうな物を タップしてね</div>
+    <div class="twn-chips">${TWN_T.map(t=>`<i class="twn-chip${X.got.includes(t.k)?' on':''}" data-k="${t.k}">${X.got.includes(t.k)?t.ic:'?'}</i>`).join('')}</div>
+    <button class="btn gold big" id="twnDone" style="width:100%" onclick="twnFin()" hidden>🎉 ぜんぶ 見つけた！ まとめへ ›</button></div>`;
+  return `<div class="twn">${hd}<h3 class="ttl">ミオの 1日と 税金</h3>
+    <div class="twn-score"><b>${X.miss<=1?'税金マスター！':X.miss<=3?'よく見つけたね！':'ぜんぶ 見つけた！'}</b><span>11こ 発見・ひっかけ ${X.miss}回</span></div>
+    <div class="twn-day">${[['🌅','朝','🚦 信号で 道を わたって 学校へ'],['🏫','昼','教科書は 国から 無料で もらえる（義務教育）'],['📚','放課後','図書館で 本を かりる'],['🛝','夕方','公園で あそぶ'],['🌙','夜','💡 街灯の 道を 帰る。🗑️ ごみは あした 集めてくれる']].map((r,i)=>`<div style="--d:${i*.15}s"><i>${r[0]}</i><b>${r[1]}</b><span>${r[2]}</span></div>`).join('')}</div>
+    <div class="twn-fact"><b>💡 子どもも 税金を はらっている？</b><span>おかしを 買うと、ねだんに <b>消費税</b> が ふくまれているよ。大人は はたらいて かせいだ お金からも 税金を はらう（所得税・住民税など）。みんなで 少しずつ 出しあって、ひとりでは つくれない 学校や 道路を つくっているんだ</span></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> 「無料」に 見える物も、じつは <span class="fk-em">みんなの 税金で 用意されている</span>んだね。だから、何に どれだけ つかうかを 決める 選挙も だいじなんだ</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="TWX={got:[],miss:0,ph:'play',daily:false};sfx('deal');renderSheet()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">まちの絵は おはなし。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'税金さがしタウン',ic:'🏙️',c:'#3a8a6a',a:'#eafff6',h:160,f:()=>twnOpen(),b:()=>twnS().day===todayKey()?0:'!'});
+try{ SMAP_G[2].shops.push('税金さがしタウン'); }catch(e){}
+try{ const C={id:'pub',ic:'🏙️',n:'税金と公共サービス',d:'学校・道路・消防・ごみ集めなどは みんなで出しあう 税金で なりたつ。子どもも 買い物で 消費税を はらっている',shop:'税金さがしタウン',fn:'twnFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -12363,6 +12461,7 @@ function renderSheet(){
   else if(k==='sdw') body=sdwBody();
   else if(k==='adt') body=adtBody();
   else if(k==='cfe') body=cfeBody();
+  else if(k==='twn') body=twnBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
