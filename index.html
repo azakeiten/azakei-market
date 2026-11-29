@@ -6320,6 +6320,42 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .csl-facts{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.csl-facts>b{font-size:13px}
 .csl-facts>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5}.csl-facts i{font-style:normal;font-size:20px}.csl-facts span b{color:#c8b0ff}
 @media (prefers-reduced-motion:reduce){.csl *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* ♻️ リサイクル工場 */
+.rcy{display:flex;flex-direction:column;gap:10px}.rcy>*{flex:none}
+.rcy-how{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.rcy-how>div{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5;font-weight:700}.rcy-how i{font-style:normal;font-size:20px}.rcy-how b{color:var(--gold)}
+.rcy-hud{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;border-radius:12px;background:var(--panel2);font-weight:800;font-size:13px}.rcy-hud b{font:900 18px "Courier New",monospace;color:var(--gold)}
+.rcy-hud em{font-style:normal;font:400 18px var(--display,sans-serif);color:#ff8ac0}.rcy-hud em.pop{animation:rcyPop .4s both}
+@keyframes rcyPop{from{transform:scale(1.6);opacity:.3}to{transform:none;opacity:1}}
+.rcy-stage{position:relative;height:118px;border-radius:16px;background:linear-gradient(180deg,#2a3a4a,#1a2430);box-shadow:inset 0 0 0 2px #3a4a5a;overflow:hidden}
+.rcy-stage::before{content:'';position:absolute;left:0;right:0;top:0;height:40px;background:repeating-linear-gradient(90deg,#3a4a5a 0 2px,transparent 2px 46px);opacity:.5}
+.rcy-belt{position:absolute;left:0;right:0;bottom:22px;height:16px;background:repeating-linear-gradient(90deg,#4a4a52 0 18px,#3a3a42 18px 20px);box-shadow:0 3px 0 #222,inset 0 2px 0 #6a6a72;animation:rcyBelt .6s linear infinite}
+@keyframes rcyBelt{to{background-position:20px 0}}
+.rcy-belt .roll{position:absolute;bottom:-14px;width:14px;height:14px;border-radius:50%;background:radial-gradient(#888 30%,#444 32%)}.rcy-belt .roll.l{left:6px}.rcy-belt .roll.r{right:6px}
+.rcy-pipe{position:absolute;right:10px;top:4px;font-size:14px;opacity:.5}
+.rcy-it{position:absolute;bottom:16px;left:-70px;display:flex;flex-direction:column;align-items:center;gap:1px;width:74px;padding:0;border:0;background:none;color:#fff;cursor:pointer;animation:rcyMove var(--t) linear forwards}
+@keyframes rcyMove{from{left:-74px}to{left:100%}}
+.rcy-it .art{display:grid;place-items:end center;height:56px;font-size:40px;line-height:1;filter:drop-shadow(0 3px 2px rgb(0 0 0 / .5))}.rcy-it small{font-size:9.5px;font-weight:900;white-space:nowrap;padding:1px 5px;border-radius:6px;background:rgb(0 0 0 / .45)}
+.rcy-it .lab{transition:transform .3s,opacity .3s;transform-origin:center}.rcy-it .lab.off{transform:translate(18px,-10px) rotate(30deg);opacity:0}
+.rcy-it.ng{animation:none;filter:grayscale(.6)}.rcy-it.ng .art{animation:rcyShake .4s both}.rcy-it.miss{animation:none;opacity:.4;transition:opacity .5s}
+@keyframes rcyShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.rcy-fx{position:absolute;z-index:5;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:900;color:#7cf29a;text-shadow:0 1px 2px #000;pointer-events:none;animation:rcyFx .9s ease-out forwards}.rcy-fx.bad{color:#ff9a9a}
+@keyframes rcyFx{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-34px)}}
+.rcy-bins{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rcy-bin{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:14px 2px 8px;border:0;border-radius:6px 6px 14px 14px;color:#fff;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 40%,#000);cursor:pointer;transition:transform .08s}
+.rcy-bin:active{transform:translateY(3px)}.rcy-bin:disabled{cursor:default}.rcy-bin span{display:grid;place-items:center;height:29px;font-size:24px}.rcy-bin b{font-size:10.5px;white-space:nowrap}
+.rcy-bin .lid{position:absolute;top:-4px;left:6%;right:6%;height:8px;border-radius:4px;background:color-mix(in srgb,var(--c) 70%,#fff);transform-origin:left center}
+.rcy-bin.ok .lid{animation:rcyLid .45s both}.rcy-bin.ok{animation:rcyOk .45s both}.rcy-bin.ng{animation:rcyShake .4s both}
+@keyframes rcyLid{40%{transform:rotate(-35deg)}}@keyframes rcyOk{40%{box-shadow:0 4px 0 color-mix(in srgb,var(--c) 40%,#000),0 0 18px var(--c)}}
+.rcy-score{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border-radius:16px;background:linear-gradient(180deg,rgb(42 168 106 / .25),var(--panel2));box-shadow:inset 0 0 0 2px #3ac87a;animation:fxrPop .5s both;text-align:center}.rcy-score b{font-size:30px;color:var(--gold);letter-spacing:4px}.rcy-score span{font-weight:900}.rcy-score small{font-size:11px;font-weight:700;opacity:.8}
+.rcy-fac{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.rcy-fac>b{font-size:13px}
+.rcy-ln{display:grid;grid-template-columns:52px 26px 34px 1fr;align-items:center;gap:4px;padding:6px 8px;border-radius:10px;background:rgb(255 255 255 / .05);animation:sgIn .35s var(--d) both}
+.rcy-ln .in{position:relative;font-size:24px}.rcy-ln .in small{font-size:11px;font-weight:900;margin-left:1px}.rcy-ln i{font-style:normal;font-size:18px;text-align:center}.rcy-ln .gear{animation:rcySpin 2s linear infinite}
+@keyframes rcySpin{to{transform:rotate(360deg)}}
+.rcy-ln .out{font-size:26px;animation:rcyOut .5s calc(var(--d) + .4s) both}@keyframes rcyOut{from{transform:scale(0)}70%{transform:scale(1.3)}to{transform:none}}
+.rcy-ln em{font-style:normal;font-size:11.5px;font-weight:800;line-height:1.4}
+.rcy-3r{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.rcy-3r>b{font-size:12.5px}
+.rcy-3r>div{display:flex;gap:8px;align-items:center;font-size:12px;line-height:1.45}.rcy-3r i{font-style:normal;font-size:20px}.rcy-3r span b{color:#7cf29a}
+@media (prefers-reduced-motion:reduce){.rcy-ln *,.rcy-score{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -10640,6 +10676,70 @@ function cslBody(){ const X=CSX||(CSX=cslNew(todayKey()*31+3,true)), V=cslS();
 AST.push({n:'キャッシュレス広場',ic:'💳',c:'#6a4ab8',a:'#f2eeff',h:262,f:()=>cslOpen(),b:()=>cslS().day===todayKey()?0:'!'});
 try{ SMAP_G[2].shops.push('キャッシュレス広場'); }catch(e){}
 try{ const C={id:'credit',ic:'💳',n:'後払い（クレジット）',d:'クレジットカードは あとで返すお金を 借りているのと同じ。お金がへるのが 見えにくいので 使いすぎに注意',shop:'キャッシュレス広場',fn:'cslFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- ♻️ AZAKEIリサイクル工場：ベルトコンベアに流れてくる物を 4つの箱に 分別するリアルタイムゲーム（ラベルはタップではがす）→ 工場で 資源が 新しい物に。
+   プレイ中は renderSheet せず DOM を直接更新（アニメが途中で切れないように）。分け方は まちによって ちがう（ゲームは AZAKEIまちルール） ---- */
+const RCY_B=[{k:'pet',ic:'',n:'ペットボトル',c:'#3a8ad8'},{k:'can',ic:'🥫',n:'かん',c:'#d89a2a'},{k:'gls',ic:'🫙',n:'びん',c:'#2aa86a'},{k:'brn',ic:'🔥',n:'もえるごみ',c:'#d8504a'}];
+function rcyArt(t,lab){ if(t==='pet') return `<svg viewBox="0 0 26 54" width="26" height="54"><rect x="9" y="1" width="8" height="6" rx="1.5" fill="#2a6ad8"/><path d="M9 7h8l2 6c4 2 5 5 5 9v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V22c0-4 1-7 5-9z" fill="#cfeaff" stroke="#7ab8e8" stroke-width="1.2"/><path d="M5 40h16" stroke="#7ab8e8" stroke-width="1"/>${lab?'<rect class="lab" x="2.5" y="24" width="21" height="11" fill="#ff8a3a"/><text x="13" y="32" font-size="6" text-anchor="middle" fill="#fff" font-weight="900">AZA</text>':''}</svg>`;
+  if(t==='alu') return `<svg viewBox="0 0 28 44" width="28" height="44"><rect x="2" y="4" width="24" height="36" rx="3" fill="#e8434a"/><ellipse cx="14" cy="4.5" rx="12" ry="3" fill="#c8ccd4"/><ellipse cx="14" cy="39.5" rx="12" ry="3" fill="#a8acb4"/><rect x="2" y="16" width="24" height="10" fill="#fff" opacity=".9"/><text x="14" y="24" font-size="7" text-anchor="middle" fill="#e8434a" font-weight="900">ソーダ</text></svg>`;
+  if(t==='gb') return `<svg viewBox="0 0 22 54" width="22" height="54"><rect x="8" y="1" width="6" height="4" fill="#d8b040"/><path d="M8 5h6v10c5 3 6 6 6 10v24a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V25c0-4 1-7 6-10z" fill="#8a4a1a" stroke="#5a2a0a" stroke-width="1"/><rect x="4" y="30" width="14" height="10" fill="#f6e6c0"/></svg>`; return ''; }
+const RCY_IT=[{a:'pet',b:'pet',n:'ペットボトル',lab:1},{a:'pet',b:'pet',n:'ペットボトル',lab:0},{a:'alu',b:'can',n:'ジュースのかん'},{e:'🥫',b:'can',n:'かんづめのかん'},{a:'gb',b:'gls',n:'ドリンクのびん'},{e:'🫙',b:'gls',n:'ジャムのびん'},
+  {e:'🍌',b:'brn',n:'バナナの皮'},{e:'🧻',b:'brn',n:'つかったティッシュ'},{e:'🍙',b:'brn',n:'食べのこし'},{e:'🍂',b:'brn',n:'落ち葉'}];
+let RCX=null;
+function rcyS(){ const P=S.prof; if(!P.rcy) P.rcy={day:0,n:0,best:0}; return P.rcy; }
+function rcyNew(seed,daily){ const R=mulberry(seed), q=[]; for(let i=0;i<20;i++){ q.push(RCY_IT[Math.floor(R()*RCY_IT.length)]); }
+  return {q, i:0, ok:0, ng:0, miss:0, combo:0, maxc:0, pts:0, peel:0, lab:0, got:{pet:0,can:0,gls:0,brn:0}, cur:null, ph:'intro', daily}; }
+function rcyOpen(){ RCX=rcyNew(todayKey()*37+11,true); openSheet('rcy'); sfx('open'); }
+function rcyAgain(){ RCX=rcyNew((Math.random()*1e9)|0,false); RCX.ph='intro'; sfx('deal'); renderSheet(); }
+function rcyStart(){ RCX.ph='play'; sfx('select'); renderSheet(); setTimeout(rcySpawn,700); }
+function rcyHud(){ const X=RCX, g=id=>document.getElementById(id); if(!g('rcyPts')) return; g('rcyPts').textContent=X.pts; g('rcyLeft').textContent=(X.q.length-X.i); const c=g('rcyCombo'); c.textContent=X.combo>1?X.combo+' COMBO!':''; c.classList.remove('pop'); void c.offsetWidth; if(X.combo>1) c.classList.add('pop'); }
+function rcySpawn(){ const X=RCX; if(!X||X.ph!=='play'||S.sheet!=='rcy') return; const belt=document.getElementById('rcyBelt'); if(!belt) return;
+  const it=X.q[X.i], el=document.createElement('button'); el.className='rcy-it'; const lab=!!it.lab; el.innerHTML=`<span class="art">${it.a?rcyArt(it.a,lab):it.e}</span><small>${it.n}</small>`;
+  el.style.setProperty('--t',(4.6-X.i*.1).toFixed(2)+'s');
+  X.cur={it,el,lab};
+  el.onclick=()=>{ if(X.cur&&X.cur.el===el&&X.cur.lab){ X.cur.lab=false; const l=el.querySelector('.lab'); if(l) l.classList.add('off'); el.querySelector('text')?.remove(); X.peel++; X.pts+=5; sfx('flip'); haptic(5); rcyHud(); rcyFx(el,'+5 ✂️'); } };
+  el.addEventListener('animationend',e=>{ if(e.animationName==='rcyMove'&&X.cur&&X.cur.el===el) rcyJudge(null); });
+  belt.appendChild(el); sfx('click'); }
+function rcyFx(el,t,bad){ const st=document.getElementById('rcyStage'); if(!st) return; const r=el.getBoundingClientRect(), sr=st.getBoundingClientRect(), f=document.createElement('b'); f.className='rcy-fx'+(bad?' bad':''); f.textContent=t; f.style.left=(r.left-sr.left+r.width/2)+'px'; f.style.top=(r.top-sr.top)+'px'; st.appendChild(f); setTimeout(()=>f.remove(),900); }
+function rcyBin(k){ const X=RCX; if(!X||X.ph!=='play'||!X.cur) return; rcyJudge(k); }
+function rcyJudge(k){ const X=RCX, c=X.cur; if(!c) return; X.cur=null; const el=c.el, ok=k===c.it.b, bin=k?document.querySelector('.rcy-bin.'+k):null;
+  const tr=getComputedStyle(el).transform, lf=getComputedStyle(el).left; el.style.animation='none'; el.style.left=lf; el.style.transform=tr==='none'?'':tr; el.disabled=true;
+  if(k===null){ X.miss++; X.combo=0; el.classList.add('miss'); sfx('click'); rcyFx(el,'のがした…',1); }
+  else if(ok){ X.ok++; X.combo++; X.maxc=Math.max(X.maxc,X.combo); X.got[k]++; X.pts+=10+Math.min(X.combo-1,5)*2; if(c.lab){ X.lab++; } sfx('coin'); haptic(6);
+    const br=bin.getBoundingClientRect(), er=el.getBoundingClientRect(); el.style.transition='transform .35s cubic-bezier(.5,0,.8,.6),opacity .35s'; requestAnimationFrame(()=>{ el.style.transform=`translate(${br.left+br.width/2-er.left-er.width/2}px,${br.top-er.top+10}px) scale(.3)`; el.style.opacity='0'; });
+    bin.classList.remove('ok','ng'); void bin.offsetWidth; bin.classList.add('ok'); rcyFx(el,c.lab?'⭕ ラベルも はがそう':'⭕ +'+(10+Math.min(X.combo-1,5)*2)); }
+  else { X.ng++; X.combo=0; sfx('click'); haptic(25); el.classList.add('ng'); bin.classList.remove('ok','ng'); void bin.offsetWidth; bin.classList.add('ng'); const B=RCY_B.find(b=>b.k===c.it.b); rcyFx(el,'❌ '+B.ic+B.n+' だよ',1); }
+  setTimeout(()=>el.remove(),700); X.i++; rcyHud();
+  if(X.i>=X.q.length) setTimeout(rcyFin,900); else setTimeout(rcySpawn,k===null?500:380); }
+function rcyFin(){ const X=RCX; if(!X||X.ph!=='play') return; const V=rcyS(); X.ph='end'; V.n=(V.n||0)+1; V.best=Math.max(V.best||0,X.pts); X.acc=Math.round(X.ok/X.q.length*100);
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); const c=10+(X.acc>=90?5:0); S.prof.coin=(S.prof.coin||0)+c; setTimeout(()=>toast('♻️ 分別おつかれさま！ 🪙+'+c),500); }
+  saveProfile(); sfx('fanfare'); if(X.acc>=90) confetti(); if(S.sheet==='rcy') renderSheet(); }
+function rcyBody(){ const X=RCX||(RCX=rcyNew(todayKey()*37+11,true)), V=rcyS();
+  const hd=`<span class="label">♻️ RECYCLE · リサイクル工場</span>`;
+  const bins=`<div class="rcy-bins">${RCY_B.map(b=>`<button class="rcy-bin ${b.k}" style="--c:${b.c}" onclick="rcyBin('${b.k}')"><i class="lid"></i><span>${b.k==='pet'?rcyArt('pet',0).replace('width="26" height="54"','width="14" height="29"'):b.ic}</span><b>${b.n}</b></button>`).join('')}</div>`;
+  if(X.ph==='intro') return `<div class="rcy">${hd}<h3 class="ttl">AZAKEIリサイクル工場</h3>
+    <div class="rcy-how"><div><i>🏭</i><span>ベルトに 流れてくる物を、正しい <b>箱をタップ</b>して 分けよう（20こ）</span></div>
+      <div><i>✂️</i><span>ペットボトルの <b>ラベル</b>は、ボトルを タップすると はがせる（+5）</span></div>
+      <div><i>⚡</i><span>だんだん 速くなるよ。れんぞくで せいかいすると コンボ！</span></div></div>
+    ${bins.replace(/onclick="[^"]*"/g,'disabled')}
+    <button class="btn gold big" style="width:100%" onclick="rcyStart()">▶️ スタート</button>
+    <p class="note">ごみの分け方は まちによって ちがうよ。ゲームは AZAKEIまちの ルール。${V.best?'ベスト '+V.best+'点':''}</p></div>`;
+  if(X.ph==='play') return `<div class="rcy">${hd}<div class="rcy-hud"><span>⭐ <b id="rcyPts">${X.pts}</b></span><em id="rcyCombo"></em><span>のこり <b id="rcyLeft">${X.q.length-X.i}</b></span></div>
+    <div class="rcy-stage" id="rcyStage"><div class="rcy-belt" id="rcyBelt"><i class="roll l"></i><i class="roll r"></i></div><div class="rcy-pipe">⬇</div></div>${bins}</div>`;
+  const st=X.acc>=90?3:X.acc>=70?2:1, prod=[{k:'pet',ic:rcyArt('pet',0).replace('width="26" height="54"','width="13" height="27"'),to:'👕',t:'ボトルや 服の せんいに'},{k:'can',ic:'🥫',to:'🥫',t:'とかして また かんに'},{k:'gls',ic:'🫙',to:'🫙',t:'あらって もう一度 / とかして 新しいびんに'}];
+  return `<div class="rcy">${hd}<h3 class="ttl">♻️ 分別 しゅうりょう！</h3>
+    <div class="rcy-score"><b>${'★'.repeat(st)}${'☆'.repeat(3-st)}</b><span>${X.pts}点・せいかい ${X.ok}/${X.q.length}（${X.acc}%）</span><small>さいだい ${X.maxc}コンボ・ラベル ${X.peel}まい はがした${X.lab?`・はがしわすれ ${X.lab}`:''}</small></div>
+    <div class="rcy-fac"><b>🏭 工場で 生まれかわる</b>${prod.map((p,j)=>`<div class="rcy-ln" style="--d:${j*.35}s"><span class="in">${p.ic}<small>×${X.got[p.k]}</small></span><i class="gear">⚙️</i><span class="out">${p.to}</span><em>${p.t}</em></div>`).join('')}
+      <div class="rcy-ln brn" style="--d:1.05s"><span class="in">🔥<small>×${X.got.brn}</small></span><i>→</i><span class="out">🏭</span><em>もやして へらす（熱を 電気に するところも）</em></div></div>
+    <div class="rcy-3r"><b>まず へらす → くり返し使う → 資源にもどす</b>
+      <div><i>🛍️</i><span><b>リデュース</b>：ごみを 出さない（マイバッグ・食べきる）</span></div>
+      <div><i>🔁</i><span><b>リユース</b>：くり返し 使う（ゆずる・つめかえ）</span></div>
+      <div><i>♻️</i><span><b>リサイクル</b>：分けて 資源にもどす</span></div></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> きれいに 分けられた資源は、新しい物の <b>材料</b>として 取り引きされるんだ。まざっていると、分けなおす手間と お金が かかっちゃう。「<span class="fk-em">分ける ひと手間</span>」が 資源の ねうちを 守るんだね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="rcyAgain()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">分け方は まちによって ちがうので、おうちの まちの ルールを 見てね。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10（90%以上で +5）'}</p></div>`; }
+AST.push({n:'リサイクル工場',ic:'♻️',c:'#2a9a6a',a:'#eafff4',h:150,f:()=>rcyOpen(),b:()=>rcyS().day===todayKey()?0:'!'});
+try{ SMAP_G[0].shops.push('リサイクル工場'); }catch(e){}
+try{ const C={id:'3r',ic:'♻️',n:'3R（スリーアール）',d:'リデュース（へらす）→ リユース（くり返し使う）→ リサイクル（資源にもどす）。きれいに分けた資源は 材料として 取り引きされる',shop:'リサイクル工場',fn:'rcyFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -11923,6 +12023,7 @@ function renderSheet(){
   else if(k==='vot') body=votBody();
   else if(k==='fxr') body=fxrBody();
   else if(k==='csl') body=cslBody();
+  else if(k==='rcy') body=rcyBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
