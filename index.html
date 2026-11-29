@@ -6398,6 +6398,37 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .sdw-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif;animation:sgIn .4s both}
 .sdw-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.sdw-pin b{font-size:17px}.sdw-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}.sdw-pin p b{font-size:13px;color:#a03a2a}
 @media (prefers-reduced-motion:reduce){.sdw-cmp *,.sdw-pin{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🔍 広告たんてい団 */
+.adt{display:flex;flex-direction:column;gap:10px}.adt>*{flex:none}
+.adt-hero{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgb(200 58 106 / .22),var(--panel2))}.adt-hero>span{font-size:46px}.adt-hero>div{display:flex;flex-direction:column;gap:3px}.adt-hero b{font-size:15px}.adt-hero small{font-size:11.5px;line-height:1.55;font-weight:700;opacity:.85}
+.adt-how{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.adt-how>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;background:var(--panel2);text-align:center;font-size:11px;font-weight:800;line-height:1.4}.adt-how i{font-style:normal;font-size:22px}.adt-how b{color:var(--gold)}
+.adt-top{display:flex;align-items:center;justify-content:space-between}.adt-found{display:flex;gap:5px}.adt-found i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;font-weight:900;font-size:13px;background:rgb(255 255 255 / .1);color:rgb(255 255 255 / .5)}.adt-found i.on{background:#ff4a7a;color:#fff;animation:fxrPop .35s both}
+.adt-poster{position:relative;width:100%;aspect-ratio:3/4;max-height:430px;margin:0 auto;border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 10px 24px rgb(0 0 0 / .45),inset 0 0 0 6px rgb(255 255 255 / .5);overflow:hidden}.adt-poster.in{animation:adtIn .45s cubic-bezier(.2,.8,.3,1.1) both}
+@keyframes adtIn{from{opacity:0;transform:rotate(-4deg) scale(.9)}to{opacity:1;transform:none}}
+.adt-poster::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgb(255 255 255 / .55),transparent 40%);pointer-events:none}
+.adt-poster.post{border-radius:22px;box-shadow:0 10px 24px rgb(0 0 0 / .45),inset 0 0 0 2px #dde}
+.adt-e{position:absolute;display:block;padding:2px 4px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer;line-height:1.25;transition:background .2s,transform .2s}
+.adt-e:active{background:rgb(0 0 0 / .08)}
+.adt-e.s{font-size:11px;font-weight:900;letter-spacing:2px;opacity:.75}
+.adt-e.h{font:400 26px/1.15 var(--display,sans-serif);text-shadow:0 2px 0 rgb(255 255 255 / .7)}
+.adt-e.e{font-size:76px;line-height:1;filter:drop-shadow(0 6px 6px rgb(0 0 0 / .25))}
+.adt-e.b{aspect-ratio:1;display:grid;place-items:center;font-size:14px;font-weight:900;color:#fff;background:#ff3a5a;clip-path:polygon(50% 0,61% 12%,78% 6%,80% 23%,96% 26%,88% 42%,100% 55%,85% 64%,90% 82%,72% 82%,62% 98%,50% 87%,38% 98%,28% 82%,10% 82%,15% 64%,0 55%,12% 42%,4% 26%,20% 23%,22% 6%,39% 12%);animation:adtSpin 6s linear infinite}
+.adt-e.b small{font-size:10px}@keyframes adtSpin{50%{transform:rotate(8deg) scale(1.04)}}
+.adt-e.m{font-size:13.5px;font-weight:900;padding:5px 6px;background:rgb(255 255 255 / .55)}.adt-e.m small{font-size:10px}
+.adt-e.m2{font-size:13px;font-weight:700;text-align:left;line-height:1.5}
+.adt-e.xs{font-size:6.5px;font-weight:700;opacity:.8;transition:font-size .35s,opacity .35s,background .35s}
+.adt-poster.lens .adt-e.xs{font-size:11px;opacity:1;background:rgb(255 255 160 / .85);box-shadow:0 0 0 2px #e8c83a}
+.adt-e.f{box-shadow:0 0 0 3px #ff3a6a;background:rgb(255 58 106 / .1)}.adt-e.f::after{content:'!';position:absolute;top:-8px;right:-6px;width:18px;height:18px;border-radius:50%;background:#ff3a6a;color:#fff;font:900 12px/18px sans-serif;text-align:center}
+.adt-e.b.f{box-shadow:none;filter:drop-shadow(0 0 0 #ff3a6a) drop-shadow(0 0 4px #ff3a6a)}
+.adt-e.new{animation:adtHit .5s both}@keyframes adtHit{40%{transform:scale(1.12)}}
+.adt-e.ng{animation:rcyShake .35s both}
+.adt-msg{position:absolute;left:50%;z-index:3;transform:translateX(-50%);max-width:88%;padding:6px 10px;border-radius:10px;background:#2a2a3a;color:#fff;font:800 11.5px/1.45 var(--body,sans-serif);text-align:center;box-shadow:0 4px 10px rgb(0 0 0 / .35);animation:sgIn .25s both;pointer-events:none}.adt-msg.ok{background:#ff3a6a}
+.adt-lb.on{box-shadow:inset 0 0 0 2px #e8c83a;color:#ffe58a}
+.adt-list{display:flex;flex-direction:column;gap:6px}.adt-list>div{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;background:rgb(255 58 106 / .1);box-shadow:inset 3px 0 0 #ff3a6a;font-size:12px;line-height:1.5}.adt-list>div.new{animation:sgIn .35s both}.adt-list b{font-size:12.5px;color:#ff9ab8}
+.adt-score{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border-radius:16px;background:linear-gradient(180deg,rgb(255 58 106 / .22),var(--panel2));box-shadow:inset 0 0 0 2px #ff6a9a;animation:fxrPop .5s both}.adt-score b{font:400 26px var(--display,sans-serif);color:var(--gold)}.adt-score span{font-weight:900;font-size:12.5px}
+.adt-chk{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.adt-chk>b{font-size:13px}.adt-chk>div{display:flex;gap:8px;align-items:center;font-size:12px;line-height:1.45}.adt-chk i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ff3a6a;font:900 11px sans-serif;font-style:normal;color:#fff}.adt-chk span b{color:#ff9ab8}
+.adt-fact{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:rgb(255 255 255 / .05);font-size:12px;line-height:1.6}.adt-fact b{font-size:13px}.adt-fact span b{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.adt *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -10860,6 +10891,74 @@ function sdwBody(){ const X=SDX||(SDX=sdwNew(true)), V=sdwS();
 AST.push({n:'サンドイッチ工房',ic:'🥪',c:'#c8783a',a:'#fff4e8',h:30,f:()=>sdwOpen(),b:()=>sdwS().day===todayKey()?0:'!'});
 try{ SMAP_G[0].shops.push('サンドイッチ工房'); }catch(e){}
 try{ const C={id:'div',ic:'🥪',n:'分業',d:'作業を分けると、もちかえがなく なれて速くなるので たくさんつくれる。1か所が おそいと 全体が おそくなる（ボトルネック）',shop:'サンドイッチ工房',fn:'sdwFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- 🔍 広告たんてい団：かくうの広告ポスターから「しかけ」を3つずつ見つける（小さい字は 虫めがねで 大きく）。
+   商品・会社は ぜんぶ おはなし。景品表示法・ステマ規制（2023年10月〜）は実際の話 ---- */
+const ADT_P=[
+  {n:'ひらめきグミ',bg:'linear-gradient(160deg,#ffe0f0,#ffb0d8)',ink:'#6a1a4a',
+   t:[{n:'大げさな こうか',e:'グミで テストの点は 決まらない。「〜するだけで」「ぜったい」は 大げさな広告の サイン'},{n:'「今だけ半額」の ひみつ',e:'もとの600円は 先月 1日だけの ねだん。高い ねだんを 見せて 安く感じさせる 書き方（二重価格）'},{n:'体験談',e:'「100点とれた！」は 1人の感想。「※個人の感想です」は「みんなが そうなるとは かぎらない」という 意味'}],
+   el:[[5,4,90,'s','ひらめき製菓','会社の名前。ふつうの情報だよ'],[4,11,92,'h','食べるだけで<br>テスト100点！',0],[30,31,32,'e','🍬','しょうひんの絵だね'],[62,30,34,'b','今だけ<br>半額！',1],
+       [5,60,90,'m','1ふくろ 300円（税こみ）','ねだんは くらべるのに だいじな情報'],[5,70,90,'m','「100点とれた！」<small>（小学生Aさん）</small>',2],[5,88,90,'xs','※個人の感想です。※通常価格600円は 先月の1日だけの ねだんです',1]]},
+  {n:'モンスターパズル',bg:'linear-gradient(160deg,#d8f0ff,#8ac8ff)',ink:'#0a2a5a',
+   t:[{n:'「無料」の ひみつ',e:'あそぶのは 無料でも、アイテムは お金がかかる。小さい字に 本当のことが 書いてあることが多い'},{n:'レビューの数',e:'★5.0でも たった3件。数が少ないと あてにならない。何人が つけたかも 見よう'},{n:'あせらせる ことば',e:'「のこり3人」「いますぐ」は 考える時間を へらす しかけ。本当に ほしいか、一晩 考えてもいい'}],
+   el:[[5,4,90,'s','AZAゲームス','会社の名前。ふつうの情報だよ'],[4,11,92,'h','ずっと 無料で<br>あそべる！',0],[30,31,32,'e','🐲','ゲームの キャラクターの絵'],[62,32,34,'b','★5.0<br><small>（3件）</small>',1],
+       [5,62,90,'m','のこり 3人だけ！ いますぐ登録',2],[5,73,90,'m','対象：小学生から','だれ向けか。ふつうの情報だよ'],[5,88,90,'xs','※一部アイテムは 有料です。※通信料が かかります',0]]},
+  {n:'AZAシューズ',bg:'linear-gradient(160deg,#fff4d0,#ffd070)',ink:'#5a3a0a',
+   t:[{n:'「No.1」の ひみつ',e:'「当社しらべ・3店舗・1週間」だけの No.1。だれが、どこで、どう しらべたかを 見よう'},{n:'写真は イメージ',e:'写真や絵は かっこよく 見せている。実物と ちがうことも あるので、できれば 実物を見よう'},{n:'「最大」70%OFF',e:'「最大」は いちばん安くなる 一部だけ。ほとんどは 10%OFF かも'}],
+   el:[[5,4,90,'s','AZAシューズ','会社の名前。ふつうの情報だよ'],[4,12,92,'h','人気 No.1！',0],[32,28,30,'e','👟',1],[62,30,34,'b','最大<br>70%OFF',2],
+       [5,62,90,'m','1足 4,800円〜','ねだん。「〜」は「それより高いのも ある」という 意味だよ'],[5,72,90,'m','サイズ 19〜25cm','ふつうの情報だよ'],[5,86,90,'xs','※当社しらべ（3店舗・1週間）※写真は イメージです',0]]},
+  {n:'きらりのリップ',bg:'linear-gradient(180deg,#fff,#f0f0ff)',ink:'#2a2a4a',post:1,
+   t:[{n:'じつは 広告（ステマ）',e:'会社から お金をもらった 宣伝なのに「#PR」「広告」が ない！ 日本では 2023年10月から、広告なのを かくすのは 景品表示法で 禁止（ステマ規制）'},{n:'人気 ≠ 品質',e:'フォロワーが多い人が すすめても、自分に 合うとは かぎらない'},{n:'時間で あせらせる',e:'「きょう23時まで」は 考える時間を へらす しかけ'}],
+   el:[[5,4,90,'s','👤 @kirari フォロワー10万人',1],[5,12,90,'m2','このリップ 本当に さいこう！<br>毎日つかってる💕','感想の文。これだけでは 問題か わからない'],[30,30,40,'e','💄','しょうひんの写真'],
+       [5,62,90,'m','#おすすめ #かわいい',0],[5,72,90,'m','リンクから 今すぐ！ きょう23時まで',2],[5,86,90,'xs','投稿日 11月30日・♡ 2.1万','投稿した日と いいねの数。ふつうの情報だよ']]},
+  {n:'AZAポテト',bg:'linear-gradient(160deg,#e8ffe0,#a8e880)',ink:'#1a4a0a',
+   t:[{n:'「50%カット」の ひみつ',e:'「当社の むかしの商品と くらべて」半分。ほかの おかしより 少ないとは かぎらない'},{n:'数字のない「たっぷり」',e:'どのくらい 入っているか 書いてない。数字がない ほめことばは 要注意'},{n:'大きな ふくろ',e:'ふくろが 大きくても 中身は 18g だけ。重さ（g）や 数を 見よう'}],
+   el:[[5,4,90,'s','AZAスナック','会社の名前。ふつうの情報だよ'],[4,11,92,'h','カロリー<br>50%カット！',0],[30,30,32,'e','🥔',2],[62,30,34,'b','ビタミン<br>たっぷり',1],
+       [5,62,90,'m','1ふくろ 150円','ねだんは だいじな情報'],[5,72,90,'m','内容量 18g',2],[5,86,90,'xs','※当社の むかしの商品と くらべて',0]]}];
+let ADTX=null;
+function adtS(){ const P=S.prof; if(!P.adt) P.adt={day:0,n:0}; return P.adt; }
+function adtNew(seed,daily){ const R=mulberry(seed), ps=ADT_P.map((_,i)=>[R(),i]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(a=>a[1]); return {ps, pi:0, got:[], miss:0, lens:false, msg:null, hit:-1, ph:'intro', daily}; }
+function adtOpen(){ ADTX=adtNew(todayKey()*41+7,true); openSheet('adt'); sfx('open'); }
+function adtAgain(){ ADTX=adtNew((Math.random()*1e9)|0,false); sfx('deal'); renderSheet(); }
+function adtLens(){ ADTX.lens=!ADTX.lens; ADTX.seen=1; sfx('flip'); haptic(5); renderSheet(); }
+function adtTap(j){ const X=ADTX, P=ADT_P[X.ps[X.pi]], E=P.el[j]; if(X.got.length>=3) return; const r=E[5];
+  if(typeof r==='number'){ if(X.got.includes(r)){ X.msg={j,t:'それは もう 見つけたよ',ok:1}; sfx('click'); } else { X.got.push(r); X.hit=r; X.msg={j,t:'🔍 しかけ 発見！',ok:1}; sfx('select'); haptic(8); if(X.got.length===3){ setTimeout(()=>{ if(S.sheet==='adt') sfx('fanfare'); },200); } } }
+  else { X.miss++; X.hit=-1; X.msg={j,t:r,ok:0}; sfx('click'); haptic(15); }
+  renderSheet(); }
+function adtNext(){ const X=ADTX; if(X.pi<2){ X.pi++; X.got=[]; X.msg=null; X.seen=0; X.hit=-1; X.lens=false; sfx('deal'); renderSheet(); } else adtFin(); }
+function adtFin(){ const X=ADTX, V=adtS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); const c=10+(X.miss<=2?5:0); S.prof.coin=(S.prof.coin||0)+c; setTimeout(()=>toast('🔍 名たんてい！ 🪙+'+c),400); if(X.miss<=2) confetti(); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function adtBody(){ const X=ADTX||(ADTX=adtNew(todayKey()*41+7,true)), V=adtS();
+  const hd=`<span class="label">🔍 AD DETECTIVE · 広告たんてい団</span>`;
+  if(X.ph==='intro') return `<div class="adt">${hd}<h3 class="ttl">広告たんてい団</h3>
+    <div class="adt-hero"><span>🕵️</span><div><b>広告には「しかけ」が ある！</b><small>広告は 商品を 買ってもらうための もの。うそでは なくても、よく見せる くふうが いっぱい。ポスター3まいから しかけを 3つずつ 見つけよう</small></div></div>
+    <div class="adt-how"><div><i>👆</i><span>あやしい ところを タップ</span></div><div><i>🔍</i><span>小さい字は <b>虫めがね</b>で 大きくなる</span></div><div><i>❌</i><span>ふつうの情報を タップすると ミス</span></div></div>
+    <button class="btn gold big" style="width:100%" onclick="ADTX.ph='play';sfx('select');renderSheet()">🕵️ 捜査かいし</button>
+    <p class="note">商品も 会社も ぜんぶ おはなし。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10（ミス2回以内で +5）'}</p></div>`;
+  if(X.ph==='play'){ const P=ADT_P[X.ps[X.pi]], done=X.got.length>=3;
+    return `<div class="adt">${hd}<div class="adt-top"><h3 class="ttl">ポスター ${X.pi+1} / 3</h3><span class="adt-found">${[0,1,2].map(k=>`<i class="${k<X.got.length?'on':''}">${k<X.got.length?'!':'?'}</i>`).join('')}</span></div>
+      <div class="adt-poster${P.post?' post':''}${X.lens?' lens':''}${done?' done':''}${(X.msg||X.seen)?'':' in'}" style="--bg:${P.bg};--ink:${P.ink}">
+        ${P.el.map((E,j)=>{ const f=typeof E[5]==='number'&&X.got.includes(E[5]); return `<button class="adt-e ${E[3]}${f?' f':''}${f&&E[5]===X.hit?' new':''}${X.msg&&X.msg.j===j&&!X.msg.ok?' ng':''}" style="left:${E[0]}%;top:${E[1]}%;width:${E[2]}%" onclick="adtTap(${j})">${E[4]}</button>`; }).join('')}
+        ${X.msg?`<div class="adt-msg${X.msg.ok?' ok':''}" style="top:${Math.min(80,P.el[X.msg.j][1]+(P.el[X.msg.j][3]==='h'?18:8))}%">${X.msg.t}</div>`:''}
+      </div>
+      <div class="row" style="gap:6px"><button class="btn ghost adt-lb${X.lens?' on':''}" style="flex:1" onclick="adtLens()">🔍 虫めがね ${X.lens?'ON':'OFF'}</button></div>
+      <div class="adt-list">${X.got.map(k=>`<div class="${k===X.hit?'new':''}"><b>🔍 ${P.t[k].n}</b><span>${P.t[k].e}</span></div>`).join('')}</div>
+      ${done?`<button class="btn gold big" style="width:100%" onclick="adtNext()">${X.pi<2?'つぎの ポスター ›':'捜査 しゅうりょう ›'}</button>`:''}</div>`; }
+  return `<div class="adt">${hd}<h3 class="ttl">🕵️ 捜査 しゅうりょう！</h3>
+    <div class="adt-score"><b>${X.miss<=2?'名たんてい！':X.miss<=5?'いい線いってる！':'見ならい たんてい'}</b><span>しかけ 9こ 発見・ミス ${X.miss}回</span></div>
+    <div class="adt-chk"><b>広告を 見たら 5つの チェック</b>
+      <div><i>1</i><span>「だけで」「ぜったい」— <b>大げさ</b>じゃない？</span></div>
+      <div><i>2</i><span><b>小さい字</b>に 本当のことが 書いてない？</span></div>
+      <div><i>3</i><span>「No.1」「たっぷり」— <b>数字や こんきょ</b>は？</span></div>
+      <div><i>4</i><span>「今だけ」「のこりわずか」— <b>あせらされて</b>ない？</span></div>
+      <div><i>5</i><span>それは <b>広告</b>？（#PR・広告・提供 の表示）</span></div></div>
+    <div class="adt-fact"><b>📜 本物の きまり</b><span>日本には、じっさいより とても よく見せる広告や、まぎらわしい ねだんの 書き方を 禁止する <b>景品表示法</b> がある。2023年10月からは、広告なのを かくす「ステルスマーケティング」も 禁止に なったよ</span></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> 広告が わるいわけじゃないよ。新しい商品を 知れるのは べんり！ ただ、広告は「<span class="fk-em">売りたい人が 作ったもの</span>」だと 思い出して、ちょっと立ち止まれば だいじょうぶ</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="adtAgain()">🔁 べつの ポスター</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">商品・会社は おはなし。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'広告たんてい団',ic:'🕵️',c:'#c83a6a',a:'#fff0f6',h:330,f:()=>adtOpen(),b:()=>adtS().day===todayKey()?0:'!'});
+try{ SMAP_G[1].shops.push('広告たんてい団'); }catch(e){}
+try{ const C={id:'ad',ic:'🕵️',n:'広告のしかけ',d:'広告は 売りたい人が 作ったもの。大げさな ことば・小さい字・数字のない ほめことば・あせらせる ことばに 注意。広告をかくすステマは 禁止',shop:'広告たんてい団',fn:'adtFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -12145,6 +12244,7 @@ function renderSheet(){
   else if(k==='csl') body=cslBody();
   else if(k==='rcy') body=rcyBody();
   else if(k==='sdw') body=sdwBody();
+  else if(k==='adt') body=adtBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
