@@ -6653,6 +6653,36 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .egg-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.egg-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.egg-why i{font-style:normal;font-size:18px}.egg-why span b{color:var(--gold)}
 .egg-cmp{text-align:center;padding:8px;border-radius:12px;background:rgb(255 255 255 / .05);font-size:12px;font-weight:800}.egg-cmp b{color:var(--gold);font-size:15px}
 @media (prefers-reduced-motion:reduce){.egg *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🏞️ 川のまち */
+.kwa{display:flex;flex-direction:column;gap:10px}.kwa>*{flex:none}
+.kwa-lead{margin:0;font-size:12.5px;line-height:1.6;font-weight:700}.kwa-lead b{color:var(--gold)}
+.kwa-sc{position:relative;height:150px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,#8ad0ff calc(100% - var(--dirt) * 60%),#9a9a8a) 0 45%,#8ac86a 45%)}
+.kwa-sc .fac{position:absolute;left:10px;top:22px;display:flex;flex-direction:column;align-items:center;z-index:2}.kwa-sc .fac>span{font-size:40px;line-height:1}.kwa-sc .fac>small{font-size:9.5px;font-weight:900;color:#fff;padding:0 5px;border-radius:4px;background:rgb(0 0 0 / .5)}
+.kwa-sc .flt{position:absolute;right:-14px;bottom:10px;font-style:normal;font-size:18px}
+.kwa-sc .ch{position:absolute;left:4px;top:-20px;width:40px;height:30px}.kwa-sc .ch i{position:absolute;left:4px;top:10px;font-style:normal;font-size:16px;opacity:0;filter:grayscale(1) brightness(.7);animation:kwaSmoke 2.4s var(--d) ease-out infinite}
+@keyframes kwaSmoke{0%{opacity:.9;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(24px,-26px) scale(1.4)}}
+.kwa-sc .pipe{position:absolute;left:44px;top:72px;width:10px;height:26px;background:#6a6a72;border-radius:2px;z-index:1}
+.kwa-sc .river{position:absolute;left:0;right:0;top:92px;height:38px;background:color-mix(in srgb,#3a9ae8 calc(100% - var(--dirt) * 100%),#7a6a3a);transform:skewY(-3deg);overflow:hidden}
+.kwa-sc .river .fl{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 30px,rgb(255 255 255 / .3) 30px 44px);background-size:200% 100%;animation:kwaFlow 2s linear infinite;-webkit-mask:linear-gradient(transparent 30%,#000 50%,transparent 70%);mask:linear-gradient(transparent 30%,#000 50%,transparent 70%)}
+@keyframes kwaFlow{from{background-position:0 0}to{background-position:-88px 0}}
+.kwa-sc .fish{position:absolute;left:110px;right:70px;top:98px;display:flex;justify-content:space-around;z-index:2}.kwa-sc .fish i{font-style:normal;font-size:16px;animation:kwaSwim 2.4s var(--d) ease-in-out infinite alternate;transition:opacity .4s}.kwa-sc .fish i.gone{opacity:0}
+@keyframes kwaSwim{to{transform:translate(6px,-3px)}}
+.kwa-sc .boat{position:absolute;right:10px;top:68px;display:flex;flex-direction:column;align-items:center;z-index:2}.kwa-sc .boat span{font-size:32px;animation:islBob 2s ease-in-out infinite}.kwa-sc .boat small{font-size:9.5px;font-weight:900;color:#fff;padding:0 5px;border-radius:4px;background:rgb(0 0 0 / .5);white-space:nowrap}
+.kwa-sl{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.kwa-sl span{font-size:12.5px;font-weight:900}.kwa-sl b{font:900 20px "Courier New",monospace;color:var(--gold)}.kwa-sl input{width:100%;height:28px;accent-color:#ff8a4a}
+.kwa-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:5px}.kwa-nums>div{display:flex;flex-direction:column;align-items:center;padding:7px 4px;border-radius:12px;background:var(--panel2);text-align:center}.kwa-nums small{font-size:9.5px;font-weight:900;opacity:.8}.kwa-nums b{font:900 17px "Courier New",monospace}
+.kwa-nums .p b{color:var(--gold)}.kwa-nums .d b{color:#ff9a9a}.kwa-nums .t b{color:#8ac8ff}.kwa-nums .w{box-shadow:inset 0 0 0 2px #3ac87a}.kwa-nums .w b{color:#7cf29a}
+.kwa-letter{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:4px;color:#2a2418;background:repeating-linear-gradient(0deg,#fffdf4 0 22px,#e8e0c8 22px 23px);box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif;animation:cslIn .5s both}
+.kwa-letter small{font-weight:900;font-size:11px}.kwa-letter p{margin:0;font-size:13px;line-height:1.75;font-weight:600}.kwa-letter p b{color:#c0304a}.kwa-letter span{text-align:right;font-size:11.5px;font-weight:700}
+.kwa-ex{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:rgb(255 200 58 / .1);box-shadow:inset 3px 0 0 var(--gold);font-size:12px;line-height:1.6}.kwa-ex b{font-size:13px}
+.kwa-pols{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kwa-pb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px;border:0;border-radius:14px;background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--line);color:inherit;text-align:left;cursor:pointer}
+.kwa-pb span{font-size:22px}.kwa-pb b{font-size:12px;line-height:1.35}.kwa-pb small{font-size:9.5px;font-weight:700;opacity:.75;line-height:1.35}.kwa-pb em{font-style:normal;font-size:10.5px;font-weight:900;color:#7cf29a}.kwa-pb.on{box-shadow:inset 0 0 0 2.5px var(--gold)}.kwa-pb.done:not(.on){box-shadow:inset 0 0 0 1.5px #3ac87a}
+.kwa-rs{display:flex;flex-direction:column;gap:6px;animation:sgIn .35s both}.kwa-cq{text-align:center;font-size:12.5px;font-weight:800}.kwa-cq b{color:var(--gold);font-size:15px}
+.kwa-cmp{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.kwa-cmp .kwa-cap{font-size:10.5px;opacity:.7}
+.kwa-cmp .r{display:grid;grid-template-columns:1fr 46px;gap:2px 8px;align-items:center;font-size:12px;font-weight:800;animation:sgIn .3s var(--d) both}.kwa-cmp .r>span,.kwa-cmp .r>small{grid-column:1/3}.kwa-cmp .r>small{font-size:10px;opacity:.7;font-weight:700}
+.kwa-cmp .r>i{height:16px;border-radius:99px;background:rgb(255 255 255 / .08);overflow:hidden}.kwa-cmp em{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3ac87a,#7cf29a);animation:skdW 1.1s calc(var(--d) + .3s) cubic-bezier(.3,.7,.4,1) forwards}.kwa-cmp em.none{background:linear-gradient(90deg,#ff8a8a,#ffb3a0)}
+.kwa-cmp .r>b{text-align:right;font-family:"Courier New",monospace;font-size:14px}
+.kwa-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.kwa-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.kwa-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
+@media (prefers-reduced-motion:reduce){.kwa *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -11638,6 +11668,67 @@ function eggBody(){ const X=EGX||(EGX=eggNew(todayKey()*53+9,true)), V=eggS();
 AST.push({n:'たまごのかご',ic:'🥚',c:'#d8a85a',a:'#fff8e8',h:40,f:()=>eggOpen(),b:()=>eggS().day===todayKey()?0:'!'});
 try{ SMAP_G[1].shops.push('たまごのかご'); }catch(e){}
 try{ const C={id:'risk',ic:'🥚',n:'リスク分散',d:'1つのかごに ぜんぶ入れると 大きくふえるか 大きくへる。分けて持つと 大きくへりにくい。「たまごは1つのかごに盛るな」',shop:'たまごのかご',fn:'eggFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- 🏭 川のまち：上流の工場（あなた）が つくる量を えらぶ → 川が よごれて 下流の 漁師さんが こまる（外部性）。
+   つぎは 町長として ルール（なにもしない／よごした分 お金をはらう／フィルター義務／つくる量の上限）を えらび、工場（CPU）の反応と 町全体を くらべる。
+   数式：もうけ=10q−q²/2、漁の損=0.3q²（フィルター時 0.06q²、フィルター代 2/こ）。数字は ゲーム用。日本の公害と きまりの話は 実際の話 ---- */
+const KWA_POL=[
+  {k:'none',ic:'🤷',n:'なにもしない',d:'工場の 自由'},
+  {k:'tax',ic:'💴',n:'よごした分 お金を はらう',d:'1こ つくるごとに 3コインを 町へ（漁師さんの ために使う）'},
+  {k:'filter',ic:'🧪',n:'フィルターを つける きまり',d:'水を きれいにする 機械。1こ につき 2コイン かかる'},
+  {k:'cap',ic:'✋',n:'つくる量は 5こまで',d:'上限を きめる'}];
+let KWX=null;
+function kwaS(){ const P=S.prof; if(!P.kwa) P.kwa={day:0,n:0}; return P.kwa; }
+function kwaCalc(q,pol){ const t=pol==='tax'?3:0, fc=pol==='filter'?2:0, prof=(10-t-fc)*q-q*q/2, dmg=(pol==='filter'?.06:.3)*q*q, tax=t*q; return {q,prof,dmg,tax,town:prof+tax-dmg}; }
+function kwaBest(pol){ let b=null; for(let q=0;q<=10;q++){ if(pol==='cap'&&q>5) break; const c=kwaCalc(q,pol); if(!b||c.prof>b.prof) b=c; } return b; }
+function kwaOpen(){ KWX={ph:'intro',q:5,tried:{},daily:true}; openSheet('kwa'); sfx('open'); }
+function kwaScene(c,pol){ const dirty=Math.min(1,c.dmg/30), fish=Math.max(0,8-Math.round(dirty*8)), smoke=Math.round(c.q/2);
+  return `<div class="kwa-sc" style="--dirt:${dirty}"><div class="sky"></div>
+    <div class="fac"><div class="ch">${Array.from({length:smoke},(_,i)=>`<i style="--d:${i*.4}s">☁️</i>`).join('')}</div><span>🏭</span><small>工場</small>${pol==='filter'?'<em class="flt">🧪</em>':''}</div>
+    <div class="pipe"></div><div class="river"><i class="fl"></i></div>
+    <div class="fish">${Array.from({length:8},(_,i)=>`<i class="${i<fish?'':'gone'}" style="--d:${i*.3}s">🐟</i>`).join('')}</div>
+    <div class="boat"><span>🚣</span><small>漁師さん ${dirty>.6?'😢':dirty>.25?'😟':'😊'}</small></div></div>`; }
+function kwaNums(c){ return `<div class="kwa-nums"><div class="p"><small>🏭 工場の もうけ</small><b>${c.prof.toFixed(1)}</b></div><div class="d"><small>🎣 漁師さんの 損</small><b>−${c.dmg.toFixed(1)}</b></div>${c.tax?`<div class="t"><small>💴 町に 入るお金</small><b>+${c.tax.toFixed(0)}</b></div>`:''}<div class="w"><small>🏘️ 町全体</small><b>${c.town.toFixed(1)}</b></div></div>`; }
+function kwaQ(v){ const X=KWX; X.q=+v; const c=kwaCalc(X.q,'none'); const a=document.getElementById('kwaScene'); if(a) a.innerHTML=kwaScene(c,'none'); const n=document.getElementById('kwaNums'); if(n) n.innerHTML=kwaNums(c); const l=document.getElementById('kwaQv'); if(l) l.textContent=X.q; }
+function kwaDecide(){ const X=KWX; X.myq=X.q; X.ph='complain'; sfx('slam'); renderSheet(); }
+function kwaPol(k){ const X=KWX; X.pol=k; X.res=kwaBest(k); X.tried[k]=X.res; X.ph='policy'; sfx('select'); haptic(5); renderSheet(); }
+function kwaFin(){ const X=KWX, V=kwaS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('🏞️ 川を まもった！ 🪙+10'),400); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function kwaBody(){ const X=KWX||(KWX={ph:'intro',q:5,tried:{},daily:true}), V=kwaS();
+  const hd=`<span class="label">🏞️ EXTERNALITY · 川のまち</span>`;
+  if(X.ph==='intro') return `<div class="kwa">${hd}<h3 class="ttl">川のまち</h3>${kwaScene(kwaCalc(2,'none'),'none')}
+    <p class="kwa-lead">あなたは 川の <b>上流</b>にある 工場の 社長。たくさん つくるほど もうかる。でも 工場の 水は 川に 流れて、<b>下流</b>には 魚を とる 漁師さんが いる…</p>
+    <button class="btn gold big" style="width:100%" onclick="KWX.ph='run';sfx('select');renderSheet()">🏭 工場を うごかす</button>
+    <p class="note">数字は ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`;
+  if(X.ph==='run'){ const c=kwaCalc(X.q,'none');
+    return `<div class="kwa">${hd}<h3 class="ttl">① 社長として つくる量を きめる</h3>
+    <div id="kwaScene">${kwaScene(c,'none')}</div>
+    <div class="kwa-sl"><span>1日に つくる量 <b id="kwaQv">${X.q}</b>こ</span><input type="range" min="0" max="10" step="1" value="${X.q}" oninput="kwaQ(this.value)" aria-label="つくる量"></div>
+    <div id="kwaNums">${kwaNums(c)}</div>
+    <p class="note">社長の あなたが もらえるのは「工場の もうけ」だけ。いちばん もうかるのは？</p>
+    <button class="btn gold big" style="width:100%" onclick="kwaDecide()">✅ この量で けってい</button></div>`; }
+  if(X.ph==='complain'){ const c=kwaCalc(X.myq,'none'), best=kwaBest('none');
+    return `<div class="kwa">${hd}<h3 class="ttl">📮 漁師さんから 手紙が…</h3>${kwaScene(c,'none')}
+    <div class="kwa-letter"><small>工場の 社長さんへ</small><p>川の水が にごって、魚が ${c.dmg>12?'ほとんど':'かなり'} いなくなりました。わたしたちの 損は <b>${c.dmg.toFixed(1)}</b> です。工場は もうかっても、その分を はらうのは わたしたちです…</p><span>— 下流の 漁師より 🎣</span></div>
+    <div class="kwa-ex"><b>💡 これが「外部性」</b><span>工場の 売り買いに 入っていない 人（漁師さん）に、損が 出てしまうこと。社長は 自分の もうけだけを 見て きめるので、「町全体」では よくない 量に なりやすい。${X.myq>=9?'（あなたも 10こ近く えらんだね）':''}</span></div>
+    <button class="btn gold big" style="width:100%" onclick="KWX.ph='mayor';sfx('select');renderSheet()">🏛️ ② 町長になって ルールを きめる ›</button></div>`; }
+  if(X.ph==='mayor'||X.ph==='policy'){ const R=X.res, n=Object.keys(X.tried).length;
+    return `<div class="kwa">${hd}<h3 class="ttl">② 町長として ルールを えらぶ</h3>
+    <p class="kwa-lead">工場は ルールの中で、<b>自分の もうけが いちばん 大きくなる量</b>を えらぶよ。町全体が よくなるのは どれ？</p>
+    <div class="kwa-pols">${KWA_POL.map(P=>`<button class="kwa-pb${X.pol===P.k?' on':''}${X.tried[P.k]?' done':''}" onclick="kwaPol('${P.k}')"><span>${P.ic}</span><b>${P.n}</b><small>${P.d}</small>${X.tried[P.k]?`<em>町全体 ${X.tried[P.k].town.toFixed(1)}</em>`:''}</button>`).join('')}</div>
+    ${R?`<div class="kwa-rs" key="${X.pol}">${kwaScene(R,X.pol)}<div class="kwa-cq">工場は <b>${R.q}こ</b> つくることにした</div>${kwaNums(R)}</div>`:''}
+    ${n>=2?`<button class="btn gold big" style="width:100%" onclick="kwaFin()">📊 くらべて まとめ ›</button>`:'<p class="note" style="text-align:center">2つ以上 ためしてみよう</p>'}</div>`; }
+  const T=KWA_POL.filter(P=>X.tried[P.k]).map(P=>({...P,...X.tried[P.k]})), mx=Math.max(...T.map(t=>Math.max(t.town,1)));
+  return `<div class="kwa">${hd}<h3 class="ttl">どのルールが よかった？</h3>
+    <div class="kwa-cmp">${T.map((t,i)=>`<div class="r" style="--d:${i*.2}s"><span>${t.ic} ${t.n}</span><i><em class="${t.k}" style="--w:${Math.max(0,t.town)/mx*100}%"></em></i><b>${t.town.toFixed(1)}</b><small>工場 ${t.q}こ・もうけ ${t.prof.toFixed(0)}・漁の損 ${t.dmg.toFixed(0)}</small></div>`).join('')}<small class="kwa-cap">町全体 ＝ 工場の もうけ ＋ 町に入るお金 − 漁師さんの 損</small></div>
+    <div class="kwa-ex"><b>ルールで「見えない 損」を 計算に 入れる</b><span>よごした分 お金を はらうと、工場は 自分で つくる量を へらす。フィルターや 上限も 川を まもる。どれにも いいところと 気になるところが あるよ（お金の むき・工場の 自由・見はりの 手間 など）</span></div>
+    <div class="kwa-pin"><small>📜 本物の話</small><p>日本でも むかし、工場の けむりや 排水で 多くの人が 病気になる「<b>公害</b>」が 起きた。それを 二度と くりかえさないように、空気や 水を まもる 法律や きまりが つくられてきたんだ</p></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> 売る人と 買う人だけ 見ていると、<span class="fk-em">川の むこうの 人</span>が 見えなくなる。みんなの 川を まもるのも、ルールの だいじな 役目なんだね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="KWX={ph:'run',q:5,tried:{},daily:false};sfx('deal');renderSheet()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">数字は ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'川のまち',ic:'🏞️',c:'#2a8a9a',a:'#e8fbff',h:186,f:()=>kwaOpen(),b:()=>kwaS().day===todayKey()?0:'!'});
+try{ SMAP_G[2].shops.push('川のまち'); }catch(e){}
+try{ const C={id:'ext',ic:'🏞️',n:'外部性',d:'売り買いに入っていない人に 損（や得）が出ること。川をよごす工場など。ルールで「見えない損」を計算に入れる',shop:'川のまち',fn:'kwaFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -12931,6 +13022,7 @@ function renderSheet(){
   else if(k==='isl') body=islBody();
   else if(k==='kad') body=kadBody();
   else if(k==='egg') body=eggBody();
+  else if(k==='kwa') body=kwaBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
