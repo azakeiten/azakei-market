@@ -6736,6 +6736,35 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .jol-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.jol-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.jol-why i{font-style:normal;font-size:18px}.jol-why span b{color:var(--gold)}
 .jol-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.jol-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.jol-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
 @media (prefers-reduced-motion:reduce){.jol *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🔍 フリマ広場 */
+.frm{display:flex;flex-direction:column;gap:10px}.frm>*{flex:none}
+.frm-lead{margin:0;font-size:12.5px;line-height:1.65;font-weight:700}.frm-lead b{color:var(--gold)}
+.frm-tents{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;border-radius:16px;background:linear-gradient(180deg,#bfe4ff 0 50%,#c8b890 50%)}
+.frm-tents>div{display:flex;flex-direction:column;align-items:center}.frm-tents i{width:100%;height:22px;clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--c)}.frm-tents span{width:86%;padding:4px 0;text-align:center;background:#fff8e8;font-size:22px;border-radius:0 0 6px 6px}
+.frm-how{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.frm-how>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;background:var(--panel2);font-size:11px;font-weight:800}.frm-how i{font-style:normal;font-size:22px}
+.frm-top{display:flex;align-items:center;justify-content:space-between}.frm-top span{font-size:12px;font-weight:800}.frm-top b{font:900 18px "Courier New",monospace}.frm-top b.up,.frm-res.up,.frm-log b.up{color:#7cf29a}.frm-top b.dn,.frm-res.dn,.frm-log b.dn{color:#ff9a9a}
+.frm-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 14px 14px;border-radius:18px;background:linear-gradient(180deg,#fff8e8,#f0e4c8);color:#2a2418;box-shadow:0 10px 22px rgb(0 0 0 / .4);animation:advIn .45s cubic-bezier(.2,.8,.3,1.1) both;transition:box-shadow .3s}
+.frm-card.good{box-shadow:0 0 0 3px #3ac87a,0 10px 22px rgb(0 0 0 / .4)}.frm-card.bad{box-shadow:0 0 0 3px #ff5a5a,0 10px 22px rgb(0 0 0 / .4)}
+.frm-card .sel{position:absolute;left:12px;top:10px;display:flex;flex-direction:column;align-items:center;font-size:28px}.frm-card .sel small{font-size:9px;font-weight:900;opacity:.6}
+.frm-card .itm{position:relative;font-size:70px;line-height:1.1}.frm-card .itm .mk{position:absolute;right:-18px;top:-6px;font-style:normal;font-size:30px;animation:jolPop .4s both}
+.frm-card .lens{position:absolute;left:-10px;top:10px;font-style:normal;font-size:34px;animation:frmScan 1s ease-in-out both}@keyframes frmScan{0%{transform:translate(-20px,10px)}50%{transform:translate(50px,-10px)}100%{transform:translate(0,0);opacity:0}}
+.frm-card>b{font-size:15px}.frm-card .tag{position:absolute;right:12px;top:12px;padding:3px 10px;border-radius:99px;background:#ff5a8a;color:#fff;font-style:normal;font-size:12px;font-weight:900;transform:rotate(8deg)}
+.frm-card .pr{font:900 26px "Courier New",monospace;color:#c0304a}.frm-card .pr::after{content:'コイン';font-size:11px;margin-left:2px}
+.frm-card .qa{padding:5px 12px;border-radius:10px;font-size:12.5px;font-weight:900;animation:jolPop .4s .2s both}.frm-card .qa.g{background:#d8ffe4;color:#1a6a3a}.frm-card .qa.b{background:#ffe0e0;color:#a02a2a}
+.frm-card.bad .itm span{filter:grayscale(.5) sepia(.4);display:inline-block;animation:rcyShake .4s .1s both}
+.frm-act{display:grid;grid-template-columns:1fr 1fr;gap:6px}.frm-act .btn{padding:12px 6px;font-size:13px}.frm-act .btn.gold{grid-column:1/3}
+.frm-res{text-align:center;padding:10px;border-radius:12px;background:var(--panel2);font-size:14px;font-weight:900;animation:sgIn .3s .2s both}
+.frm-log{display:flex;flex-direction:column;gap:4px}.frm-log>div{display:grid;grid-template-columns:32px 1fr auto 52px;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--panel2);font-size:12px;font-weight:800}.frm-log span{font-size:20px}.frm-log i{font-style:normal}.frm-log small{opacity:.8}.frm-log b{text-align:right;font-family:"Courier New",monospace;font-size:14px}
+.frm-ex{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:rgb(255 200 58 / .1);box-shadow:inset 3px 0 0 var(--gold);font-size:12px;line-height:1.6}.frm-ex>b{font-size:13px}.frm-ex span b{color:var(--gold)}
+.frm-mkt{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:12px 8px;border-radius:16px;background:linear-gradient(180deg,#bfe4ff 0 40%,#c8b890 40%)}
+.frm-sl{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:10px;background:#fff8e8;color:#2a2418;transition:opacity .6s,transform .6s;animation:sgIn .3s var(--d) both}.frm-sl span{font-size:24px}.frm-sl i{font-style:normal;font-size:14px}.frm-sl em{font-style:normal;font-size:7px}
+.frm-sl.frm-leave{animation:frmLeave 1.2s var(--d) ease-in-out infinite alternate}@keyframes frmLeave{to{transform:translateX(-4px) rotate(-6deg)}}
+.frm-sl.frm-gone{opacity:.15;transform:translateY(10px) scale(.85);filter:grayscale(1)}.frm-sl.frm-back.frm-g{box-shadow:0 0 0 2px #3ac87a;animation:jolPop .4s var(--d) both}
+.frm-price{text-align:center;font-size:12.5px;font-weight:800}.frm-price b{font:900 20px "Courier New",monospace;color:var(--gold)}
+.frm-fix{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.frm-fix>b{font-size:13px;text-align:center}.frm-fix .btn{font-size:12px;padding:10px 4px}
+.frm-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.frm-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.frm-why i{font-style:normal;font-size:18px}.frm-why span b{color:var(--gold)}
+.frm-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.frm-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.frm-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
+@media (prefers-reduced-motion:reduce){.frm *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -11907,6 +11936,68 @@ function jolBody(){ const X=JLX||(JLX=jolNew(true)), V=jolS();
 AST.push({n:'うれしさメーター',ic:'😋',c:'#e8783a',a:'#fff4e8',h:22,f:()=>jolOpen(),b:()=>jolS().day===todayKey()?0:'!'});
 try{ SMAP_G[1].shops.push('うれしさメーター'); }catch(e){}
 try{ const C={id:'mu',ic:'😋',n:'限界効用',d:'同じ物は「もう1こ」のうれしさが へっていく。水はたくさんあるから安く、ダイヤは少ないから高い（水とダイヤのなぞ）',shop:'うれしさメーター',fn:'jolFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- 🔍 フリマ広場：① 買う人として、中古品（いい物 or ハズレ）を 見た目だけで 買うか／しらべる（100コイン）か えらぶ×5回。
+   ② 売る人10人の 市場を 見る：買う人は 中身が わからないので「平均」しか はらわない → いい物の 人が 帰ってしまい ハズレだけに（レモン市場）→ 評価・保証で 回復。
+   アカロフ（1970年の論文・2001年ノーベル経済学賞）は 実際の話。値段・数字は ゲーム用 ---- */
+const FRM_IT=[{ic:'🎮',n:'ゲーム機'},{ic:'🎧',n:'ヘッドホン'},{ic:'📷',n:'カメラ'},{ic:'🚲',n:'じてんしゃ'},{ic:'⌚',n:'うで時計'},{ic:'🎸',n:'ギター'}];
+const FRM_SEL=['🦝','🐱','🐶','🦊','🐻','🐰'];
+let FRMX=null;
+function frmS(){ const P=S.prof; if(!P.frm) P.frm={day:0,n:0}; return P.frm; }
+function frmNew(seed,daily){ const R=mulberry(seed), q=[1,0,1,0,R()<.5?1:0].map(v=>[R(),v]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+  return {r:0, q, it:[0,1,2,3,4].map(()=>Math.floor(R()*FRM_IT.length)), sl:[0,1,2,3,4].map(()=>Math.floor(R()*FRM_SEL.length)), sc:0, log:[], seen:false, ph:'intro', daily}; }
+function frmOpen(){ FRMX=frmNew(todayKey()*59+5,true); openSheet('frm'); sfx('open'); }
+function frmInsp(){ const X=FRMX; if(X.seen) return; X.seen=true; X.sc-=100; sfx('flip'); haptic(6); renderSheet(); }
+function frmBuy(b){ const X=FRMX, g=X.q[X.r], v=b?(g?1000:200)-700:0; X.sc+=v; X.log.push({g,b,seen:X.seen,v:v-(X.seen?100:0)}); X.ph='res'; sfx(b?(g?'fanfare':'slam'):'click'); haptic(b&&!g?20:6); renderSheet(); }
+function frmNext(){ const X=FRMX; X.r++; X.seen=false; if(X.r>=5){ X.ph='buyEnd'; } else X.ph='buy'; sfx('flip'); renderSheet(); }
+const FRM_M=[{g:1,v:800},{g:1,v:800},{g:1,v:800},{g:1,v:800},{g:1,v:800},{g:0,v:100},{g:0,v:100},{g:0,v:100},{g:0,v:100},{g:0,v:100}];
+function frmMkt(step){ const X=FRMX; X.mk=step; sfx(step===1?'whoosh':step===2?'slam':'select'); renderSheet(); }
+function frmFix(k){ const X=FRMX; X.fix=k; X.mk=3; sfx('fanfare'); renderSheet(); }
+function frmFin(){ const X=FRMX, V=frmS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('🔍 フリマ名人！ 🪙+10'),400); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function frmBody(){ const X=FRMX||(FRMX=frmNew(todayKey()*59+5,true)), V=frmS();
+  const hd=`<span class="label">🔍 FLEA MARKET · フリマ広場</span>`;
+  if(X.ph==='intro') return `<div class="frm">${hd}<h3 class="ttl">フリマ広場</h3>
+    <div class="frm-tents">${['#e8434a','#3a8ad8','#3ac87a','#ffc83a'].map((c,i)=>`<div style="--c:${c}"><i></i><span>${['🎮','📷','🎧','🚲'][i]}</span></div>`).join('')}</div>
+    <p class="frm-lead">中古品の フリマ。ぜんぶ「<b>美品！</b>」と 書いてあるけど… 中身が <b>いい物</b>（ねうち1000）か <b>ハズレ</b>（ねうち200）かは、<b>売る人しか 知らない</b>。ねだんは どれも 700。</p>
+    <div class="frm-how"><div><i>🛒</i><span>そのまま 買う</span></div><div><i>🔍</i><span>100で しらべる</span></div><div><i>🙅</i><span>買わない</span></div></div>
+    <button class="btn gold big" style="width:100%" onclick="FRMX.ph='buy';sfx('select');renderSheet()">🛍️ フリマへ（5回）</button>
+    <p class="note">数字は ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`;
+  if(X.ph==='buy'||X.ph==='res'){ const I=FRM_IT[X.it[X.r]], g=X.q[X.r], L=X.ph==='res'?X.log[X.log.length-1]:null, show=X.seen||L;
+    return `<div class="frm">${hd}<div class="frm-top"><h3 class="ttl">${X.r+1}こめ / 5</h3><span>トク <b class="${X.sc>=0?'up':'dn'}">${X.sc>=0?'+':''}${X.sc}</b></span></div>
+    <div class="frm-card${show?(g?' good':' bad'):''}" key="${X.r}"><div class="sel">${FRM_SEL[X.sl[X.r]]}<small>売る人</small></div>
+      <div class="itm"><span>${I.ic}</span>${show?`<i class="mk">${g?'✨':'💥'}</i>`:''}${X.seen&&!L?'<i class="lens">🔍</i>':''}</div>
+      <b>${I.n}</b><em class="tag">美品！</em><div class="pr">700</div>
+      ${show?`<div class="qa ${g?'g':'b'}">${g?'✅ いい物！ ねうち 1000':'⚠️ ハズレ… こわれかけ。ねうち 200'}</div>`:''}</div>
+    ${L?`<div class="frm-res ${L.v>=0?'up':'dn'}">${L.b?(L.g?`🎉 いい物を 買えた！ ${L.v>=0?'+':''}${L.v}`:`😣 ハズレを 買っちゃった… ${L.v}`):`🙅 買わなかった ${L.seen?'（しらべ代 −100）':'（±0）'}`}</div>
+      <button class="btn gold big" style="width:100%" onclick="frmNext()">${X.r<4?'つぎの 品物 ›':'けっか ›'}</button>`
+    :`<div class="frm-act"><button class="btn ghost" onclick="frmBuy(0)">🙅 買わない</button>${X.seen?'':'<button class="btn ghost" onclick="frmInsp()">🔍 しらべる（−100）</button>'}<button class="btn gold" onclick="frmBuy(1)">🛒 700で 買う</button></div>`}</div>`; }
+  if(X.ph==='buyEnd'){ const ins=X.log.filter(l=>l.seen).length;
+    return `<div class="frm">${hd}<h3 class="ttl">① 買う人として：${X.sc>=0?'+':''}${X.sc}</h3>
+    <div class="frm-log">${X.log.map((l,i)=>`<div><span>${FRM_IT[X.it[i]].ic}</span><i>${l.g?'✨いい物':'💥ハズレ'}</i><small>${l.seen?'🔍':''}${l.b?'🛒買った':'🙅'}</small><b class="${l.v>=0?'up':'dn'}">${l.v>=0?'+':''}${l.v}</b></div>`).join('')}</div>
+    <div class="frm-ex"><b>💡 売る人は 中身を 知っている。買う人は 知らない</b><span>これを「<b>情報の 非対称性</b>（じょうほうの ひたいしょうせい）」という。見た目だけで 買うのは かけに なるね。${ins?'しらべると、ハズレを さけられた！':'100はらって しらべると、ハズレを さけられたよ'}</span></div>
+    <button class="btn gold big" style="width:100%" onclick="FRMX.ph='mkt';FRMX.mk=0;sfx('select');renderSheet()">② 市場ぜんたいを 見てみる ›</button></div>`; }
+  if(X.ph==='mkt'){ const k=X.mk||0, left=k>=2&&k<3?FRM_M.map(m=>m.g?0:1):k>=1&&k<2?FRM_M.map(m=>m.g?.5:1):FRM_M.map(()=>1), price=k===0?'？':k===1?'600':k===2?'200':(X.fix==='rev'?'⭐で わかる':'🛡️ 保証つき');
+    const sellers=FRM_M.map((m,i)=>{ const gone=k===2&&m.g, leaving=k===1&&m.g; return `<div class="frm-sl${m.g?' frm-g':' frm-b'}${gone?' frm-gone':''}${leaving?' frm-leave':''}${k===3?' frm-back':''}" style="--d:${i*.08}s"><span>${FRM_SEL[i%6]}</span><i>${k>=3||!(k===0)?(m.g?'✨':'💥'):'？'}</i>${k===3&&m.g?'<em>'+(X.fix==='rev'?'⭐⭐⭐':'🛡️')+'</em>':''}</div>`; }).join('');
+    const msg=[`売る人が 10人。<b>5人は いい物</b>（売るなら 800は ほしい）、<b>5人は ハズレ</b>（100で いい）。買う人には 見分けが つかない…`,
+      `買う人は「半分は ハズレかも」と考えて、<b>平均の 600</b> しか はらわない。いい物の 人は「600じゃ 売れない！」…`,
+      `いい物の 人が みんな 帰ってしまった！ 残りは <b>ハズレだけ</b>。買う人は もう <b>200</b> しか はらわない。フリマが つまらなくなった…`,
+      `${X.fix==='rev'?'⭐ <b>評価</b>（前に 買った人の 感想）で、いい物の 人が わかるように なった！':'🛡️ <b>保証</b>（こわれていたら 返品OK）で、買う人が 安心できる！'} いい物は <b>900</b>で 売れて、いい物の 人が もどってきた！`][Math.min(k,3)];
+    return `<div class="frm">${hd}<h3 class="ttl">② フリマ市場 ${['1日め','2日め','3日め','ルール追加！'][Math.min(k,3)]}</h3>
+    <div class="frm-mkt">${sellers}</div>
+    <div class="frm-price">買う人が はらう ねだん：<b>${price}</b></div>
+    <p class="frm-lead">${msg}</p>
+    ${k<2?`<button class="btn gold big" style="width:100%" onclick="frmMkt(${k+1})">つぎの日 ›</button>`:k===2?`<div class="frm-fix"><b>🛠️ どうすれば いい物が もどる？</b><div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="frmFix('rev')">⭐ 評価を 見えるように</button><button class="btn ghost" style="flex:1" onclick="frmFix('war')">🛡️ 保証・返品OK</button></div></div>`:`<button class="btn gold big" style="width:100%" onclick="frmFin()">📜 まとめ ›</button>`}</div>`; }
+  return `<div class="frm">${hd}<h3 class="ttl">情報の 差を うめる くふう</h3>
+    <div class="frm-why"><div><i>🍋</i><span>中身が わからないと、いい物が 市場から 消えて ハズレだけ 残る。アメリカでは ハズレの 中古車を「<b>レモン</b>」と よぶので、これを <b>レモン市場</b> という</span></div>
+      <div><i>⭐</i><span><b>評価・レビュー</b>：前に 買った人の 声で わかる</span></div><div><i>🛡️</i><span><b>保証・返品</b>：ハズレでも あとで 取りかえせる</span></div><div><i>🔍</i><span><b>検品・しらべる人</b>：プロが 中身を たしかめる</span></div></div>
+    <div class="frm-pin"><small>📜 本物の話</small><p>アメリカの 経済学者 ジョージ・アカロフは 1970年の 論文で、中古車の 例を つかって この しくみを 説明した。この研究などで 2001年に <b>ノーベル経済学賞</b>を 受けたよ</p></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> 「美品！」って 書いてあっても、<span class="fk-em">それを 書いたのは 売る人</span>。評価や 返品の ルールを たしかめてから 買おうね。売るときは 正直に 書くのが いちばんの 宣伝だよ</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="FRMX=frmNew((Math.random()*1e9)|0,false);FRMX.ph='buy';sfx('deal');renderSheet()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'フリマ広場',ic:'🔍',c:'#d8a03a',a:'#fff8e6',h:38,f:()=>frmOpen(),b:()=>frmS().day===todayKey()?0:'!'});
+try{ SMAP_G[2].shops.push('フリマ広場'); }catch(e){}
+try{ const C={id:'info',ic:'🍋',n:'情報の非対称性',d:'売る人は中身を知っていて 買う人は知らない。そのままだと いい物が消える（レモン市場）。評価・保証・検品で 情報の差をうめる',shop:'フリマ広場',fn:'frmFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -13203,6 +13294,7 @@ function renderSheet(){
   else if(k==='kwa') body=kwaBody();
   else if(k==='kyo') body=kyoBody();
   else if(k==='jol') body=jolBody();
+  else if(k==='frm') body=frmBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
