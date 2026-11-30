@@ -6505,6 +6505,36 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .twn-day>div{position:relative;display:grid;grid-template-columns:28px 52px 1fr;align-items:center;gap:4px;font-size:12px;line-height:1.45;animation:sgIn .3s var(--d) both}.twn-day i{font-style:normal;font-size:20px;margin-left:-22px;width:26px;text-align:center;background:var(--panel2)}.twn-day b{color:var(--gold);font-size:12px}
 .twn-fact{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:rgb(255 255 255 / .05);font-size:12px;line-height:1.65}.twn-fact>b{font-size:13px}.twn-fact span b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.twn-car{animation-duration:20s!important}.twn-cl{animation:none}}
+/* ⚡ でんき司令室 */
+.pwr{display:flex;flex-direction:column;gap:10px}.pwr>*{flex:none}
+.pwr-hero{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgb(255 200 58 / .22),var(--panel2))}.pwr-hero>span{font-size:44px}.pwr-hero>div{display:flex;flex-direction:column;gap:3px}.pwr-hero b{font-size:15px}.pwr-hero small{font-size:11.5px;line-height:1.55;font-weight:700;opacity:.9}.pwr-hero small b{font-size:11.5px;color:var(--gold)}
+.pwr-src{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.pwr-src>div{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:6px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--panel2)}.pwr-src i{grid-row:1/3;font-style:normal;font-size:24px}.pwr-src b{font-size:12.5px}.pwr-src small{font-size:10px;font-weight:700;opacity:.8;line-height:1.35}.pwr-src small b{font-size:10px;color:#ff9a6a}
+.pwr-tip{margin:0;padding:8px 12px;border-radius:12px;background:rgb(124 242 154 / .1);font-size:12px;font-weight:800;line-height:1.5}
+.pwr-top{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;border-radius:12px;background:#0c1018;box-shadow:inset 0 0 0 1.5px #2a3a4a}
+.pwr-clk{display:flex;align-items:center;gap:6px}.pwr-clk i{font-style:normal;font-size:18px}.pwr-clk b{font:900 20px "Courier New",monospace;color:#7cf2ff}.pwr-dm{font-size:11.5px;font-weight:800}.pwr-dm b{font:900 15px "Courier New",monospace;color:var(--gold)}
+.pwr-gauge{position:relative;height:118px;border-radius:16px;background:radial-gradient(circle at 50% 100%,#1a2230,#0c1018);box-shadow:inset 0 0 0 2px #2a3a4a;overflow:hidden;transition:box-shadow .3s}
+.pwr-gauge.warn{box-shadow:inset 0 0 0 2px #ffc83a}.pwr-gauge.bad{box-shadow:inset 0 0 0 3px #ff4a4a,0 0 16px rgb(255 74 74 / .5);animation:pwrAlarm .5s ease-in-out infinite alternate}
+@keyframes pwrAlarm{to{background:radial-gradient(circle at 50% 100%,#3a1a1a,#1a0c0c)}}
+.pwr-gauge .arc{position:absolute;left:50%;bottom:-70px;width:200px;height:200px;margin-left:-100px;border-radius:50%;overflow:hidden;-webkit-mask:radial-gradient(circle,transparent 66px,#000 67px);mask:radial-gradient(circle,transparent 66px,#000 67px)}
+.pwr-gauge .z{position:absolute;inset:0;border-radius:50%}
+.pwr-gauge .r1{background:conic-gradient(from -90deg,#ff4a4a 0 30deg,transparent 30deg)}.pwr-gauge .y1{background:conic-gradient(from -60deg,#ffc83a 0 30deg,transparent 30deg)}.pwr-gauge .g{background:conic-gradient(from -30deg,#3ac87a 0 60deg,transparent 60deg)}.pwr-gauge .y2{background:conic-gradient(from 30deg,#ffc83a 0 30deg,transparent 30deg)}.pwr-gauge .r2{background:conic-gradient(from 60deg,#ff4a4a 0 30deg,transparent 30deg)}
+.pwr-gauge .nd{position:absolute;left:50%;bottom:30px;width:4px;height:84px;margin-left:-2px;border-radius:2px;background:#fff;transform-origin:50% 100%;transition:transform .1s linear;box-shadow:0 0 6px rgb(255 255 255 / .6)}
+.pwr-gauge .nd::after{content:'';position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff}
+.pwr-gauge>b{position:absolute;left:12px;top:8px;font:900 22px "Courier New",monospace;color:#7cf2ff}.pwr-gauge>b small{font-size:11px;margin-left:2px}
+.pwr-gauge>em{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-style:normal;font-size:11.5px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000}
+.pwr-cvw{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:12px;background:#0c1018;box-shadow:inset 0 0 0 1.5px #2a3a4a}
+.pwr-cvw canvas{width:100%;height:auto;aspect-ratio:320/120;background:repeating-linear-gradient(0deg,transparent 0 29px,rgb(255 255 255 / .06) 29px 30px);border-radius:6px}
+.pwr-lg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:10.5px;font-weight:800}.pwr-lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:-1px}.pwr-lg b{font-family:"Courier New",monospace;margin-left:2px}
+.pwr-ctl{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,#2a2e38,#1a1d24);box-shadow:inset 0 0 0 1.5px #3a4050}
+.pwr-lv{display:flex;flex-direction:column;gap:4px}.pwr-lv span{font-size:12px;font-weight:900}.pwr-lv b{font:900 15px "Courier New",monospace;color:#ff9a6a}
+.pwr-lv input{width:100%;height:28px;accent-color:#ff8a4a}
+.pwr-bt{display:flex;align-items:center;gap:8px}.pwr-bat{position:relative;flex:none;width:60px;height:28px;border-radius:5px;box-shadow:inset 0 0 0 2px #7cf29a;overflow:hidden}.pwr-bat::after{content:'';position:absolute;right:-5px;top:9px;width:4px;height:10px;background:#7cf29a;border-radius:0 2px 2px 0}
+.pwr-bat i{position:absolute;left:2px;top:2px;bottom:2px;width:calc((100% - 4px) * var(--b) / 100%);max-width:calc(100% - 4px);background:linear-gradient(90deg,#3ac87a,#7cf29a);border-radius:3px}
+.pwr-bat i{width:calc(var(--b) * .93)}.pwr-bat b{position:absolute;inset:0;display:grid;place-items:center;font:900 12px "Courier New",monospace;color:#fff;text-shadow:0 1px 2px #000}
+.pwr-bm{flex:1;display:flex;gap:3px;padding:3px;border-radius:10px;background:rgb(0 0 0 / .3)}.pwr-bm button{flex:1;padding:8px 2px;border:0;border-radius:8px;background:none;color:inherit;font-size:12px;font-weight:900;cursor:pointer}.pwr-bm button.on{background:#3ac87a;color:#0a2a1a}
+.pwr-res{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border-radius:16px;background:linear-gradient(180deg,rgb(255 200 58 / .2),var(--panel2));box-shadow:inset 0 0 0 2px var(--gold);animation:fxrPop .5s both;text-align:center}.pwr-res>b{font-size:30px;color:var(--gold);letter-spacing:4px}.pwr-res span{font-weight:900;font-size:12.5px}.pwr-res em{font-style:normal;font:900 20px "Courier New",monospace;color:#7cf2ff}.pwr-res small{font-size:11px;font-weight:700;opacity:.8}
+.pwr-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.pwr-why>b{font-size:13px}.pwr-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5}.pwr-why i{font-style:normal;font-size:18px}.pwr-why span b{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.pwr-gauge.bad{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -11174,6 +11204,75 @@ function twnBody(){ const X=TWX||(TWX={got:[],miss:0,ph:'intro',daily:true}), V=
 AST.push({n:'税金さがしタウン',ic:'🏙️',c:'#3a8a6a',a:'#eafff6',h:160,f:()=>twnOpen(),b:()=>twnS().day===todayKey()?0:'!'});
 try{ SMAP_G[2].shops.push('税金さがしタウン'); }catch(e){}
 try{ const C={id:'pub',ic:'🏙️',n:'税金と公共サービス',d:'学校・道路・消防・ごみ集めなどは みんなで出しあう 税金で なりたつ。子どもも 買い物で 消費税を はらっている',shop:'税金さがしタウン',fn:'twnFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- ⚡ でんき司令室：朝6時〜夜0時を 45秒で。使う電気（需要）と つくる電気（供給）を いつも同じにする「同時同量」を リアルタイムで体験。
+   太陽光は天気しだい・火力は ゆっくりしか 動かせない・蓄電池で ためる。数字は ゲーム用。50Hz/60Hz・燃料の多くを輸入 は実際の話 ---- */
+const PWR_N=450, PWR_W=320, PWR_H=120;
+let PWX=null, PWT=0;
+function pwrS(){ const P=S.prof; if(!P.pwr) P.pwr={day:0,n:0,best:0}; return P.pwr; }
+function pwrG(h,c,w){ return Math.exp(-((h-c)*(h-c))/(2*w*w)); }
+function pwrDem(h){ return 48+16*pwrG(h,8,1.4)+10*pwrG(h,13,2.4)+30*pwrG(h,19,1.7)-12*pwrG(h,24,1.6); }
+function pwrNew(seed,daily){ const R=mulberry(seed), cl=[]; let c=1; for(let i=0;i<=PWR_N;i++){ if(i%30===0) c=R()<.35?.3+R()*.3:.85+R()*.15; cl.push(c); }
+  const sm=cl.map((_,i)=>{ let a=0,n=0; for(let j=Math.max(0,i-20);j<=Math.min(PWR_N,i+20);j++){ a+=cl[j]; n++; } return a/n; });
+  const wd=[]; let w=8; for(let i=0;i<=PWR_N;i++){ w+=(R()-.5)*.6; w=Math.max(3,Math.min(14,w)); wd.push(w); }
+  return {cl:sm, wd, i:0, T:40, tgt:40, bat:30, mode:0, green:0, red:0, fuel:0, sol:0, tot:0, ph:'intro', daily}; }
+function pwrOpen(){ PWX=pwrNew(todayKey()*47+3,true); openSheet('pwr'); sfx('open'); }
+function pwrStop(){ if(PWT){ clearInterval(PWT); PWT=0; } }
+function pwrGo(){ const X=PWX; X.ph='play'; sfx('select'); renderSheet(); const cv=document.getElementById('pwrCv'); if(cv){ const c=cv.getContext('2d'); c.clearRect(0,0,PWR_W,PWR_H); }
+  pwrStop(); PWT=setInterval(pwrTick,100); }
+function pwrTgt(v){ PWX.tgt=+v; const e=document.getElementById('pwrTv'); if(e) e.textContent=Math.round(v); }
+function pwrMode(m){ PWX.mode=m; sfx('click'); haptic(4); document.querySelectorAll('.pwr-bm button').forEach(b=>b.classList.toggle('on',+b.dataset.m===m)); }
+function pwrTick(){ const X=PWX; if(!X||X.ph!=='play'||S.sheet!=='pwr'){ pwrStop(); return; }
+  const i=X.i, h=6+i/PWR_N*18, D=pwrDem(h), So=40*Math.max(0,Math.sin(Math.PI*(h-6)/12))*X.cl[i], Wi=X.wd[i];
+  X.T+=Math.max(-.6,Math.min(.6,X.tgt-X.T));
+  let Bt=0; if(X.mode===1&&X.bat<100){ Bt=-Math.min(15,(100-X.bat)*2); } else if(X.mode===-1&&X.bat>0){ Bt=Math.min(15,X.bat*2); }
+  X.bat=Math.max(0,Math.min(100,X.bat-Bt*.05));
+  const sup=So+Wi+X.T+Bt, bal=sup-D, ab=Math.abs(bal); X.tot++; if(ab<=6) X.green++; else if(ab>12) X.red++;
+  X.fuel+=X.T; X.sol+=So+Wi; X.dem=(X.dem||0)+D;
+  const cv=document.getElementById('pwrCv'); if(cv){ const c=cv.getContext('2d'), x=i/PWR_N*PWR_W, sc=PWR_H/110, w=PWR_W/PWR_N+.6; let y=PWR_H;
+    [[So,'#ffc83a'],[Wi,'#6ad8e8'],[X.T,'#ff8a4a'],[Math.max(0,Bt),'#7cf29a']].forEach(([v,col])=>{ const hh=v*sc; c.fillStyle=col; c.fillRect(x,y-hh,w,hh); y-=hh; });
+    if(X.lastD!=null){ c.strokeStyle='#fff'; c.lineWidth=2; c.beginPath(); c.moveTo(x-PWR_W/PWR_N,PWR_H-X.lastD*sc); c.lineTo(x,PWR_H-D*sc); c.stroke(); } X.lastD=D; }
+  const nd=document.getElementById('pwrNd'); if(nd) nd.style.transform=`rotate(${Math.max(-85,Math.min(85,bal*5))}deg)`;
+  const g=document.getElementById('pwrGauge'); if(g) g.className='pwr-gauge '+(ab<=6?'ok':ab<=12?'warn':'bad');
+  const q=id=>document.getElementById(id); if(q('pwrHz')) q('pwrHz').textContent=(50+Math.max(-.5,Math.min(.5,bal*.01))).toFixed(2);
+  if(q('pwrClk')) q('pwrClk').textContent=String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor((h%1)*60/10)*10).padStart(2,'0');
+  if(q('pwrSky')) q('pwrSky').textContent=h>=18.5?'🌙':X.cl[i]<.7?'☁️':'☀️';
+  if(q('pwrD')) q('pwrD').textContent=Math.round(D); if(q('pwrSu')) q('pwrSu').textContent=Math.round(sup);
+  if(q('pwrSo')) q('pwrSo').textContent=Math.round(So); if(q('pwrWi')) q('pwrWi').textContent=Math.round(Wi); if(q('pwrT')) q('pwrT').textContent=Math.round(X.T);
+  if(q('pwrBat')) q('pwrBat').style.setProperty('--b',X.bat+'%'); if(q('pwrBv')) q('pwrBv').textContent=Math.round(X.bat);
+  if(q('pwrMsg')) q('pwrMsg').textContent=ab<=6?'✅ ちょうどいい！':bal>12?'⚠️ つくりすぎ！ 火力を さげるか 充電':bal>5?'つくる電気が ちょっと多い':bal<-12?'🚨 たりない！ 停電しそう… 火力を 上げて！':'つくる電気が ちょっと少ない';
+  if(ab>12 && i%10===0){ haptic(10); }
+  X.i++; if(X.i>PWR_N){ pwrStop(); pwrFin(); } }
+function pwrFin(){ const X=PWX, V=pwrS(); X.ph='end'; V.n=(V.n||0)+1; X.pct=Math.round(X.green/X.tot*100); V.best=Math.max(V.best||0,X.pct);
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); const c=10+(X.pct>=80?5:0); S.prof.coin=(S.prof.coin||0)+c; setTimeout(()=>toast('⚡ 司令室おつかれさま！ 🪙+'+c),400); }
+  saveProfile(); sfx(X.pct>=60?'fanfare':'flip'); if(X.pct>=80) confetti(); if(S.sheet==='pwr') renderSheet(); }
+function pwrBody(){ const X=PWX||(PWX=pwrNew(todayKey()*47+3,true)), V=pwrS();
+  const hd=`<span class="label">⚡ CONTROL ROOM · でんき司令室</span>`;
+  if(X.ph==='intro') return `<div class="pwr">${hd}<h3 class="ttl">でんき司令室</h3>
+    <div class="pwr-hero"><span>⚡</span><div><b>電気は ためておくのが むずかしい！</b><small>だから 発電所は、みんなが 使う量と <b>同じだけ</b>を いつも つくっている（同時同量）。朝6時から 夜0時まで、メーターを 緑に たもとう</small></div></div>
+    <div class="pwr-src"><div><i>☀️</i><b>太陽光</b><small>昼だけ。くもると へる</small></div><div><i>🌬️</i><b>風力</b><small>風まかせ</small></div><div><i>🔥</i><b>火力</b><small>レバーで 調整。でも <b>ゆっくり</b>しか かわらない</small></div><div><i>🔋</i><b>蓄電池</b><small>あまった電気を ためて、夜に 使える</small></div></div>
+    <p class="pwr-tip">💡 コツ：夕方〜夜は 電気を いちばん 使うのに、太陽光は 0 に。昼のうちに 充電しておこう！</p>
+    <button class="btn gold big" style="width:100%" onclick="pwrGo()">⚡ 司令室に 入る（45秒）</button>
+    <p class="note">${V.best?'ベスト 安定度 '+V.best+'%・':''}${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10（安定度80%以上で +5）'}</p></div>`;
+  if(X.ph==='play') return `<div class="pwr">${hd}
+    <div class="pwr-top"><span class="pwr-clk"><i id="pwrSky">☀️</i><b id="pwrClk">06:00</b></span><span class="pwr-dm">使う <b id="pwrD">0</b> / つくる <b id="pwrSu">0</b></span></div>
+    <div class="pwr-gauge ok" id="pwrGauge"><div class="arc"><i class="z r1"></i><i class="z y1"></i><i class="z g"></i><i class="z y2"></i><i class="z r2"></i></div><i class="nd" id="pwrNd"></i><b><span id="pwrHz">50.00</span><small>Hz</small></b><em id="pwrMsg">…</em></div>
+    <div class="pwr-cvw"><canvas id="pwrCv" width="${PWR_W}" height="${PWR_H}"></canvas><div class="pwr-lg"><span><i style="background:#fff"></i>使う量</span><span><i style="background:#ffc83a"></i>☀️<b id="pwrSo">0</b></span><span><i style="background:#6ad8e8"></i>🌬️<b id="pwrWi">0</b></span><span><i style="background:#ff8a4a"></i>🔥<b id="pwrT">0</b></span><span><i style="background:#7cf29a"></i>🔋</span></div></div>
+    <div class="pwr-ctl"><div class="pwr-lv"><span>🔥 火力 目標 <b id="pwrTv">${X.tgt}</b></span><input type="range" min="0" max="60" step="1" value="${X.tgt}" oninput="pwrTgt(this.value)"></div>
+      <div class="pwr-bt"><div class="pwr-bat"><i id="pwrBat" style="--b:${X.bat}%"></i><b id="pwrBv">${X.bat}</b></div><div class="pwr-bm">${[[1,'⬇ 充電'],[0,'待機'],[-1,'⬆ 放電']].map(([m,t])=>`<button data-m="${m}" class="${X.mode===m?'on':''}" onclick="pwrMode(${m})">${t}</button>`).join('')}</div></div></div></div>`;
+  const st=X.pct>=80?3:X.pct>=60?2:1, solP=Math.round(X.sol/(X.sol+X.fuel)*100);
+  return `<div class="pwr">${hd}<h3 class="ttl">きょうの 運転 しゅうりょう</h3>
+    <div class="pwr-res"><b>${'★'.repeat(st)}${'☆'.repeat(3-st)}</b><span>安定度（メーターが 緑だった 時間） <em>${X.pct}%</em></span><small>${X.red>40?'🚨 電気が 大きく ずれた 時間が 長かった…':'停電は ふせげた！'}・太陽と風の 電気 ${solP}%</small></div>
+    <div class="pwr-why"><b>本物の 電気のこと</b>
+      <div><i>⚖️</i><span>電気は 大量に ためにくいので、つくる量と 使う量を いつも そろえている（<b>同時同量</b>）。ずれると 周波数が かわり、大きく ずれると 停電の おそれも</span></div>
+      <div><i>🗾</i><span>電気の 周波数は <b>東日本が 50Hz、西日本が 60Hz</b></span></div>
+      <div><i>🔥</i><span>火力発電は 調整しやすいけど、燃料の 石油や 天然ガスは ほとんどを <b>外国から 買っている</b>。CO2も 出る</span></div>
+      <div><i>☀️</i><span>太陽光や 風力は 燃料代0で CO2も 出ない。でも 天気しだいなので、<b>蓄電池</b>などで ためる くふうが すすんでいる</span></div></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> スイッチを入れたら すぐ 電気が つくのは、だれかが 24時間 「<span class="fk-em">ちょうど 同じ量</span>」を つくってくれているから なんだね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="PWX=pwrNew((Math.random()*1e9)|0,false);pwrGo()">🔁 べつの天気で</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">電気の量・天気は ゲーム用の数字。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'でんき司令室',ic:'⚡',c:'#d8a02a',a:'#fff8e0',h:46,f:()=>pwrOpen(),b:()=>pwrS().day===todayKey()?0:'!'});
+try{ SMAP_G[0].shops.push('でんき司令室'); }catch(e){}
+try{ const C={id:'grid',ic:'⚡',n:'同時同量',d:'電気は ためにくいので、つくる量と 使う量を いつも同じにしている。太陽光は 天気しだい、火力は 燃料の多くを 輸入している',shop:'でんき司令室',fn:'pwrFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -12462,6 +12561,7 @@ function renderSheet(){
   else if(k==='adt') body=adtBody();
   else if(k==='cfe') body=cfeBody();
   else if(k==='twn') body=twnBody();
+  else if(k==='pwr') body=pwrBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
