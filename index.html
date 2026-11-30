@@ -6564,6 +6564,39 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .crc-cmp .r>b{text-align:right;font-family:"Courier New",monospace;font-size:13.5px}
 .crc-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.crc-why>b{font-size:13px}.crc-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5}.crc-why i{font-style:normal;font-size:18px}.crc-why span b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.crc-hero>span{animation:none}}
+/* 🏝️ ふたつの島の貿易 */
+.isl{display:flex;flex-direction:column;gap:10px}.isl>*{flex:none}
+.isl-lead{margin:0;font-size:12.5px;line-height:1.6;font-weight:700}.isl-lead b{color:var(--gold)}
+.isl-sea{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:14px 10px;border-radius:18px;background:linear-gradient(180deg,#4ac0e8,#2a8ac8);overflow:hidden;min-height:120px}
+.isl-sea.big{min-height:170px}
+.isl-sea .wv{position:absolute;left:-20%;right:-20%;height:14px;background:radial-gradient(circle at 10px -4px,transparent 10px,rgb(255 255 255 / .35) 11px,transparent 13px) 0 0/22px 14px;animation:islWv 4s linear infinite;pointer-events:none}.isl-sea .w1{top:40%}.isl-sea .w2{top:78%;animation-duration:6s;animation-direction:reverse}
+@keyframes islWv{to{transform:translateX(22px)}}
+.isl-is{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;text-shadow:0 1px 2px rgb(0 0 0 / .4)}
+.isl-is .land{position:relative;width:92px;height:56px;border-radius:50% 50% 46% 46%;background:radial-gradient(ellipse at 50% 30%,#ffe8a8,#e8c070);box-shadow:0 0 0 4px rgb(255 255 255 / .35),0 6px 0 rgb(0 0 0 / .12)}
+.isl-is .tr{position:absolute;left:8px;top:-18px;font-size:30px}.isl-is .who{position:absolute;right:14px;top:8px;font-size:30px;animation:islBob 2s ease-in-out infinite}.isl-is.i1 .who{animation-delay:-1s}
+@keyframes islBob{50%{transform:translateY(-4px)}}
+.isl-is>b{font-size:13px}
+.isl-pr{display:flex;flex-direction:column;gap:3px;width:100%;padding:6px 8px;border-radius:10px;background:rgb(0 0 0 / .25);font-size:12px}.isl-pr>div{display:flex;align-items:center;gap:6px}.isl-pr b{flex:none;min-width:42px;font-family:"Courier New",monospace}
+.isl-st{font-size:10px;letter-spacing:-2px;overflow:hidden;white-space:nowrap}
+.isl-tbl{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.isl-tbl>div{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;font-size:13px;font-weight:800}.isl-tbl>div b{font:900 20px "Courier New",monospace;color:var(--gold);text-align:center}.isl-tbl .h{font-size:11px;opacity:.75;text-align:center}.isl-tbl .h span:first-child{text-align:left}.isl-tbl small{font-size:10.5px;opacity:.7}
+.isl-q{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:14px;background:rgb(255 200 58 / .1);box-shadow:inset 3px 0 0 var(--gold);font-size:12px;line-height:1.5}.isl-q b{font-size:13px}
+.isl-tot{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:14px;background:var(--panel2);font-size:13px;font-weight:900}.isl-tot>b{font-size:11.5px;opacity:.75}.isl-tot span{font-family:"Courier New",monospace;font-size:17px}.isl-tot small{font-size:10.5px;opacity:.7;font-family:var(--body,sans-serif)}.isl-tot .ok{color:#7cf29a}.isl-tot .ng{color:#ff9a9a}
+.isl-ctl{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.isl-ctl.i0{box-shadow:inset 3px 0 0 #c8783a}.isl-ctl.i1{box-shadow:inset 3px 0 0 #d85a9a}
+.isl-ctl .hd{display:flex;justify-content:space-between;font-size:13px;font-weight:900}.isl-ctl em{font-style:normal;font-size:12px;color:var(--gold)}
+.isl-ctl input{width:100%;height:26px;accent-color:#4ac0e8}.isl-ctl .lb{display:flex;justify-content:space-between;font-size:10px;font-weight:800;opacity:.6;margin-top:-4px}
+.isl-ctl .isl-pr{background:rgb(255 255 255 / .05)}
+.isl-hint{margin:0;padding:8px 12px;border-radius:12px;background:rgb(138 200 255 / .12);font-size:12px;line-height:1.55;font-weight:700;animation:sgIn .3s both}.isl-hint b{color:#8ac8ff}
+.isl-boat{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;font-size:30px;line-height:1}.isl-boat small{font-size:11px;font-weight:900;color:#fff;padding:1px 5px;border-radius:6px;background:rgb(0 0 0 / .4)}
+.isl-boat.b1{top:96px;animation:islB1 1.8s ease-in-out both}.isl-boat.b2{top:126px;animation:islB2 1.8s .15s ease-in-out both}
+@keyframes islB1{from{left:12%}to{left:68%}}@keyframes islB2{from{left:68%;transform:scaleX(-1)}to{left:12%;transform:scaleX(-1)}}
+.isl-boat.b2 small{transform:scaleX(-1)}
+.isl-cmp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.isl-cmp>div{display:flex;flex-direction:column;gap:3px;padding:10px;border-radius:14px;background:var(--panel2);animation:sgIn .35s var(--d) both}.isl-cmp>div>b{font-size:13px}
+.isl-cmp>div>div{display:flex;align-items:center;gap:6px;font-family:"Courier New",monospace;font-weight:900}.isl-cmp s{opacity:.5;font-size:14px}.isl-cmp i{font-style:normal;opacity:.6}.isl-cmp em{font-style:normal;font-size:20px;color:#7cf29a}
+.isl-win{margin:0;text-align:center;font-size:13px;font-weight:900;color:var(--gold);opacity:0;animation:sgIn .4s 2.5s forwards}.isl-next{opacity:0;animation:sgIn .4s 2.8s forwards}
+.isl-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.isl-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.isl-why i{font-style:normal;font-size:18px}.isl-why span b{color:var(--gold)}
+.isl-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
+.isl-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.isl-pin b{font-size:17px}.isl-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
+@media (prefers-reduced-motion:reduce){.isl *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -11369,6 +11402,72 @@ function crcBody(){ const X=CRX||(CRX={done:{},cur:null,ph:'pick',busy:false,dai
 AST.push({n:'お金のめぐり',ic:'🔄',c:'#3a9ab8',a:'#eaf8ff',h:190,f:()=>crcOpen(),b:()=>crcS().day===todayKey()?0:'!'});
 try{ SMAP_G[1].shops.push('お金のめぐり'); }catch(e){}
 try{ const C={id:'loop',ic:'🔄',n:'経済の循環',d:'だれかが使ったお金は だれかの収入になり、その人がまた使う。まちの中で使われるほど まちの人の収入が ふえやすい',shop:'お金のめぐり',fn:'crcFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- 🏝️ ふたつの島の貿易：クマ島は 魚も ヤシの実も とくい、ウサギ島は どちらも にがて。それでも「より得意な方」に しぼって 交換すると 両方トク（比較優位）。
+   10人ずつの 仕事の分け方を スライダーで → 船で 交換 → くらべる。島・数字は おはなし。リカードの話（1817年）は実際の話 ---- */
+const ISL=[{ic:'🐻',n:'クマ島',f:6,c:3,col:'#c8783a'},{ic:'🐰',n:'ウサギ島',f:2,c:2,col:'#d85a9a'}];
+const ISL_BASE=[{f:30,c:15},{f:10,c:10}];
+let ISX=null;
+function islS(){ const P=S.prof; if(!P.isl) P.isl={day:0,n:0}; return P.isl; }
+function islOpen(){ ISX={ph:'intro',w:[5,5],daily:true}; openSheet('isl'); sfx('open'); }
+function islProd(w){ return ISL.map((I,i)=>({f:w[i]*I.f,c:(10-w[i])*I.c})); }
+function islTot(P){ return {f:P[0].f+P[1].f,c:P[0].c+P[1].c}; }
+function islW(i,v){ const X=ISX; X.w[i]=+v; const P=islProd(X.w), T=islTot(P);
+  [0,1].forEach(k=>{ const e=document.getElementById('islP'+k); if(e) e.innerHTML=islRow(P[k]); const l=document.getElementById('islL'+k); if(l) l.textContent=`🐟 ${X.w[k]}人 ／ 🥥 ${10-X.w[k]}人`; });
+  const bf=T.f>=40, bc=T.c>=25, ok=bf&&bc&&(T.f>40||T.c>25);
+  const t=document.getElementById('islT'); if(t) t.innerHTML=islTotHtml(T);
+  const b=document.getElementById('islGo'); if(b){ b.disabled=!ok; b.textContent=ok?'⛵ この作戦で 貿易する！':'🐟も🥥も「前より多く」に しよう'; }
+  const hn=document.getElementById('islHint'); if(hn) hn.style.display=(!ok&&X.tries>3)?'':'none'; X.tries=(X.tries||0)+1; }
+function islRow(p){ const ic=(e,n)=>`<span class="isl-st">${e.repeat(Math.min(12,Math.round(n/3)))}</span>`; return `<div><b>🐟 ${p.f}</b>${ic('🐟',p.f)}</div><div><b>🥥 ${p.c}</b>${ic('🥥',p.c)}</div>`; }
+function islTotHtml(T){ const m=(v,b,e)=>`<span class="${v>=b?'ok':'ng'}">${e} ${v} <small>（前 ${b}）</small>${v>b?' ⬆':v===b?' ＝':' ⬇'}</span>`; return `<b>2つの島の 合計</b>${m(T.f,40,'🐟')}${m(T.c,25,'🥥')}`; }
+function islTrade(){ const X=ISX, P=islProd(X.w), T=islTot(P), sF=T.f-40, sC=T.c-25;
+  const fin=[{f:30+Math.floor(sF/2),c:15+Math.floor(sC/2)},{f:10+Math.ceil(sF/2),c:10+Math.ceil(sC/2)}];
+  X.P=P; X.fin=fin; X.give={fish:P[0].f-fin[0].f, coco:P[1].c-fin[1].c}; X.ph='trade'; sfx('whoosh'); renderSheet(); setTimeout(()=>{ if(S.sheet==='isl') sfx('coin'); },1600); }
+function islFin(){ const X=ISX, V=islS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('🏝️ 貿易マスター！ 🪙+10'),400); }
+  saveProfile(); sfx('fanfare'); confetti(); renderSheet(); }
+function islMap(inner){ return `<div class="isl-sea"><i class="wv w1"></i><i class="wv w2"></i>${inner}</div>`; }
+function islBody(){ const X=ISX||(ISX={ph:'intro',w:[5,5],daily:true}), V=islS();
+  const hd=`<span class="label">🏝️ TRADE · ふたつの島の貿易</span>`;
+  const isle=(i,extra)=>`<div class="isl-is i${i}"><div class="land"><span class="tr">🌴</span><span class="who">${ISL[i].ic}</span></div><b>${ISL[i].n}</b>${extra||''}</div>`;
+  if(X.ph==='intro') return `<div class="isl">${hd}<h3 class="ttl">ふたつの島の 貿易</h3>
+    ${islMap(isle(0)+isle(1))}
+    <div class="isl-tbl"><div class="h"><span></span><span>🐟 魚</span><span>🥥 ヤシの実</span></div>
+      ${ISL.map(I=>`<div><span>${I.ic} ${I.n}</span><b>${I.f}</b><b>${I.c}</b></div>`).join('')}<small>1人が 1日に とれる数。どちらの島も 10人</small></div>
+    <div class="isl-q"><b>🤔 クマ島は 魚も ヤシの実も ウサギ島より とくい！</b><span>それなら ウサギ島と 交換しても 意味ない…？ ためしてみよう</span></div>
+    <button class="btn gold big" style="width:100%" onclick="ISX.ph='solo';sfx('select');renderSheet()">🏝️ まずは 交換なしで</button>
+    <p class="note">島も 数字も おはなし。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`;
+  if(X.ph==='solo') return `<div class="isl">${hd}<h3 class="ttl">① 交換なし（自分の島だけ）</h3>
+    <p class="isl-lead">どちらの島も 魚と ヤシの実が ひつよう。だから 5人ずつ 半分に 分けて つくると…</p>
+    ${islMap(isle(0,`<div class="isl-pr">${islRow(ISL_BASE[0])}</div>`)+isle(1,`<div class="isl-pr">${islRow(ISL_BASE[1])}</div>`))}
+    <div class="isl-tot">${islTotHtml({f:40,c:25}).replace(/ ＝/g,'')}</div>
+    <button class="btn gold big" style="width:100%" onclick="ISX.ph='plan';ISX.w=[5,5];sfx('select');renderSheet()">② 仕事の分け方を かえてみる ›</button></div>`;
+  if(X.ph==='plan'){ const P=islProd(X.w), T=islTot(P);
+    return `<div class="isl">${hd}<h3 class="ttl">② 分け方を かえて 交換しよう</h3>
+    <p class="isl-lead">あとで 船で 交換できるよ。2つの島の 合計で、<b>🐟も🥥も 前より 多く</b> できるかな？</p>
+    ${[0,1].map(i=>`<div class="isl-ctl i${i}"><div class="hd"><span>${ISL[i].ic} ${ISL[i].n}</span><em id="islL${i}">🐟 ${X.w[i]}人 ／ 🥥 ${10-X.w[i]}人</em></div>
+      <input type="range" min="0" max="10" step="1" value="${X.w[i]}" oninput="islW(${i},this.value)" aria-label="${ISL[i].n}の 魚をとる人数"><div class="lb"><span>🥥 ヤシの実</span><span>🐟 魚</span></div><div class="isl-pr" id="islP${i}">${islRow(P[i])}</div></div>`).join('')}
+    <div class="isl-tot" id="islT">${islTotHtml(T)}</div>
+    <p class="isl-hint" id="islHint" style="display:none">💡 ヒント：ウサギ島が 魚を1こ あきらめると ヤシの実が 1こ。クマ島だと 魚2こ あきらめて やっと1こ。<b>ヤシの実は どっちが 作るのが「おトク」</b>？</p>
+    <button class="btn gold big" id="islGo" style="width:100%" onclick="islTrade()" disabled>🐟も🥥も「前より多く」に しよう</button></div>`; }
+  if(X.ph==='trade'){ const F=X.fin;
+    return `<div class="isl">${hd}<h3 class="ttl">⛵ 交換中…</h3>
+    <div class="isl-sea big"><i class="wv w1"></i><i class="wv w2"></i>${isle(0)}${isle(1)}
+      <div class="isl-boat b1"><span>⛵</span><small>🐟×${X.give.fish}</small></div><div class="isl-boat b2"><span>⛵</span><small>🥥×${X.give.coco}</small></div></div>
+    <div class="isl-cmp">${[0,1].map(i=>`<div class="i${i}" style="--d:${1.8+i*.3}s"><b>${ISL[i].ic} ${ISL[i].n}</b>
+      <div><span>🐟</span><s>${ISL_BASE[i].f}</s><i>→</i><em>${F[i].f}</em></div><div><span>🥥</span><s>${ISL_BASE[i].c}</s><i>→</i><em>${F[i].c}</em></div></div>`).join('')}</div>
+    <p class="isl-win">🎉 どちらの島も、交換なしの ときより ふえた！</p>
+    <button class="btn gold big isl-next" style="width:100%" onclick="islFin()">📜 なぜ？ ›</button></div>`; }
+  return `<div class="isl">${hd}<h3 class="ttl">比較優位の ひみつ</h3>
+    <div class="isl-why"><div><i>⚖️</i><span>ヤシの実を1こ つくるのに、クマ島は 魚を <b>2こ</b> あきらめる。ウサギ島は <b>1こ</b> だけ（機会費用）</span></div>
+      <div><i>🎯</i><span>だから ヤシの実は ウサギ島、魚は クマ島が 多めに つくると、むだが へる。これを <b>比較優位</b> という</span></div>
+      <div><i>⛵</i><span>なんでも とくいな島でも、交換（<b>貿易</b>）すると 両方が トクできる</span></div></div>
+    <div class="isl-pin"><small>📜 本物の話</small><b>リカードの 比較優位</b><p>イギリスの 経済学者 デヴィッド・リカードは 1817年の本で、イギリスの 毛織物と ポルトガルの ワインを 例に この考えを 説明したよ。いまも 国どうしが 貿易する 理由の ひとつと されている</p></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> 勉強も スポーツも できる友だちが いても、ミオに しかできない 役わりが あるってこと。「<span class="fk-em">いちばん じゃなくても、くらべて 得意なこと</span>」で 力を あわせればいいんだね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="ISX={ph:'plan',w:[5,5],daily:false};sfx('deal');renderSheet()">🔁 べつの分け方</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">島・数字は おはなし。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'ふたつの島の貿易',ic:'🏝️',c:'#2a9ab8',a:'#e6faff',h:196,f:()=>islOpen(),b:()=>islS().day===todayKey()?0:'!'});
+try{ SMAP_G[1].shops.push('ふたつの島の貿易'); }catch(e){}
+try{ const C={id:'ca',ic:'🏝️',n:'比較優位',d:'なんでも得意な国でも、くらべて得意なものに しぼって 交換（貿易）すると 両方がトクできる。リカードが1817年に説明した',shop:'ふたつの島の貿易',fn:'islFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -12659,6 +12758,7 @@ function renderSheet(){
   else if(k==='twn') body=twnBody();
   else if(k==='pwr') body=pwrBody();
   else if(k==='crc') body=crcBody();
+  else if(k==='isl') body=islBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
