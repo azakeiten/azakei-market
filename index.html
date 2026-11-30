@@ -6707,6 +6707,35 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .kyo-cmp .h{font-size:11px;text-align:center;line-height:1.3}.kyo-cmp .h small{font-size:9px;opacity:.7}.kyo-cmp b{text-align:center;font-family:"Courier New",monospace;font-size:13.5px}.kyo-cmp b.up{color:#ffc83a}.kyo-cmp b.dn{color:#8ac8ff}.kyo-cmp>small{font-size:10px;opacity:.7;line-height:1.45}
 .kyo-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.kyo-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.kyo-why i{font-style:normal;font-size:18px}.kyo-why span b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.kyo *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 😋 うれしさメーター */
+.jol{display:flex;flex-direction:column;gap:10px}.jol>*{flex:none}
+.jol-lead{margin:0;font-size:12.5px;line-height:1.65;font-weight:700}.jol-lead b{color:var(--gold)}
+.jol-meter{display:grid;grid-template-columns:44px 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:10px;padding:10px 12px;border-radius:16px;background:var(--panel2)}
+.jol-meter .face{grid-row:1/3;font-size:38px;text-align:center;animation:islBob 2s ease-in-out infinite}.jol-meter .bar{height:16px;border-radius:99px;background:rgb(255 255 255 / .08);overflow:hidden}.jol-meter .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff8ac0,#ffc83a,#7cf29a);transition:width .4s cubic-bezier(.3,1.4,.5,1)}
+.jol-meter>b{grid-row:1/3;grid-column:3;font:900 30px "Courier New",monospace;color:var(--gold)}.jol-meter>small{font-size:10.5px;font-weight:900;opacity:.7}
+.jol-wal{text-align:center;font-size:12px;font-weight:800}.jol-wal b{font:900 16px "Courier New",monospace;color:#7cf29a}
+.jol-pop{padding:8px 12px;border-radius:12px;text-align:center;font-weight:900;animation:jolPop .45s cubic-bezier(.3,1.6,.5,1) both}.jol-pop.big{font-size:17px;background:rgb(255 200 58 / .2);color:#ffe58a}.jol-pop.mid{font-size:14px;background:rgb(124 242 154 / .12)}.jol-pop.zero{font-size:12px;background:rgb(255 255 255 / .06);opacity:.8}.jol-pop.neg{font-size:14px;background:rgb(255 106 106 / .15);color:#ff9a9a}
+@keyframes jolPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.jol-items{display:flex;flex-direction:column;gap:6px}
+.jol-it{display:grid;grid-template-columns:88px 1fr 32px;align-items:center;gap:6px;padding:6px;border-radius:14px;background:var(--panel2)}
+.jol-it .add{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 2px;border:0;border-radius:10px;background:rgb(255 255 255 / .08);color:inherit;cursor:pointer}.jol-it .add:active{transform:scale(.94)}.jol-it .add span{font-size:26px;line-height:1.1}.jol-it .add b{font-size:10.5px}.jol-it .add small{font-size:10px;font-weight:900;color:#7cf29a}
+.jol-it .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.jol-it .steps i{display:grid;place-items:center;height:30px;border-radius:8px;font:900 12px "Courier New",monospace;font-style:normal;background:rgb(255 255 255 / .05);color:rgb(255 255 255 / .3)}
+.jol-it .steps i.on.p{background:linear-gradient(180deg,#ffd84a,#ff9a3a);color:#2a1a0a;animation:jolPop .3s both}.jol-it .steps i.on.z{background:rgb(255 255 255 / .2);color:#fff}.jol-it .steps i.on.n{background:#ff6a6a;color:#fff}
+.jol-it .rm{width:30px;height:30px;border:0;border-radius:50%;background:rgb(255 255 255 / .1);color:inherit;font-weight:900;cursor:pointer}.jol-it .rm:disabled{opacity:.3}
+.jol-sum{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border-radius:16px;background:var(--panel2);animation:fxrPop .5s both}.jol-sum .bk{font-size:26px;letter-spacing:2px;text-align:center}.jol-sum span{font-size:12.5px;font-weight:800}.jol-sum b{font:900 18px "Courier New",monospace;color:var(--gold)}
+.jol-ex{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:rgb(255 200 58 / .1);box-shadow:inset 3px 0 0 var(--gold);font-size:12px;line-height:1.6}.jol-ex>b{font-size:13px}.jol-ex span b{color:var(--gold)}
+.jol-dz{position:relative;height:150px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#ffd890,#ffb060 55%,#e8a050 55%)}
+.jol-dz .sun{position:absolute;right:20px;top:10px;font-style:normal;font-size:40px;animation:jolSun 3s ease-in-out infinite}@keyframes jolSun{50%{transform:scale(1.15);filter:brightness(1.2)}}
+.jol-dz .dune{position:absolute;bottom:-40px;width:260px;height:110px;border-radius:50%;background:#e89a48}.jol-dz .d1{left:-60px}.jol-dz .d2{right:-80px;bottom:-60px;background:#d88a3a}
+.jol-dz .me{position:absolute;left:30%;bottom:28px;font-size:40px;animation:jolWob 1.2s ease-in-out infinite}@keyframes jolWob{50%{transform:rotate(-6deg) translateY(2px)}}
+.jol-dz .tr{position:absolute;right:16%;bottom:26px;display:flex;flex-direction:column;align-items:center;font-size:38px}.jol-dz .tr small{font-size:9.5px;font-weight:900;color:#fff;padding:0 5px;border-radius:4px;background:rgb(0 0 0 / .45)}
+.jol-dz .bag{position:absolute;left:18%;bottom:8px;font-size:18px}
+.jol-tw{display:flex;justify-content:space-around;align-items:flex-end;height:96px;padding:10px;border-radius:16px;background:linear-gradient(180deg,#9ad4ff 0 60%,#b8b0a0 60%);font-size:34px}.jol-tw span{display:flex;flex-direction:column;align-items:center}.jol-tw small{font-size:9.5px;font-weight:900;color:#fff;padding:0 5px;border-radius:4px;background:rgb(0 0 0 / .45)}
+.jol-val{display:grid;grid-template-columns:1fr 1fr;gap:6px}.jol-val>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:14px;background:var(--panel2);text-align:center;animation:fxrPop .45s both}.jol-val>div:nth-child(2){animation-delay:.15s}
+.jol-val span{font-size:14px;font-weight:900}.jol-val b{font:900 18px "Courier New",monospace}.jol-val b.hi{color:var(--gold);font-size:22px}.jol-val small{font-size:10.5px;font-weight:700;opacity:.8}
+.jol-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.jol-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.jol-why i{font-style:normal;font-size:18px}.jol-why span b{color:var(--gold)}
+.jol-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.jol-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.jol-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
+@media (prefers-reduced-motion:reduce){.jol *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -11814,6 +11843,70 @@ function kyoBody(){ const X=KYX||(KYX=kyoNew(true)), V=kyoS();
 AST.push({n:'たこ焼き通り',ic:'🐙',c:'#d85a3a',a:'#fff0e8',h:14,f:()=>kyoOpen(),b:()=>kyoS().day===todayKey()?0:'!'});
 try{ SMAP_G[1].shops.push('たこ焼き通り'); }catch(e){}
 try{ const C={id:'comp',ic:'🐙',n:'競争と独占',d:'競争があると お店は 安くしたり よくしたりする。1つの店だけ（独占）だと ねだんが上がりやすい。独占禁止法で 公正取引委員会が 見はる',shop:'たこ焼き通り',fn:'kyoFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- 😋 うれしさメーター：600円で おやつを えらぶ。同じ物は 2こめ・3こめと うれしさが へっていく（限界効用 ていげん）→ いちばん うれしい 組み合わせを さがす。
+   つぎに 砂漠で「水」と「ダイヤ」の こうかん → まちでは どうなる？（水とダイヤモンドの なぞ。アダム・スミス『国富論』1776年は 実際の話）。うれしさの数字は おはなし ---- */
+const JOL_I=[{ic:'🍩',n:'ドーナツ',p:100,j:[10,7,4,1,-2]},{ic:'🍙',n:'おにぎり',p:100,j:[9,5,2,0,-1]},{ic:'🧃',n:'ジュース',p:100,j:[8,6,3,0,-1]},{ic:'🌟',n:'キラキラシール',p:200,j:[14,10,5,2,0]}];
+const JOL_B=600;
+let JLX=null;
+function jolS(){ const P=S.prof; if(!P.jol) P.jol={day:0,n:0}; return P.jol; }
+function jolBest(){ let b=-99; const r=(i,left,acc)=>{ if(i===JOL_I.length){ b=Math.max(b,acc); return; } const I=JOL_I[i]; let a=acc; r(i+1,left,a); for(let k=1;k<=5&&k*I.p<=left;k++){ a+=I.j[k-1]; r(i+1,left-k*I.p,a); } }; r(0,JOL_B,0); return b; }
+function jolNew(daily){ return {c:[0,0,0,0], last:null, ph:'shop', best:jolBest(), daily}; }
+function jolOpen(){ JLX=jolNew(true); openSheet('jol'); sfx('open'); }
+function jolJoy(X){ return X.c.reduce((s,k,i)=>s+JOL_I[i].j.slice(0,k).reduce((a,b)=>a+b,0),0); }
+function jolSpent(X){ return X.c.reduce((s,k,i)=>s+k*JOL_I[i].p,0); }
+function jolAdd(i,d){ const X=JLX, I=JOL_I[i]; if(d>0){ if(X.c[i]>=5||jolSpent(X)+I.p>JOL_B){ toast('💰 お金が たりない／もう もてない'); haptic(15); return; } X.c[i]++; X.last={i,v:I.j[X.c[i]-1]}; sfx(X.last.v>3?'coin':'click'); haptic(X.last.v>0?5:20); }
+  else { if(!X.c[i]) return; X.c[i]--; X.last=null; sfx('click'); } renderSheet(); }
+function jolDone(){ const X=JLX; X.joy=jolJoy(X); X.ph='shopRes'; sfx(X.joy>=X.best?'fanfare':'flip'); if(X.joy>=X.best) confetti(); renderSheet(); }
+function jolDesert(k){ const X=JLX; X.dz=k; X.ph='desertRes'; sfx(k?'slam':'select'); renderSheet(); }
+function jolTown(k){ const X=JLX; X.tw=k; X.ph='townRes'; sfx(k?'coin':'click'); renderSheet(); }
+function jolFin(){ const X=JLX, V=jolS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('😋 うれしさ博士！ 🪙+10'),400); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function jolBody(){ const X=JLX||(JLX=jolNew(true)), V=jolS();
+  const hd=`<span class="label">😋 JOY METER · うれしさメーター</span>`;
+  if(X.ph==='shop'){ const sp=jolSpent(X), joy=jolJoy(X), pct=Math.max(0,Math.min(100,joy/X.best*100));
+    return `<div class="jol">${hd}<h3 class="ttl">600円で いちばん うれしく！</h3>
+    <div class="jol-meter"><div class="face">${joy>=X.best?'🤩':joy>=X.best*.8?'😄':joy>0?'🙂':'😐'}</div><div class="bar"><i style="width:${pct}%"></i></div><b>${joy}</b><small>うれしさ</small></div>
+    <div class="jol-wal">のこり <b>${JOL_B-sp}円</b> ／ 600円</div>
+    ${X.last?`<div class="jol-pop ${X.last.v>=7?'big':X.last.v>0?'mid':X.last.v===0?'zero':'neg'}" key="${Math.random()}">${JOL_I[X.last.i].ic} ${X.c[X.last.i]}こめ：${X.last.v>0?'+':''}${X.last.v} ${X.last.v>=7?'やったー！':X.last.v>=3?'うれしい':X.last.v>0?'まあまあ':X.last.v===0?'もう いいかな…':'おなか いっぱい…😣'}</div>`:'<div class="jol-pop zero">おやつを タップして かごへ</div>'}
+    <div class="jol-items">${JOL_I.map((I,i)=>`<div class="jol-it"><button class="add" onclick="jolAdd(${i},1)"><span>${I.ic}</span><b>${I.n}</b><small>${I.p}円</small></button>
+      <div class="steps">${I.j.map((v,k)=>`<i class="${k<X.c[i]?'on':''} ${v>0?'p':v<0?'n':'z'}" title="${k+1}こめ">${k<X.c[i]?(v>0?'+':'')+v:'?'}</i>`).join('')}</div>
+      <button class="rm" onclick="jolAdd(${i},-1)" ${X.c[i]?'':'disabled'}>−</button></div>`).join('')}</div>
+    <p class="note">同じ物を ふやすと、「つぎの1こ」の うれしさが どうなるかな？（?は まだ 食べていない分）</p>
+    <button class="btn gold big" style="width:100%" onclick="jolDone()" ${sp?'':'disabled'}>🧺 これで けってい</button></div>`; }
+  if(X.ph==='shopRes'){ const ok=X.joy>=X.best;
+    return `<div class="jol">${hd}<h3 class="ttl">${ok?'🤩 さいこうの 組み合わせ！':'うれしさ '+X.joy+'！'}</h3>
+    <div class="jol-sum"><div class="bk">${X.c.map((k,i)=>JOL_I[i].ic.repeat(k)).join('')||'（からっぽ）'}</div><span>うれしさ <b>${X.joy}</b> ／ いちばん うれしい 組み合わせは <b>${X.best}</b></span></div>
+    <div class="jol-ex"><b>💡 「つぎの1こ」の うれしさは へっていく</b><span>1こめの ドーナツは さいこう！ でも 5こめは おなか いっぱい。だから 1つの物を たくさん より、<b>いろいろ 少しずつ</b> のほうが うれしくなりやすい。これを「<b>限界効用（げんかい こうよう） ていげん</b>」というよ</span></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="JLX.ph='shop';sfx('click');renderSheet()">🔁 もう一度</button><button class="btn gold" style="flex:2" onclick="JLX.ph='desert';sfx('whoosh');renderSheet()">🏜️ つぎは 砂漠へ ›</button></div></div>`; }
+  if(X.ph==='desert') return `<div class="jol">${hd}<h3 class="ttl">🏜️ 砂漠の まんなかで…</h3>
+    <div class="jol-dz"><i class="sun">☀️</i><i class="dune d1"></i><i class="dune d2"></i><span class="me">🧍</span><span class="tr">🧔<small>商人</small></span><div class="bag">💧💧</div></div>
+    <p class="jol-lead">のどが からから。水は あと <b>2本</b> だけ。商人が 言った：「その <b>水1本</b> と、この <b>ダイヤ💎</b> を こうかん しないか？」</p>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="jolDesert(1)">💎 こうかんする</button><button class="btn gold" style="flex:1" onclick="jolDesert(0)">💧 水を まもる</button></div></div>`;
+  if(X.ph==='desertRes') return `<div class="jol">${hd}<h3 class="ttl">${X.dz?'😵 のどが…！':'😮‍💨 ごくごく… 助かった！'}</h3>
+    <div class="jol-val"><div><span>💧 水 1本</span><b class="hi">うれしさ 100</b><small>砂漠では いのちを 守る</small></div><div><span>💎 ダイヤ</span><b>うれしさ 20</b><small>きれいだけど のめない</small></div></div>
+    <p class="jol-lead">${X.dz?'ダイヤは きらきら。でも 砂漠では 水のほうが ずっと たいせつだったね…':'砂漠では、水が ダイヤより ずっと ねうちが あった！'}</p>
+    <button class="btn gold big" style="width:100%" onclick="JLX.ph='town';sfx('whoosh');renderSheet()">🏙️ まちに もどる ›</button></div>`;
+  if(X.ph==='town') return `<div class="jol">${hd}<h3 class="ttl">🏙️ まちに 帰ってきた</h3>
+    <div class="jol-tw"><span>🚰</span><span>🏪</span><span>⛲</span><span>🧔<small>宝石屋</small></span></div>
+    <p class="jol-lead">まちには 水道も お店も ある。水は いつでも 手に入る。宝石屋さんが 言った：「<b>水1本</b> と <b>ダイヤ💎</b>、こうかん しないか？」</p>
+    <div class="row" style="gap:6px"><button class="btn gold" style="flex:1" onclick="jolTown(1)">💎 こうかんする</button><button class="btn ghost" style="flex:1" onclick="jolTown(0)">💧 水を まもる</button></div></div>`;
+  if(X.ph==='townRes') return `<div class="jol">${hd}<h3 class="ttl">${X.tw?'💎 ダイヤ ゲット！':'💧 水を まもった'}</h3>
+    <div class="jol-val"><div><span>💧 水 1本</span><b>うれしさ 1</b><small>まちでは いくらでも ある</small></div><div><span>💎 ダイヤ</span><b class="hi">うれしさ 20</b><small>めずらしくて 少ない</small></div></div>
+    <p class="jol-lead">${X.tw?'まちでは 水は たくさん ある。だから こうかんは 大トク！':'まちでは 水は いつでも 手に入るから、ダイヤと こうかんしても よかったかも？'}</p>
+    <button class="btn gold big" style="width:100%" onclick="jolFin()">📜 なぞの こたえ ›</button></div>`;
+  return `<div class="jol">${hd}<h3 class="ttl">水と ダイヤの なぞ</h3>
+    <div class="jol-why"><div><i>🤔</i><span>水は ないと 生きられない。なのに ふだんは とても 安い。ダイヤは なくても こまらないのに、とても 高い。<b>なぜ？</b></span></div>
+      <div><i>💧</i><span>水は <b>たくさん ある</b>ので、「つぎの1本」の うれしさは 小さい → 安い</span></div>
+      <div><i>💎</i><span>ダイヤは <b>とても 少ない</b>ので、「つぎの1こ」が めずらしい → 高い</span></div>
+      <div><i>🏜️</i><span>でも 砂漠では 水が 少ないので、水の ねうちが ぐっと 上がる。<b>ねだんは「どれだけ あるか」で かわる</b></span></div></div>
+    <div class="jol-pin"><small>📜 本物の話</small><p>アダム・スミスは 1776年の本『国富論』で、「水は とても 役に立つのに ほとんど 何とも こうかん できない、ダイヤは ほとんど 役に立たないのに たくさんの 物と こうかん できる」と 書いて、この なぞを しょうかいしたんだ</p></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> 「ぜんぶで どれだけ だいじか」じゃなくて、「<span class="fk-em">もう1こ ふえたら どれだけ うれしいか</span>」で ねだんが 決まるんだね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="JLX=jolNew(false);sfx('deal');renderSheet()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">うれしさの 数字は おはなし。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'うれしさメーター',ic:'😋',c:'#e8783a',a:'#fff4e8',h:22,f:()=>jolOpen(),b:()=>jolS().day===todayKey()?0:'!'});
+try{ SMAP_G[1].shops.push('うれしさメーター'); }catch(e){}
+try{ const C={id:'mu',ic:'😋',n:'限界効用',d:'同じ物は「もう1こ」のうれしさが へっていく。水はたくさんあるから安く、ダイヤは少ないから高い（水とダイヤのなぞ）',shop:'うれしさメーター',fn:'jolFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -13109,6 +13202,7 @@ function renderSheet(){
   else if(k==='egg') body=eggBody();
   else if(k==='kwa') body=kwaBody();
   else if(k==='kyo') body=kyoBody();
+  else if(k==='jol') body=jolBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
