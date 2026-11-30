@@ -6683,6 +6683,30 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .kwa-cmp .r>b{text-align:right;font-family:"Courier New",monospace;font-size:14px}
 .kwa-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.kwa-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.kwa-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
 @media (prefers-reduced-motion:reduce){.kwa *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🐙 たこ焼き通り */
+.kyo{display:flex;flex-direction:column;gap:10px}.kyo>*{flex:none}
+.kyo-lead{margin:0;font-size:12.5px;line-height:1.6;font-weight:700}.kyo-lead b{color:var(--gold)}
+.kyo-st{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 10px 8px;border-radius:16px;background:linear-gradient(180deg,#2a2040 0 60%,#4a3a30 60%);box-shadow:inset 0 0 0 1.5px var(--line)}
+.kyo-stall{display:flex;flex-direction:column;align-items:center;gap:2px}
+.kyo-stall .roof{width:100%;height:16px;border-radius:8px 8px 2px 2px;background:repeating-linear-gradient(90deg,#e8434a 0 14px,#fff 14px 28px)}.kyo-stall.kyo-rv .roof{background:repeating-linear-gradient(90deg,#3a6ab8 0 14px,#fff 14px 28px)}
+.kyo-stall .body{display:flex;justify-content:center;gap:6px;width:92%;padding:6px 0;background:#c89a5a;border-radius:0 0 6px 6px;box-shadow:inset 0 -6px 0 #8a5a2a}.kyo-stall .body span{font-size:26px;line-height:1}
+.kyo-stall .sign{margin-top:-2px;padding:2px 10px;border-radius:6px;background:#fff8e0;color:#c0304a;font:900 15px "Courier New",monospace;box-shadow:0 2px 0 rgb(0 0 0 / .25);animation:fxrPop .4s both}
+.kyo-stall .q{display:flex;flex-wrap:wrap;justify-content:center;gap:0;min-height:22px;max-width:100%}.kyo-stall .q i{font-style:normal;font-size:16px;animation:kyoWalk .4s var(--d) both}
+@keyframes kyoWalk{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kyo-stall>b{font:900 14px "Courier New",monospace;color:var(--gold)}
+.kyo-stall.closed{filter:grayscale(1) brightness(.6)}.kyo-stall.closed .sign{color:#555;font-family:var(--body,sans-serif);font-size:13px}
+.kyo-sch{display:flex;gap:6px}.kyo-sch span{flex:1;padding:6px;border-radius:10px;background:var(--panel2);text-align:center;font-size:11.5px;font-weight:900}
+.kyo-top{display:flex;align-items:center;justify-content:space-between}.kyo-top em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px;background:#3a6ab8;vertical-align:middle}.kyo-top em.mono{background:#c8902a}.kyo-top span{font-size:11.5px;font-weight:800}.kyo-top b{font:900 15px "Courier New",monospace;color:var(--gold)}
+.kyo-hint{margin:0;text-align:center;font-size:11.5px;font-weight:800;opacity:.85}
+.kyo-pr{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:14px;background:var(--panel2)}.kyo-pr>b{font-size:13px}.kyo-pr small{font-size:11.5px;font-weight:800}.kyo-pr small b{color:#7cf29a}
+.kyo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%}.kyo-grid button{padding:8px 0;border:0;border-radius:10px;background:rgb(255 255 255 / .08);color:inherit;font:900 13px "Courier New",monospace;cursor:pointer}.kyo-grid button.on{background:var(--gold);color:#2a1a0a}
+.kyo-rs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kyo-rs>div{display:flex;flex-direction:column;align-items:center;padding:8px;border-radius:12px;background:var(--panel2);animation:sgIn .3s .4s both}.kyo-rs small{font-size:10px;font-weight:900;opacity:.75}.kyo-rs b{font:900 19px "Courier New",monospace;color:var(--gold)}
+.kyo-voice{margin:0;padding:8px 12px;border-radius:12px;background:rgb(255 255 255 / .06);font-size:12px;font-weight:800;text-align:center;animation:sgIn .3s .7s both}
+.kyo-news{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif;animation:sgIn .4s both}.kyo-news small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.kyo-news b{font-size:17px}.kyo-news p{margin:0;font-size:13px;line-height:1.7;font-weight:600}
+.kyo-cmp{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.kyo-cmp>div{display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:center;gap:4px;font-size:12px;font-weight:800;animation:sgIn .3s var(--d) both}
+.kyo-cmp .h{font-size:11px;text-align:center;line-height:1.3}.kyo-cmp .h small{font-size:9px;opacity:.7}.kyo-cmp b{text-align:center;font-family:"Courier New",monospace;font-size:13.5px}.kyo-cmp b.up{color:#ffc83a}.kyo-cmp b.dn{color:#8ac8ff}.kyo-cmp>small{font-size:10px;opacity:.7;line-height:1.45}
+.kyo-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.kyo-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.kyo-why i{font-style:normal;font-size:18px}.kyo-why span b{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.kyo *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -11729,6 +11753,67 @@ function kwaBody(){ const X=KWX||(KWX={ph:'intro',q:5,tried:{},daily:true}), V=k
 AST.push({n:'川のまち',ic:'🏞️',c:'#2a8a9a',a:'#e8fbff',h:186,f:()=>kwaOpen(),b:()=>kwaS().day===todayKey()?0:'!'});
 try{ SMAP_G[2].shops.push('川のまち'); }catch(e){}
 try{ const C={id:'ext',ic:'🏞️',n:'外部性',d:'売り買いに入っていない人に 損（や得）が出ること。川をよごす工場など。ルールで「見えない損」を計算に入れる',shop:'川のまち',fn:'kwaFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- 🐙 たこ焼き通り：となりの店（キツネ）と 5日間 ねだん競争 → となりが ひっこして 3日間 ひとりじめ（独占）。
+   ねだん・お客さんの数・もうけ・お客さんの トク を くらべる。お客さん=120×(750−安いほうのねだん)/450、取り分は ねだんで 決まる。数字は ゲーム用。
+   独占禁止法（1947年）と 公正取引委員会は 実際の話 ---- */
+const KYO_C=200, KYO_P=[300,350,400,450,500,550,600,650,700];
+let KYX=null;
+function kyoS(){ const P=S.prof; if(!P.kyo) P.kyo={day:0,n:0}; return P.kyo; }
+function kyoNew(daily){ return {d:0, p:450, r:450, log:[], ph:'intro', daily}; }
+function kyoOpen(){ KYX=kyoNew(true); openSheet('kyo'); sfx('open'); }
+function kyoMkt(p,r){ const lo=r==null?p:Math.min(p,r), N=Math.max(0,Math.round(120*(750-lo)/450)); if(r==null) return {N,me:N,rv:0};
+  const wm=Math.exp(-p/60), wr=Math.exp(-r/60), me=Math.round(N*wm/(wm+wr)); return {N,me,rv:N-me}; }
+function kyoRival(p){ let b=KYO_P[0], bp=-1; for(const r of KYO_P){ const m=kyoMkt(p,r), pr=m.rv*(r-KYO_C); if(pr>bp){ bp=pr; b=r; } } return b; }
+function kyoPrice(v){ KYX.p=v; sfx('click'); haptic(3); renderSheet(); }
+function kyoOpenDay(){ const X=KYX, mono=X.d>=5, r=mono?null:X.r, m=kyoMkt(X.p,r), prof=m.me*(X.p-KYO_C), cs=m.N*(750-(r==null?X.p:Math.min(X.p,r)))/2;
+  X.log.push({d:X.d,p:X.p,r,me:m.me,rv:m.rv,N:m.N,prof,cs,mono}); X.ph='res'; sfx('coin'); haptic(6); renderSheet(); }
+function kyoNext(){ const X=KYX; const L=X.log[X.log.length-1]; X.d++; if(X.d<5){ X.r=kyoRival(L.p); X.ph='plan'; } else if(X.d===5){ X.ph='news'; } else if(X.d<8){ X.ph='plan'; } else return kyoFin(); sfx('flip'); renderSheet(); }
+function kyoFin(){ const X=KYX, V=kyoS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('🐙 たこ焼き通り 完走！ 🪙+10'),400); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function kyoStall(who,price,n,closed){ const me=who==='me'; return `<div class="kyo-stall ${me?'kyo-me':'kyo-rv'}${closed?' closed':''}"><div class="roof"></div><div class="body"><span class="ow">${me?'🙋':'🦊'}</span><span class="tk">🐙</span></div><div class="sign">${closed?'閉店':price+'円'}</div>
+  <div class="q">${closed?'':Array.from({length:Math.min(12,Math.round(n/6))},(_,i)=>`<i style="--d:${i*.08}s">${['🧑','👩','👦','👧','🧓'][i%5]}</i>`).join('')}</div><b>${closed?'':n+'人'}</b></div>`; }
+function kyoBody(){ const X=KYX||(KYX=kyoNew(true)), V=kyoS();
+  const hd=`<span class="label">🐙 COMPETITION · たこ焼き通り</span>`, mono=X.d>=5;
+  if(X.ph==='intro') return `<div class="kyo">${hd}<h3 class="ttl">たこ焼き通り</h3>
+    <div class="kyo-st">${kyoStall('me',450,0)}${kyoStall('rv',450,0)}</div>
+    <p class="kyo-lead">あなたは たこ焼き屋さん。1こ（1パック）つくるのに <b>${KYO_C}円</b>。となりには キツネの たこ焼き屋。お客さんは <b>安い店</b>に 行きやすい。毎日 ねだんを きめよう！</p>
+    <div class="kyo-sch"><span>1〜5日目：🦊と 競争</span><span>6〜8日目：？？？</span></div>
+    <button class="btn gold big" style="width:100%" onclick="KYX.ph='plan';sfx('select');renderSheet()">🐙 開店！</button>
+    <p class="note">数字は ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`;
+  if(X.ph==='news') return `<div class="kyo">${hd}<h3 class="ttl">📰 ニュース</h3>
+    <div class="kyo-news"><small>AZAKEI新聞</small><b>キツネのたこ焼き屋、となり町へ ひっこし</b><p>あしたから、たこ焼き通りの たこ焼き屋は あなたの店 だけに なります。</p></div>
+    <div class="kyo-st">${kyoStall('me',X.p,0)}${kyoStall('rv',0,0,true)}</div>
+    <p class="kyo-lead">ライバルが いなくなった！ ねだんは どうする？</p>
+    <button class="btn gold big" style="width:100%" onclick="KYX.ph='plan';sfx('select');renderSheet()">6日目へ ›</button></div>`;
+  if(X.ph==='plan'){ const prv=X.log[X.log.length-1];
+    return `<div class="kyo">${hd}<div class="kyo-top"><h3 class="ttl">${X.d+1}日目 ${mono?'<em class="mono">ひとりじめ</em>':'<em>競争</em>'}</h3><span>もうけ 合計 <b>${X.log.reduce((a,l)=>a+l.prof,0).toLocaleString()}</b></span></div>
+    <div class="kyo-st">${kyoStall('me',X.p,0)}${mono?kyoStall('rv',0,0,true):kyoStall('rv','？',0)}</div>
+    ${prv&&!mono?`<p class="kyo-hint">きのう：あなた ${prv.p}円（${prv.me}人）／ 🦊 ${prv.r}円（${prv.rv}人）</p>`:''}
+    <div class="kyo-pr"><b>きょうの ねだん</b><div class="kyo-grid">${KYO_P.map(v=>`<button class="${X.p===v?'on':''}" onclick="kyoPrice(${v})">${v}</button>`).join('')}</div><small>1こ売ると もうけ <b>${X.p-KYO_C}円</b></small></div>
+    <button class="btn gold big" style="width:100%" onclick="kyoOpenDay()">🏮 この ねだんで 売る</button></div>`; }
+  if(X.ph==='res'){ const L=X.log[X.log.length-1];
+    return `<div class="kyo">${hd}<h3 class="ttl">${L.d+1}日目の けっか</h3>
+    <div class="kyo-st">${kyoStall('me',L.p,L.me)}${L.mono?kyoStall('rv',0,0,true):kyoStall('rv',L.r,L.rv)}</div>
+    <div class="kyo-rs"><div><small>あなたの もうけ</small><b>${L.prof.toLocaleString()}円</b></div><div><small>たこ焼きを 買えた お客さん</small><b>${L.N}人</b></div></div>
+    ${L.mono&&L.p>=550?'<p class="kyo-voice">🧓「高くなったねぇ…」 👦「おこづかいで 買えない…」</p>':''}
+    ${!L.mono&&L.r<L.p?'<p class="kyo-voice">🦊「うちのほうが 安いよ〜！」</p>':''}
+    <button class="btn gold big" style="width:100%" onclick="kyoNext()">${L.d<7?'つぎの日 ›':'8日間の まとめ ›'}</button></div>`; }
+  const A=X.log.filter(l=>!l.mono), B=X.log.filter(l=>l.mono), av=(a,f)=>a.length?a.reduce((s,l)=>s+f(l),0)/a.length:0;
+  const rows=[['💴 ねだん（安いほう）',av(A,l=>Math.min(l.p,l.r)),av(B,l=>l.p),'円'],['🧑 買えた お客さん',av(A,l=>l.N),av(B,l=>l.N),'人'],['🙋 あなたの もうけ',av(A,l=>l.prof),av(B,l=>l.prof),'円'],['😊 お客さんの トク',av(A,l=>l.cs),av(B,l=>l.cs),'']];
+  return `<div class="kyo">${hd}<h3 class="ttl">競争 と ひとりじめ</h3>
+    <div class="kyo-cmp"><div class="h"><span></span><span>⚔️ 競争<br><small>1日 平均</small></span><span>👑 ひとりじめ<br><small>1日 平均</small></span></div>
+      ${rows.map((r,i)=>`<div style="--d:${i*.15}s"><span>${r[0]}</span><b>${Math.round(r[1]).toLocaleString()}${r[3]}</b><b class="${r[2]>r[1]?'up':'dn'}">${Math.round(r[2]).toLocaleString()}${r[3]} ${r[2]>r[1]?'⬆':'⬇'}</b></div>`).join('')}
+      <small>「お客さんの トク」＝ お客さんが「これくらいなら 買う」と思う ねだんより 安く買えた分</small></div>
+    <div class="kyo-why"><div><i>⚔️</i><span><b>競争</b>が あると、お店は お客さんを とられないように 安くしたり、おいしくしたりする</span></div>
+      <div><i>👑</i><span>1つの店しか ないと（<b>独占</b>）、ねだんを 上げても お客さんは ほかに 行けない。お店は もうかるけど、お客さんは こまる</span></div>
+      <div><i>⚖️</i><span>だから 日本には <b>独占禁止法</b>（1947年）が あって、<b>公正取引委員会</b>が、お店どうしが こっそり ねだんを そろえたり、ずるい やり方で ライバルを 追い出したりしないよう 見はっているよ</span></div></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> ライバルは めんどうだけど、<span class="fk-em">ライバルが いるから お客さんは トクできる</span>んだね。お店も「もっと よくしよう」って がんばれる</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="KYX=kyoNew(false);KYX.ph='plan';sfx('deal');renderSheet()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">数字は ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'たこ焼き通り',ic:'🐙',c:'#d85a3a',a:'#fff0e8',h:14,f:()=>kyoOpen(),b:()=>kyoS().day===todayKey()?0:'!'});
+try{ SMAP_G[1].shops.push('たこ焼き通り'); }catch(e){}
+try{ const C={id:'comp',ic:'🐙',n:'競争と独占',d:'競争があると お店は 安くしたり よくしたりする。1つの店だけ（独占）だと ねだんが上がりやすい。独占禁止法で 公正取引委員会が 見はる',shop:'たこ焼き通り',fn:'kyoFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -13023,6 +13108,7 @@ function renderSheet(){
   else if(k==='kad') body=kadBody();
   else if(k==='egg') body=eggBody();
   else if(k==='kwa') body=kwaBody();
+  else if(k==='kyo') body=kyoBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
