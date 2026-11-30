@@ -6765,6 +6765,31 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .frm-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.frm-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.frm-why i{font-style:normal;font-size:18px}.frm-why span b{color:var(--gold)}
 .frm-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.frm-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.frm-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
 @media (prefers-reduced-motion:reduce){.frm *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* ⏳ まてるかな？ */
+.mtk{display:flex;flex-direction:column;gap:10px}.mtk>*{flex:none}
+.mtk-lead{margin:0;font-size:12.5px;line-height:1.65;font-weight:700}.mtk-lead b{color:var(--gold)}
+.mtk-plate{display:flex;justify-content:center;align-items:center;gap:14px;height:120px;border-radius:50%/40%;margin:0 20px;background:radial-gradient(ellipse at 50% 45%,#fff 0 45%,#e8e0f0 46% 60%,transparent 61%)}
+.mtk-plate span{font-size:54px;filter:drop-shadow(0 6px 6px rgb(0 0 0 / .25))}.mtk-plate .c1{animation:islBob 2s ease-in-out infinite}.mtk-plate .c2{animation:jolPop .6s cubic-bezier(.3,1.6,.5,1) both,islBob 2s .6s ease-in-out infinite}
+.mtk-plate .eaten{animation:mtkEat .6s both}@keyframes mtkEat{to{transform:scale(0) rotate(40deg);opacity:0}}
+.mtk-ring{position:relative;width:210px;height:210px;margin:4px auto;border-radius:50%;background:conic-gradient(var(--gold) var(--p),rgb(255 255 255 / .1) var(--p));padding:10px}
+.mtk-ring .in{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:var(--panel2)}
+.mtk-ring .in span{font-size:64px}.mtk-ring .in b{font:900 34px "Courier New",monospace;color:var(--gold)}
+.mtk-ring .tempt{animation:mtkTempt 1.2s ease-in-out infinite}@keyframes mtkTempt{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.15) rotate(-8deg);filter:drop-shadow(0 0 14px #ff8ac0)}50%{transform:scale(1) rotate(6deg)}75%{transform:scale(1.2);filter:drop-shadow(0 0 18px #ffd84a)}}
+.mtk-msg{text-align:center;padding:8px 12px;border-radius:14px;background:rgb(255 138 192 / .14);font-size:13.5px;font-weight:900;color:#ffb3d8}.mtk-msg.pop{animation:jolPop .35s both}
+.mtk-eat{padding:14px;border:0;border-radius:16px;background:linear-gradient(180deg,#ff8ac0,#e8508a);color:#fff;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #a8306a;animation:mtkPulse 1s ease-in-out infinite}.mtk-eat:active{transform:translateY(3px);box-shadow:0 2px 0 #a8306a}
+@keyframes mtkPulse{50%{transform:scale(1.04)}}
+.mtk-letter{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:4px;color:#2a2418;background:repeating-linear-gradient(0deg,#fffdf4 0 24px,#efe6cc 24px 25px);box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif;animation:cslIn .5s both}.mtk-letter p{margin:0;font-size:14px;line-height:1.8;font-weight:600}.mtk-letter b{color:#a03a2a}.mtk-letter span{text-align:right;font-size:12px}
+.mtk-ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mtk-ch button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 6px;border:0;border-radius:16px;background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--line);color:inherit;cursor:pointer;transition:transform .1s}.mtk-ch button:active{transform:scale(.96)}
+.mtk-ch span{font-size:32px}.mtk-ch b{font-size:14px}.mtk-ch small{font-size:11px;font-weight:700;opacity:.75}
+.mtk-tl{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px;border-radius:14px;background:var(--panel2)}.mtk-tl>div{display:flex;flex-direction:column;align-items:center}.mtk-tl i{font-style:normal;font-size:11px;font-weight:900;opacity:.7}.mtk-tl b{font:900 18px "Courier New",monospace}.mtk-tl b.up{color:#7cf29a;animation:jolPop .5s .3s both}.mtk-tl .arr{flex:1;text-align:center;font-size:11px;opacity:.6;white-space:nowrap;overflow:hidden}
+.mtk-ex{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:rgb(255 200 58 / .1);box-shadow:inset 3px 0 0 var(--gold);font-size:12px;line-height:1.6}.mtk-ex>b{font-size:13px}.mtk-ex span b{color:var(--gold)}
+.mtk-want{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgb(154 106 216 / .25),var(--panel2))}.mtk-want>span{font-size:46px;animation:mtkTempt 2s ease-in-out infinite}.mtk-want>div{display:flex;flex-direction:column;gap:2px}.mtk-want b{font-size:15px}.mtk-want small{font-size:11.5px;font-weight:700;opacity:.8}
+.mtk-note{margin:0;text-align:center;font-size:12px;font-weight:800}.mtk-note b{color:#ff9a9a}.mtk-months.six{grid-template-columns:repeat(6,1fr)}.mtk-months{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.mtk-months>div{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:10px;background:var(--panel2);animation:sgIn .3s var(--d) both}.mtk-months small{font-size:9px;opacity:.7}.mtk-months span{font-size:20px}.mtk-months b{font:900 11px "Courier New",monospace}
+.mtk-cmp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mtk-cmp>div{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:14px;background:var(--panel2);text-align:center}.mtk-cmp span{font-size:12px;font-weight:900}.mtk-cmp b{font:900 20px "Courier New",monospace;color:#7cf29a}.mtk-cmp b.dn{color:#ff9a9a}.mtk-cmp small{font-size:10.5px;opacity:.75}
+.mtk-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mtk-sum>div{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:14px;background:var(--panel2);animation:fxrPop .4s both}.mtk-sum span{font-size:26px}.mtk-sum b{font:900 15px "Courier New",monospace;color:var(--gold)}.mtk-sum small{font-size:10px;opacity:.75}
+.mtk-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.mtk-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.mtk-why i{font-style:normal;font-size:18px}.mtk-why span b{color:var(--gold)}
+.mtk-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.mtk-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.mtk-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
+@media (prefers-reduced-motion:reduce){.mtk *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -11998,6 +12023,68 @@ function frmBody(){ const X=FRMX||(FRMX=frmNew(todayKey()*59+5,true)), V=frmS();
 AST.push({n:'フリマ広場',ic:'🔍',c:'#d8a03a',a:'#fff8e6',h:38,f:()=>frmOpen(),b:()=>frmS().day===todayKey()?0:'!'});
 try{ SMAP_G[2].shops.push('フリマ広場'); }catch(e){}
 try{ const C={id:'info',ic:'🍋',n:'情報の非対称性',d:'売る人は中身を知っていて 買う人は知らない。そのままだと いい物が消える（レモン市場）。評価・保証・検品で 情報の差をうめる',shop:'フリマ広場',fn:'frmFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- ⏳ まてるかな？：① 今 アメ1こ か、12秒 まって 2こ か（リアルタイム・ゆうわく演出）② お金：今1000円 か 1年後… ③ 今ほしい物を 借りて 買うと…
+   「まつ ごほうび＝利子」「今を 先に もらう 代金＝借りる時の 利子」。マシュマロ実験（1960〜70年代 スタンフォード大学 ミシェルら）は実際の話。数字は ゲーム用 ---- */
+const MTK_SEC=12;
+let MTKX=null, MTKT=0;
+function mtkS(){ const P=S.prof; if(!P.mtk) P.mtk={day:0,n:0,best:0}; return P.mtk; }
+function mtkOpen(){ MTKX={ph:'intro',candy:0,money:null,loan:null,daily:true}; openSheet('mtk'); sfx('open'); }
+function mtkStop(){ if(MTKT){ clearInterval(MTKT); MTKT=0; } }
+function mtkWait(){ const X=MTKX; X.ph='wait'; X.t0=Date.now(); sfx('select'); renderSheet(); mtkStop();
+  MTKT=setInterval(()=>{ if(S.sheet!=='mtk'||X.ph!=='wait'){ mtkStop(); return; } const el=(Date.now()-X.t0)/1000, left=Math.max(0,MTK_SEC-el), q=id=>document.getElementById(id);
+    if(q('mtkT')) q('mtkT').style.setProperty('--p',(el/MTK_SEC*100)+'%'); if(q('mtkS')) q('mtkS').textContent=Math.ceil(left);
+    const msg=['🍬「ねぇ… たべないの？」','🍬「いま たべたら おいしいよ〜」','🍬「あと ちょっとだけ…？」','🍬「ほら、キラキラ してるよ」','🍬「もう いいんじゃない？」'], k=Math.floor(el/2.4)%msg.length; if(q('mtkMsg')&&q('mtkMsg').dataset.k!=k){ q('mtkMsg').dataset.k=k; q('mtkMsg').textContent=msg[k]; q('mtkMsg').classList.remove('pop'); void q('mtkMsg').offsetWidth; q('mtkMsg').classList.add('pop'); }
+    if(left<=0){ mtkStop(); X.candy=2; X.waited=MTK_SEC; X.ph='candyRes'; sfx('fanfare'); confetti(); renderSheet(); } },100); }
+function mtkEat(){ const X=MTKX; if(X.ph!=='wait'&&X.ph!=='candy') return; mtkStop(); X.waited=X.ph==='wait'?Math.round((Date.now()-X.t0)/100)/10:0; X.candy=1; X.ph='candyRes'; sfx('coin'); haptic(8); renderSheet(); }
+function mtkMoney(k){ MTKX.money=k; MTKX.ph='moneyRes'; sfx(k?'coin':'select'); renderSheet(); }
+function mtkLoan(k){ MTKX.loan=k; MTKX.ph='loanRes'; sfx('flip'); renderSheet(); }
+function mtkFin(){ const X=MTKX, V=mtkS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('⏳ まつ力 アップ！ 🪙+10'),400); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function mtkBody(){ const X=MTKX||(MTKX={ph:'intro',candy:0,daily:true}), V=mtkS();
+  const hd=`<span class="label">⏳ PATIENCE · まてるかな？</span>`;
+  if(X.ph==='intro') return `<div class="mtk">${hd}<h3 class="ttl">まてるかな？</h3>
+    <div class="mtk-plate"><span class="c1">🍬</span></div>
+    <p class="mtk-lead">テーブルに アメが 1こ。「<b>今すぐ たべてもいい</b>。でも <b>${MTK_SEC}秒 まてたら</b>、もう1こ あげるよ」</p>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="MTKX.ph='candy';mtkEat()">😋 今 たべる</button><button class="btn gold" style="flex:1" onclick="mtkWait()">⏳ まってみる</button></div>
+    <p class="note">まっている あいだも「たべる」ボタンは 押せるよ。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`;
+  if(X.ph==='wait') return `<div class="mtk">${hd}<h3 class="ttl">がまん、がまん…</h3>
+    <div class="mtk-ring" id="mtkT" style="--p:0%"><div class="in"><span class="c1 tempt">🍬</span><b id="mtkS">${MTK_SEC}</b></div></div>
+    <div class="mtk-msg" id="mtkMsg" data-k="-1">🍬「…」</div>
+    <button class="mtk-eat" onclick="mtkEat()">😋 やっぱり たべる！</button>
+    <p class="note" style="text-align:center">ほかのことを 考えると、まちやすいって 言われているよ 🎵</p></div>`;
+  if(X.ph==='candyRes') return `<div class="mtk">${hd}<h3 class="ttl">${X.candy===2?'🎉 まてた！ アメ 2こ！':'😋 おいしかった！ アメ 1こ'}</h3>
+    <div class="mtk-plate">${X.candy===2?'<span class="c1">🍬</span><span class="c2">🍬</span>':'<span class="c1 eaten">🍬</span>'}</div>
+    <p class="mtk-lead">${X.candy===2?`${MTK_SEC}秒 まったら、アメが <b>2倍</b>に なった。まつと、ごほうびが ふえることが あるんだ`:X.waited?`${X.waited}秒 まてたね。今 1こ たべるのも、りっぱな えらびかた。でも まてば 2こ だったね`:'今の 1こ を えらんだね。まてば 2こ だったけど、今 たべる よろこびも あるよね'}</p>
+    <button class="btn gold big" style="width:100%" onclick="MTKX.ph='money';sfx('select');renderSheet()">② お金だと どうする？ ›</button></div>`;
+  if(X.ph==='money') return `<div class="mtk">${hd}<h3 class="ttl">② おばあちゃんからの 手紙</h3>
+    <div class="mtk-letter"><p>お年玉を あげるね。<br>「<b>今 1000円</b>」と「<b>1年後に 1100円</b>」、どっちが いい？</p><span>— おばあちゃんより 👵</span></div>
+    <div class="mtk-ch"><button onclick="mtkMoney(0)"><span>💴</span><b>今 1000円</b><small>すぐ 使える</small></button><button onclick="mtkMoney(1)"><span>📅💴</span><b>1年後 1100円</b><small>100円 ふえる</small></button></div></div>`;
+  if(X.ph==='moneyRes') return `<div class="mtk">${hd}<h3 class="ttl">${X.money?'📅 1年 まつことに した！':'💴 今 もらうことに した！'}</h3>
+    <div class="mtk-tl"><div><i>今</i><b>${X.money?'0円':'1000円'}</b></div><span class="arr">──── 1年 ────▶</span><div><i>1年後</i><b class="${X.money?'up':''}">${X.money?'1100円':'—'}</b></div></div>
+    <div class="mtk-ex"><b>💡 まつと ふえる ＝ 利子（りし）</b><span>銀行に お金を あずけると、少し ふえて もどってくる。銀行は そのあいだ お金を ほかの人に 貸して 使わせてもらうので、「<b>まってくれて ありがとう</b>」の お礼が <b>利子</b> なんだ。どれくらい ふえるかは その時の 金利で ちがうよ</span></div>
+    <button class="btn gold big" style="width:100%" onclick="MTKX.ph='loan';sfx('select');renderSheet()">③ 今 ほしい物が あるときは？ ›</button></div>`;
+  if(X.ph==='loan') return `<div class="mtk">${hd}<h3 class="ttl">③ 今すぐ ほしい！</h3>
+    <div class="mtk-want"><span>🎮</span><div><b>新しい ゲーム 5000円</b><small>でも 今は 0円。おこづかいは 毎月 1000円</small></div></div>
+    <div class="mtk-ch"><button onclick="mtkLoan(0)"><span>🐷</span><b>5か月 ためて 買う</b><small>5か月後に 5000円</small></button><button onclick="mtkLoan(1)"><span>🦊</span><b>キツネに 借りて 今 買う</b><small>おこづかいで 5500円 かえす</small></button></div></div>`;
+  if(X.ph==='loanRes') return `<div class="mtk">${hd}<h3 class="ttl">${X.loan?'🦊 借りて 今 買った':'🐷 ためて 買った'}</h3>
+    <div class="mtk-months${X.loan?' six':''}">${(X.loan?[1,2,3,4,5,6]:[1,2,3,4,5]).map(m=>`<div style="--d:${m*.15}s"><small>${m}か月め</small><span>${X.loan?'💸':'🐷'}</span><b>${X.loan?(m<6?'−1000':'−500'):'+1000'}</b></div>`).join('')}</div>
+    <p class="mtk-note">${X.loan?'おこづかいで かえすと <b>6か月め</b>まで かかる。そのあいだ おこづかいは 0…':'5か月 ためて、5か月めに 買えた！'}</p>
+    <div class="mtk-cmp"><div><span>🐷 ためて 買う</span><b>5000円</b><small>5か月 まつ</small></div><div><span>🦊 借りて 買う</span><b class="dn">5500円</b><small>すぐ あそべる</small></div></div>
+    <div class="mtk-ex"><b>💡 今を 先に もらう 代金 ＝ 借りるときの 利子</b><span>借りると すぐ 手に入るけど、そのぶん <b>500円 多く</b> はらう。「まつ」と ふえて、「先に もらう」と へる。利子は <b>時間の ねだん</b> とも 言えるんだ</span></div>
+    <button class="btn gold big" style="width:100%" onclick="mtkFin()">📜 まとめ ›</button></div>`;
+  return `<div class="mtk">${hd}<h3 class="ttl">時間にも ねだんが ある</h3>
+    <div class="mtk-sum"><div><span>🍬</span><b>${X.candy}こ</b><small>${X.candy===2?'まてた':'今 たべた'}</small></div><div><span>💴</span><b>${X.money?'1100円':'1000円'}</b><small>${X.money?'1年後':'今'}</small></div><div><span>🎮</span><b>${X.loan?'5500円':'5000円'}</b><small>${X.loan?'借りた':'ためた'}</small></div></div>
+    <div class="mtk-why"><div><i>⏳</i><span>人は「あとの もの」より「<b>今の もの</b>」を 高く 感じやすい</span></div>
+      <div><i>🏦</i><span>だから お金を あずけて まつ人には <b>利子</b>という ごほうびが あり、先に 借りる人は <b>利子</b>を はらう</span></div>
+      <div><i>⚖️</i><span>どっちが 正しい、ではないよ。今 だいじな ことも ある。「<b>まつと どれだけ トクか／先にもらうと どれだけ 多く はらうか</b>」を 知って えらぼう</span></div></div>
+    <div class="mtk-pin"><small>📜 本物の話</small><p>1960〜70年代に アメリカの スタンフォード大学で、心理学者 ウォルター・ミシェルたちが「マシュマロを 1こ 今 食べるか、まって 2こ もらうか」を 子どもで しらべた（<b>マシュマロ実験</b>）。その後の 研究では、家の 事情など いろいろな ことが 結果に えいきょうする、ということも わかってきているよ</p></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> まつのが にがてでも だいじょうぶ。「<span class="fk-em">あとで 2こ</span>」を 思いうかべたり、目に 入らない ところに おいたりすると、まちやすく なるよ</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="MTKX={ph:'intro',candy:0,daily:false};sfx('deal');renderSheet()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">数字は ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'まてるかな？',ic:'⏳',c:'#9a6ad8',a:'#f6efff',h:274,f:()=>mtkOpen(),b:()=>mtkS().day===todayKey()?0:'!'});
+try{ SMAP_G[1].shops.push('まてるかな？'); }catch(e){}
+try{ const C={id:'tp',ic:'⏳',n:'時間のねだん（利子）',d:'まつと ふえる（あずけると利子がつく）、先にもらうと 多くはらう（借りると利子をはらう）。利子は 時間のねだん',shop:'まてるかな？',fn:'mtkFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -13295,6 +13382,7 @@ function renderSheet(){
   else if(k==='kyo') body=kyoBody();
   else if(k==='jol') body=jolBody();
   else if(k==='frm') body=frmBody();
+  else if(k==='mtk') body=mtkBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
