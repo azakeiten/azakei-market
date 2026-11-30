@@ -6830,6 +6830,30 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .mnt-lb{position:absolute;translate:-50% 0;padding:2px 8px;border-radius:99px;background:rgb(255 255 255 / .9);color:#2a2418;font-size:9.5px;font-weight:900;white-space:nowrap;box-shadow:0 0 0 2px var(--c);animation:sgIn .3s 1.2s both}.mnt-lb b{margin-left:4px;color:color-mix(in srgb,var(--c) 70%,#000)}
 .mnt-sun{position:absolute;left:12px;top:10px;font-style:normal;font-size:28px;animation:jolSun 4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.mnt-wrap *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+/* 🎤 けいざいクイズ王 */
+.qzs{display:flex;flex-direction:column;gap:10px}.qzs>*{flex:none}
+.qzs-lead{margin:0;font-size:12.5px;line-height:1.65;font-weight:700}.qzs-lead b{color:var(--gold)}
+.qzs-stage{position:relative;padding:16px 14px;border-radius:18px;background:radial-gradient(ellipse at 50% 110%,#5a1a6a,#1a0c2a 70%);box-shadow:inset 0 0 0 2px #6a3a8a,0 8px 20px rgb(0 0 0 / .4);overflow:hidden}
+.qzs-stage .sp{position:absolute;top:-40%;width:60%;height:180%;background:conic-gradient(from 160deg at 50% 0,transparent 0 10deg,rgb(255 240 180 / .22) 10deg 30deg,transparent 30deg);pointer-events:none;animation:qzsSweep 4s ease-in-out infinite alternate}
+.qzs-stage .s1{left:-10%}.qzs-stage .s2{right:-10%;animation-delay:-2s;animation-direction:alternate-reverse}
+@keyframes qzsSweep{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.qzs-logo{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;text-align:center}.qzs-logo small{font:900 11px var(--body,sans-serif);letter-spacing:4px;color:#ff8ac0}
+.qzs-logo b{font:400 36px/1.05 var(--display,sans-serif);color:#ffe58a;text-shadow:0 3px 0 #c8302a,0 0 20px rgb(255 200 58 / .6);animation:jolPop .6s cubic-bezier(.3,1.6,.5,1) both}.qzs-logo span{font-size:40px;animation:islBob 2s ease-in-out infinite}
+.qzs-hud{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800}.qzs-hud b{font:900 18px "Courier New",monospace;color:var(--gold)}.qzs-hud .cb{color:#ff8a4a;font-weight:900;font-size:14px}
+.qzs-tb{position:relative;height:14px;border-radius:99px;background:rgb(255 255 255 / .08);overflow:hidden}.qzs-tb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3ac87a,#ffd84a);transition:width .1s linear}.qzs-tb i.low{background:linear-gradient(90deg,#ff4a4a,#ff8a4a);animation:sdwBlink .3s ease-in-out infinite alternate}
+.qzs-tb b{position:absolute;right:8px;top:-1px;font:900 11px "Courier New",monospace;color:#fff;text-shadow:0 1px 2px #000}
+.qzs-q{position:relative;display:flex;flex-direction:column;gap:6px;animation:eggFlip .45s both}.qzs-q small{font-size:11px;font-weight:900;color:#ff8ac0;letter-spacing:1px}.qzs-q p{margin:0;font-size:14.5px;line-height:1.7;font-weight:800;color:#fff}
+.qzs-ch{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qzs-b{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 8px;border:0;border-radius:14px;color:#fff;cursor:pointer;box-shadow:0 4px 0 rgb(0 0 0 / .35);transition:transform .08s,opacity .3s}
+.qzs-b:active{transform:translateY(3px);box-shadow:0 1px 0 rgb(0 0 0 / .35)}.qzs-b i{position:absolute;left:8px;top:6px;font:900 12px var(--body,sans-serif);font-style:normal;opacity:.7}.qzs-b span{font-size:24px}.qzs-b b{font-size:12px;line-height:1.3;text-align:center}
+.qzs-b.b0{background:linear-gradient(180deg,#e8434a,#b82a30)}.qzs-b.b1{background:linear-gradient(180deg,#3a8ad8,#2a5aa8)}.qzs-b.b2{background:linear-gradient(180deg,#d8a02a,#a87a1a)}.qzs-b.b3{background:linear-gradient(180deg,#3ab87a,#2a885a)}
+.qzs-b.ok{box-shadow:0 0 0 4px #fff,0 0 22px #7cf29a;animation:jolPop .45s both}.qzs-b.ng{animation:rcyShake .4s both;filter:grayscale(.4)}.qzs-b.dim{opacity:.35}
+.qzs-res{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px;border-radius:14px;animation:sgIn .3s both}.qzs-res.ok{background:rgb(124 242 154 / .14)}.qzs-res.ng{background:rgb(255 106 106 / .14)}.qzs-res b{font-size:17px}.qzs-res span{font-size:12px;font-weight:800;opacity:.9}
+.qzs-fin{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;text-align:center}.qzs-fin>span{font-size:56px;animation:jolPop .6s cubic-bezier(.3,1.6,.5,1) both}.qzs-fin>small{font-size:10.5px;font-weight:900;color:#ff8ac0;letter-spacing:2px}.qzs-fin>b{font:400 26px var(--display,sans-serif);color:#ffe58a;text-shadow:0 2px 0 #c8302a}
+.qzs-fin em{font-style:normal;font:900 34px "Courier New",monospace;color:#fff}.qzs-fin em small{font-size:13px}.qzs-fin i{font-style:normal;font-size:11.5px;font-weight:800;color:#d8c8ff}
+.qzs-miss{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.qzs-miss>b{font-size:13px}.qzs-miss button{display:flex;align-items:center;gap:8px;padding:8px 10px;border:0;border-radius:10px;background:rgb(255 255 255 / .06);color:inherit;cursor:pointer;text-align:left}.qzs-miss button span{font-size:20px}.qzs-miss button b{flex:1;font-size:12.5px}.qzs-miss button i{font-style:normal;color:var(--gold)}
+.qzs-perfect{text-align:center;padding:12px;border-radius:14px;background:rgb(255 200 58 / .15);font-weight:900;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.qzs *{animation-duration:.01s!important;animation-delay:0s!important}.qzs-stage .sp{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -12195,6 +12219,52 @@ function inkBody(){ const X=INKX||(INKX={ph:'intro',tried:{},daily:true}), V=ink
 AST.push({n:'ごほうび作戦室',ic:'🏆',c:'#d8902a',a:'#fff6e0',h:36,f:()=>inkOpen(),b:()=>inkS().day===todayKey()?0:'!'});
 try{ SMAP_G[2].shops.push('ごほうび作戦室'); }catch(e){}
 try{ const C={id:'inc',ic:'🥕',n:'インセンティブ',d:'ごほうびなど やる気を引き出す しかけ。数字だけを目標にすると ずるい近道が生まれやすい。ほんとうに ほしいことを 見るルールに',shop:'ごほうび作戦室',fn:'inkFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- 🎤 けいざいクイズ王：まなびカード36まいの「せつめい」から、どのカードか 4択で こたえる クイズショー（10問・1問15秒）。
+   はやく こたえるほど 高得点、れんぞく正解で コンボ。まちがえた カードは 最後に「ふくしゅう」ボタンで カード画面へ。手に入れたカードが 多いほど 出題が ふえる ---- */
+const QZS_N=10, QZS_SEC=15;
+let QZX=null, QZT=0;
+function qzsS(){ const P=S.prof; if(!P.qzs) P.qzs={day:0,n:0,best:0}; return P.qzs; }
+function qzsStop(){ if(QZT){ clearInterval(QZT); QZT=0; } }
+function qzsMask(C){ let d=C.d; const base=C.n.replace(/（.*?）/g,''); [C.n,base].forEach(w=>{ if(w&&w.length>=2) d=d.split(w).join('＿＿'); }); return d; }
+function qzsNew(seed,daily){ const R=mulberry(seed), G=mnbS().got, idx=MNB.map((_,i)=>i), got=idx.filter(i=>G[MNB[i].id]), rest=idx.filter(i=>!G[MNB[i].id]);
+  const pick=[...got.map(i=>[R()-.3,i]),...rest.map(i=>[R(),i])].sort((a,b)=>a[0]-b[0]).slice(0,QZS_N).map(a=>a[1]);
+  const qs=pick.map(i=>{ const br=(typeof MNB_BR!=='undefined'?MNB_BR.find(b=>b.ids.includes(MNB[i].id)):null), same=br?br.ids.map(id=>MNB.findIndex(c=>c.id===id)).filter(j=>j>=0&&j!==i):[], other=idx.filter(j=>j!==i&&!same.includes(j)), twin=j=>{ const a=MNB[i].id,b=MNB[j].id; return (a==='fx'&&b==='fx2')||(a==='fx2'&&b==='fx'); };
+    const d=[...same.filter(j=>!twin(j)).map(j=>[R()-.25,j]),...other.filter(j=>!twin(j)).map(j=>[R(),j])].sort((a,b)=>a[0]-b[0]).slice(0,3).map(a=>a[1]), ch=[i,...d].map(j=>[R(),j]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]); return {i,ch}; });
+  return {qs, k:0, pts:0, ok:0, combo:0, maxc:0, miss:[], ans:null, ph:'intro', daily}; }
+function qzsOpen(){ QZX=qzsNew(todayKey()*61+7,true); openSheet('qzs'); sfx('open'); }
+function qzsGo(){ const X=QZX; X.ph='q'; X.ans=null; X.t0=Date.now(); sfx('flip'); renderSheet(); qzsStop(); QZT=setInterval(qzsTick,100); }
+function qzsTick(){ const X=QZX; if(!X||X.ph!=='q'||S.sheet!=='qzs'){ qzsStop(); return; } const el=(Date.now()-X.t0)/1000, left=Math.max(0,QZS_SEC-el), b=document.getElementById('qzsBar'); if(b){ b.style.width=(left/QZS_SEC*100)+'%'; b.classList.toggle('low',left<5); } const t=document.getElementById('qzsSec'); if(t) t.textContent=Math.ceil(left); if(left<=0) qzsAns(-1); }
+function qzsAns(j){ const X=QZX; if(X.ph!=='q') return; qzsStop(); const Q=X.qs[X.k], el=(Date.now()-X.t0)/1000, ok=j===Q.i; X.ans=j; X.ph='a';
+  if(ok){ X.combo++; X.maxc=Math.max(X.maxc,X.combo); X.ok++; const g=Math.round(100+Math.max(0,QZS_SEC-el)/QZS_SEC*100), m=1+Math.min(X.combo-1,4)*.25; X.gain=Math.round(g*m); X.pts+=X.gain; sfx('fanfare'); haptic(10); }
+  else { X.combo=0; X.gain=0; X.miss.push(Q.i); sfx('slam'); haptic(30); }
+  renderSheet(); }
+function qzsNext(){ const X=QZX; if(X.k<QZS_N-1){ X.k++; qzsGo(); } else qzsFin(); }
+function qzsFin(){ const X=QZX, V=qzsS(); qzsStop(); X.ph='end'; V.n=(V.n||0)+1; X.newBest=X.pts>(V.best||0); V.best=Math.max(V.best||0,X.pts);
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); const c=10+(X.ok>=8?5:0); S.prof.coin=(S.prof.coin||0)+c; setTimeout(()=>toast('🎤 クイズ王 けってい！ 🪙+'+c),500); }
+  saveProfile(); sfx('fanfare'); if(X.ok>=8) confetti(); renderSheet(); }
+function qzsRev(i){ closeSheet(); setTimeout(()=>{ mnbOpen(); MNX.sel=i; renderSheet(); },350); }
+function qzsBody(){ const X=QZX||(QZX=qzsNew(todayKey()*61+7,true)), V=qzsS();
+  const stage=inner=>`<div class="qzs-stage"><i class="sp s1"></i><i class="sp s2"></i>${inner}</div>`;
+  const hd=`<span class="label">🎤 QUIZ SHOW · けいざいクイズ王</span>`;
+  if(X.ph==='intro') return `<div class="qzs">${hd}${stage(`<div class="qzs-logo"><small>AZAKEI TV</small><b>けいざい<br>クイズ王</b><span>🏆</span></div>`)}
+    <p class="qzs-lead">まなびカードの「せつめい」を 読んで、<b>どのカードか</b> 4つから えらぼう！ 全<b>${QZS_N}問</b>・1問 <b>${QZS_SEC}秒</b>。はやいほど 高得点、れんぞく正解で <b>コンボ</b>！</p>
+    <button class="btn gold big" style="width:100%" onclick="qzsGo()">🎤 スタート！</button>
+    <p class="note">手に入れた カードから 多めに 出るよ。${V.best?'ベスト '+V.best+'点・':''}${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10（8問以上で +5）'}</p></div>`;
+  if(X.ph==='q'||X.ph==='a'){ const Q=X.qs[X.k], C=MNB[Q.i], L='ABCD';
+    return `<div class="qzs">${hd}<div class="qzs-hud"><span>Q<b>${X.k+1}</b>/${QZS_N}</span><span class="cb">${X.combo>1?'🔥'+X.combo+' COMBO':''}</span><span><b>${X.pts}</b>点</span></div>
+    <div class="qzs-tb"><i id="qzsBar" style="width:${X.ph==='q'?100:0}%"></i><b id="qzsSec">${X.ph==='q'?QZS_SEC:'-'}</b></div>
+    ${stage(`<div class="qzs-q" key="${X.k}"><small>このせつめいは どのカード？</small><p>${qzsMask(C)}</p></div>`)}
+    <div class="qzs-ch">${Q.ch.map((j,n)=>{ const D=MNB[j], st=X.ph==='a'?(j===Q.i?' ok':j===X.ans?' ng':' dim'):''; return `<button class="qzs-b b${n}${st}" onclick="qzsAns(${j})" ${X.ph==='a'?'disabled':''}><i>${L[n]}</i><span>${D.ic}</span><b>${D.n}</b></button>`; }).join('')}</div>
+    ${X.ph==='a'?`<div class="qzs-res ${X.ans===Q.i?'ok':'ng'}"><b>${X.ans===Q.i?`⭕ せいかい！ +${X.gain}`:X.ans===-1?'⏰ 時間ぎれ…':'❌ ざんねん…'}</b><span>こたえ：${C.ic} ${C.n}（${C.shop}）</span></div>
+      <button class="btn gold big" style="width:100%" onclick="qzsNext()">${X.k<QZS_N-1?'つぎの問題 ›':'けっか はっぴょう ›'}</button>`:''}</div>`; }
+  const rk=X.ok>=10?['👑','けいざい王'] : X.ok>=8?['🏆','けいざい名人'] : X.ok>=5?['🥈','けいざい博士の たまご'] : ['🌱','これからの けいざい見習い'];
+  return `<div class="qzs">${hd}${stage(`<div class="qzs-fin"><span>${rk[0]}</span><small>あなたの 称号</small><b>${rk[1]}</b><em>${X.pts}<small>点</small></em><i>${X.ok}/${QZS_N}問 せいかい・さいだい ${X.maxc}コンボ${X.newBest?'・🎉 ベスト更新！':''}</i></div>`)}
+    ${X.miss.length?`<div class="qzs-miss"><b>📖 ふくしゅう しよう</b>${X.miss.map(i=>`<button onclick="qzsRev(${i})"><span>${MNB[i].ic}</span><b>${MNB[i].n}</b><i>›</i></button>`).join('')}</div>`:'<div class="qzs-perfect">✨ ぜんもん せいかい！ すごい！</div>'}
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> ${X.ok>=8?'すごい！ もう けいざいの ことばを 自分の ことばで 説明できそうだね':'まちがえた カードは、お店で もう一度 あそぶと すぐ 思い出せるよ'}。<span class="fk-em">ことばを 知ると、ニュースが ぐっと わかる</span>ように なるんだ</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="QZX=qzsNew((Math.random()*1e9)|0,false);qzsGo()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'けいざいクイズ王',ic:'🎤',c:'#c8302a',a:'#fff0ee',h:6,f:()=>qzsOpen(),b:()=>qzsS().day===todayKey()?0:'!'});
+try{ SMAP_G[1].shops.push('けいざいクイズ王'); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -13494,6 +13564,7 @@ function renderSheet(){
   else if(k==='frm') body=frmBody();
   else if(k==='mtk') body=mtkBody();
   else if(k==='ink') body=inkBody();
+  else if(k==='qzs') body=qzsBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
