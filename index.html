@@ -6597,6 +6597,32 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .isl-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
 .isl-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.isl-pin b{font-size:17px}.isl-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
 @media (prefers-reduced-motion:reduce){.isl *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🌷 みんなの花だん */
+.kad{display:flex;flex-direction:column;gap:10px}.kad>*{flex:none}
+.kad-gd{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;padding:10px 8px 12px;border-radius:14px;background:linear-gradient(180deg,#8a5a3a,#6a4028);box-shadow:inset 0 4px 0 #a87a5a,inset 0 -4px 0 #4a2a18}
+.kad-gd i{display:grid;place-items:end center;height:24px;font-style:normal;font-size:12px;opacity:.55}.kad-gd i.on{font-size:20px;opacity:1;animation:kadBloom .5s var(--d) cubic-bezier(.3,1.6,.5,1) both}
+@keyframes kadBloom{from{transform:scale(0) translateY(8px)}to{transform:none}}
+.kad-hero .kad-gd{background:linear-gradient(180deg,#9a6a4a,#6a4028)}
+.kad-rule{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.kad-rule>div{display:flex;gap:8px;align-items:center;font-size:12.5px;line-height:1.45;font-weight:700}.kad-rule i{flex:none;width:26px;font-style:normal;font-size:16px;font-weight:900;text-align:center}.kad-rule b{color:var(--gold)}
+.kad-seats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.kad-st{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;border-radius:12px;background:var(--panel2)}.kad-st span{font-size:26px}.kad-st b{font-size:10.5px}.kad-st.me{box-shadow:inset 0 0 0 2px var(--gold)}
+.kad-st em{font-style:normal;font-size:11px;font-weight:900;color:var(--gold);animation:sgIn .3s var(--d) both}
+.kad-top{display:flex;align-items:center;justify-content:space-between}.kad-top span{font-size:12px;font-weight:800}.kad-top b{font:900 18px "Courier New",monospace;color:var(--gold)}
+.kad-pick{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border-radius:16px;background:var(--panel2)}.kad-pick>b{font-size:13px}.kad-pick>small{font-size:11.5px;font-weight:800;opacity:.8}.kad-pick small b{color:var(--gold)}
+.kad-coins{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:100%}.kad-coins i{font-style:normal;font-size:20px;text-align:center;opacity:.35;filter:grayscale(.8);transition:all .2s}.kad-coins i.in{opacity:1;filter:none;transform:translateY(-4px)}
+.kad-step{display:flex;align-items:center;gap:14px}.kad-step button{width:46px;height:46px;border:0;border-radius:50%;background:var(--gold);color:#2a1a0a;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #b8862a}.kad-step button:active{transform:translateY(3px);box-shadow:0 1px 0 #b8862a}
+.kad-step span{font-size:13px;font-weight:800}.kad-step em{font-style:normal;font:900 34px "Courier New",monospace;color:var(--gold);margin-right:4px}
+.kad-q{display:flex;gap:6px}.kad-q button{padding:5px 14px;border:0;border-radius:99px;background:rgb(255 255 255 / .1);color:inherit;font-weight:900;cursor:pointer}
+.kad-last{font-size:11.5px;font-weight:800;text-align:center;opacity:.8}
+.kad-pot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;padding:12px;border-radius:16px;background:radial-gradient(circle at 50% 40%,rgb(255 200 58 / .25),var(--panel2));animation:fxrPop .5s .8s both}
+.kad-pot span{width:100%;text-align:center;font-size:11px;font-weight:900;opacity:.75}.kad-pot>b{font:900 22px "Courier New",monospace}.kad-pot .x2{color:var(--gold);font-size:28px;animation:kadX2 .6s 1.2s both}@keyframes kadX2{from{transform:scale(.5);opacity:0}60%{transform:scale(1.3)}to{transform:none;opacity:1}}
+.kad-pot i{font-style:normal;font-weight:900;color:#ff8ac0}.kad-pot small{width:100%;text-align:center;font-size:12px;font-weight:800}.kad-pot small b{color:var(--gold);font-size:15px}
+.kad-pay{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.kad-pay>div{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:10px;background:var(--panel2);animation:sgIn .3s var(--d) both}.kad-pay>div.me{box-shadow:inset 0 0 0 2px var(--gold)}.kad-pay span{font-size:20px}.kad-pay b{font:900 16px "Courier New",monospace;color:#7cf29a}.kad-pay small{font-size:8.5px;opacity:.7;white-space:nowrap}
+.kad-next{opacity:0;animation:sgIn .3s 2.2s forwards}
+.kad-rank{display:flex;flex-direction:column;gap:4px}.kad-rank>div{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;padding:7px 12px;border-radius:12px;background:var(--panel2);font-size:13px;font-weight:800;animation:sgIn .3s var(--d) both}.kad-rank>div.me{box-shadow:inset 0 0 0 2px var(--gold)}.kad-rank i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgb(255 255 255 / .1);font-style:normal;font-size:12px}.kad-rank b{font:900 17px "Courier New",monospace;color:var(--gold)}
+.kad-cmp{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:14px;background:rgb(255 255 255 / .05)}.kad-cmp>div{display:flex;justify-content:space-between;font-size:12px;font-weight:800}.kad-cmp b{color:var(--gold)}.kad-cmp small{font-size:11px;opacity:.8;line-height:1.5}
+.kad-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.kad-why>b{font-size:13px}.kad-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.kad-why i{font-style:normal;font-size:18px}.kad-why span b{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.kad *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -11468,6 +11494,65 @@ function islBody(){ const X=ISX||(ISX={ph:'intro',w:[5,5],daily:true}), V=islS()
 AST.push({n:'ふたつの島の貿易',ic:'🏝️',c:'#2a9ab8',a:'#e6faff',h:196,f:()=>islOpen(),b:()=>islS().day===todayKey()?0:'!'});
 try{ SMAP_G[1].shops.push('ふたつの島の貿易'); }catch(e){}
 try{ const C={id:'ca',ic:'🏝️',n:'比較優位',d:'なんでも得意な国でも、くらべて得意なものに しぼって 交換（貿易）すると 両方がトクできる。リカードが1817年に説明した',shop:'ふたつの島の貿易',fn:'islFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- 🌷 みんなの花だん：4人が 毎回10コインのうち いくつを 花だんに 出すか えらぶ → 集まったコインは2倍になって 4人で山分け（公共財ゲーム）。
+   自分だけ出さないと トク？ でも みんながそうすると…。キャラの性格：クマ=いつも出す、キツネ=ただ乗り、ウサギ=みんなの平均をまねる、パンダ=あなたをまねる ---- */
+const KAD_C=[{ic:'🐻',n:'クマ'},{ic:'🦊',n:'キツネ'},{ic:'🐰',n:'ウサギ'},{ic:'🐼',n:'パンダ'}];
+let KDX=null;
+function kadS(){ const P=S.prof; if(!P.kad) P.kad={day:0,n:0,best:0}; return P.kad; }
+function kadNew(daily){ return {r:0, me:5, hist:[], tot:[0,0,0,0,0], ph:'intro', daily}; }
+function kadOpen(){ KDX=kadNew(true); openSheet('kad'); sfx('open'); }
+function kadSet(v){ KDX.me=Math.max(0,Math.min(10,v)); sfx('click'); haptic(3); const e=document.getElementById('kadV'); if(e) e.textContent=KDX.me; const c=document.getElementById('kadCoins'); if(c) c.innerHTML=kadCoins(KDX.me); const k=document.getElementById('kadKeep'); if(k) k.textContent=10-KDX.me; }
+function kadCoins(n){ return Array.from({length:10},(_,i)=>`<i class="${i<n?'in':''}">🪙</i>`).join(''); }
+function kadCpu(){ const X=KDX, L=X.hist[X.hist.length-1];
+  const bear=L&&(L.c.reduce((a,b)=>a+b,0)/5)<4?6:8, fox=X.r===4?0:1, rab=L?Math.round((L.c[0]+L.c[1]+L.c[2]+L.c[4])/4):5, pan=L?L.c[0]:6; return [bear,fox,rab,pan]; }
+function kadGo(){ const X=KDX, cpu=kadCpu(), c=[X.me,...cpu], pot=c.reduce((a,b)=>a+b,0), share=Math.round(pot*2/5*10)/10;
+  const pay=c.map(v=>Math.round((10-v+share)*10)/10); X.hist.push({c,pot,share,pay}); pay.forEach((p,i)=>X.tot[i]+=p); X.ph='reveal'; sfx('slam'); haptic(10); renderSheet(); setTimeout(()=>{ if(S.sheet==='kad') sfx('coin'); },1400); }
+function kadNext(){ const X=KDX; if(X.r<4){ X.r++; X.ph='pick'; sfx('flip'); renderSheet(); } else kadFin(); }
+function kadFin(){ const X=KDX, V=kadS(); X.ph='end'; V.n=(V.n||0)+1; V.best=Math.max(V.best||0,Math.round(X.tot[0]));
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('🌷 花だん会議 おつかれさま！ 🪙+10'),400); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function kadGarden(n){ const fl=['🌷','🌼','🌻','🌸','🌹']; const k=Math.min(30,Math.round(n)); return `<div class="kad-gd">${Array.from({length:30},(_,i)=>`<i class="${i<k?'on':''}" style="--d:${(i%10)*.05}s">${i<k?fl[i%5]:'🌱'}</i>`).join('')}</div>`; }
+function kadSeats(c,showC){ const all=[{ic:'🙋',n:'あなた',me:1},...KAD_C];
+  return `<div class="kad-seats">${all.map((p,i)=>`<div class="kad-st${p.me?' me':''}" style="--i:${i}"><span>${p.me?'🙋':p.ic}</span><b>${p.n}</b>${showC?`<em style="--d:${.2+i*.15}s">🪙×${c[i]}</em>`:''}</div>`).join('')}</div>`; }
+function kadBody(){ const X=KDX||(KDX=kadNew(true)), V=kadS();
+  const hd=`<span class="label">🌷 PUBLIC GOODS · みんなの花だん</span>`;
+  const sumPot=X.hist.reduce((a,h)=>a+h.pot,0);
+  if(X.ph==='intro') return `<div class="kad">${hd}<h3 class="ttl">みんなの花だん</h3>
+    <div class="kad-hero">${kadGarden(12)}</div>
+    <div class="kad-rule"><div><i>🪙</i><span>毎回 5人とも <b>10コイン</b> もらえる</span></div><div><i>🌷</i><span>花だんに 出す数を えらぶ（0〜10）</span></div><div><i>✖️2</i><span>集まったコインは <b>2倍</b>になって、<b>5人で 山分け</b>（出さなかった人にも！）</span></div><div><i>🔁</i><span>これを 5回。最後に 持っているコインが 多いほど トク</span></div></div>
+    ${kadSeats([],false)}
+    <button class="btn gold big" style="width:100%" onclick="KDX.ph='pick';sfx('select');renderSheet()">🌷 花だん会議を はじめる</button>
+    <p class="note">${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}（ゲームの中のコインは おはなし）</p></div>`;
+  if(X.ph==='pick') return `<div class="kad">${hd}<div class="kad-top"><h3 class="ttl">${X.r+1}回目 / 5</h3><span>あなたの合計 <b>${Math.round(X.tot[0])}</b></span></div>
+    ${kadGarden(sumPot/4)}
+    <div class="kad-pick"><b>花だんに 出す コイン</b><div class="kad-coins" id="kadCoins">${kadCoins(X.me)}</div>
+      <div class="kad-step"><button onclick="kadSet(KDX.me-1)">−</button><span><em id="kadV">${X.me}</em>まい 出す</span><button onclick="kadSet(KDX.me+1)">＋</button></div>
+      <div class="kad-q">${[0,5,10].map(v=>`<button onclick="kadSet(${v})">${v}</button>`).join('')}</div>
+      <small>手もとに のこす：<b id="kadKeep">${10-X.me}</b>まい</small></div>
+    ${X.hist.length?`<div class="kad-last">前回：${X.hist[X.hist.length-1].c.map((v,i)=>`${i?KAD_C[i-1].ic:'🙋'}${v}`).join('　')}</div>`:''}
+    <button class="btn gold big" style="width:100%" onclick="kadGo()">🌷 きめた！</button></div>`;
+  if(X.ph==='reveal'){ const H=X.hist[X.hist.length-1];
+    return `<div class="kad">${hd}<h3 class="ttl">${X.r+1}回目の けっか</h3>
+    ${kadSeats(H.c,true)}
+    <div class="kad-pot"><span>花だんに 集まった</span><b>🪙 ${H.pot}</b><i>✖️2</i><b class="x2">🪙 ${H.pot*2}</b><small>➗5人 ＝ 1人 <b>${H.share}</b>まい</small></div>
+    ${kadGarden(sumPot/4)}
+    <div class="kad-pay">${H.pay.map((p,i)=>`<div class="${i===0?'me':''}" style="--d:${1.6+i*.1}s"><span>${i?KAD_C[i-1].ic:'🙋'}</span><b>${p%1?p.toFixed(1):p}</b><small>のこり${10-H.c[i]}＋${H.share}</small></div>`).join('')}</div>
+    <button class="btn gold big kad-next" style="width:100%" onclick="kadNext()">${X.r<4?'つぎの回へ ›':'さいごの けっか ›'}</button></div>`; }
+  const rk=X.tot.map((t,i)=>({t,i})).sort((a,b)=>b.t-a.t), allIn=100, none=50, fox=X.tot[2-1];
+  return `<div class="kad">${hd}<h3 class="ttl">5回の けっか</h3>
+    ${kadGarden(sumPot/4)}
+    <div class="kad-rank">${rk.map((o,j)=>`<div class="${o.i===0?'me':''}" style="--d:${j*.12}s"><i>${j+1}</i><span>${o.i?KAD_C[o.i-1].ic+' '+KAD_C[o.i-1].n:'🙋 あなた'}</span><b>${Math.round(o.t)}</b></div>`).join('')}</div>
+    <div class="kad-cmp"><div><span>😇 全員が 毎回10まい 出したら</span><b>1人 ${allIn}まい</b></div><div><span>😶 だれも 出さなかったら</span><b>1人 ${none}まい</b></div><small>みんなで 出しあうと、全員が トクできる。でも 自分だけ 出さない🦊が いちばん トクに 見えることも…</small></div>
+    <div class="kad-why"><b>これが「公共財」の むずかしさ</b>
+      <div><i>🏞️</i><span>公園・道路・花だんのように <b>みんなが 使える物</b>は、お金を 出さない人も 使えてしまう（<b>ただ乗り</b>）</span></div>
+      <div><i>📉</i><span>みんなが「自分だけ 出さなくていいや」と思うと、花だんは かれてしまう</span></div>
+      <div><i>🏛️</i><span>だから まちでは <b>税金</b>という きまりで、みんなが 少しずつ 出しあうように しているんだ</span></div></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> パンダは あなたを まねしてたし、ウサギは みんなの 平均を 見てたよ。だれかが 出すと、まわりも 出しやすくなる。「<span class="fk-em">しんらい</span>」も みんなの 財産なんだね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="KDX=kadNew(false);KDX.ph='pick';sfx('deal');renderSheet()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'みんなの花だん',ic:'🌷',c:'#c84a8a',a:'#fff0f8',h:320,f:()=>kadOpen(),b:()=>kadS().day===todayKey()?0:'!'});
+try{ SMAP_G[2].shops.push('みんなの花だん'); }catch(e){}
+try{ const C={id:'pg',ic:'🌷',n:'公共財とただ乗り',d:'公園や道路のように みんなが使える物は、お金を出さない人も使えてしまう（ただ乗り）。だから税金で みんなが少しずつ出しあう',shop:'みんなの花だん',fn:'kadFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -12759,6 +12844,7 @@ function renderSheet(){
   else if(k==='pwr') body=pwrBody();
   else if(k==='crc') body=crcBody();
   else if(k==='isl') body=islBody();
+  else if(k==='kad') body=kadBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
