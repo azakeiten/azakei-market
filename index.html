@@ -6790,6 +6790,28 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .mtk-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.mtk-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.mtk-why i{font-style:normal;font-size:18px}.mtk-why span b{color:var(--gold)}
 .mtk-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.mtk-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.mtk-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
 @media (prefers-reduced-motion:reduce){.mtk *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🏆 ごほうび作戦室 */
+.ink{display:flex;flex-direction:column;gap:10px}.ink>*{flex:none}
+.ink-lead{margin:0;font-size:12.5px;line-height:1.65;font-weight:700}.ink-lead b{color:var(--gold)}
+.ink-room{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:38px 52px 52px 40px auto;gap:2px 6px;padding:8px 10px;border-radius:16px;background:linear-gradient(180deg,#2a5a4a 0 34px,#e8d8b8 34px);background-image:linear-gradient(180deg,#2a5a4a 0 34px,transparent 34px),repeating-linear-gradient(90deg,#e8d0a8 0 28px,#dcc49a 28px 30px);overflow:hidden;transition:filter .5s}
+.ink-room.wet::after{content:'💧 💧 💧';position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;letter-spacing:20px;opacity:.8;animation:sgIn .4s 1s both}.ink-room.wet{background-color:#bcd8e8}
+.ink-room .bd{grid-column:1/4;display:flex;align-items:center;gap:6px;color:#fff;font-size:22px}.ink-room .bd small{font-size:10px;font-weight:900}
+.ink-kid{position:relative;display:grid;place-items:center}.ink-kid span{font-size:28px}
+.ink-act{position:absolute;right:6px;top:-4px;font-style:normal;font-size:20px;animation:jolPop .4s var(--d) both,inkWork .7s calc(var(--d) + .4s) ease-in-out infinite alternate}
+@keyframes inkWork{to{transform:rotate(-14deg) translateY(-3px)}}
+.ink-trash{grid-column:1/4;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px}.ink-trash i{font-style:normal;font-size:16px;transition:all .5s}
+.ink-trash .ink-gone{animation:inkSweep .6s var(--d) ease-in forwards}@keyframes inkSweep{to{transform:translate(40px,-30px) scale(.2);opacity:0}}
+.ink-trash .ink-bit{font-size:10px;animation:jolPop .3s var(--d) both}
+.ink-say{grid-column:1/4;margin-top:4px;padding:5px 10px;border-radius:12px;background:#fff;color:#2a2418;font-size:11.5px;font-weight:900;text-align:center;box-shadow:0 3px 8px rgb(0 0 0 / .25);animation:sgIn .35s 1.3s both}
+.ink-meters{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.ink-meters>div{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:6px;font-size:11.5px;font-weight:800}
+.ink-meters i,.ink-cmp i{height:14px;border-radius:99px;background:rgb(255 255 255 / .08);overflow:hidden}.ink-meters em,.ink-cmp em{display:block;height:100%;width:0;border-radius:99px;animation:skdW 1s 1.4s cubic-bezier(.3,.7,.4,1) forwards}
+.ink-meters em.ink-cl,.ink-cmp em.ink-cl{background:linear-gradient(90deg,#3ac87a,#7cf29a)}.ink-meters em.ink-co{background:linear-gradient(90deg,#ffc83a,#ff8c5a)}.ink-meters b,.ink-cmp b{text-align:right;font-family:"Courier New",monospace;font-size:13px}
+.ink-why{padding:8px 12px;border-radius:12px;background:rgb(255 200 58 / .1);box-shadow:inset 3px 0 0 var(--gold);font-size:12px;line-height:1.55;font-weight:700;animation:sgIn .3s 1.8s both}
+.ink-rules{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ink-rb{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border:0;border-radius:14px;background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--line);color:inherit;text-align:left;cursor:pointer}
+.ink-rb:last-child{grid-column:1/3}.ink-rb span{font-size:20px}.ink-rb b{font-size:12px;line-height:1.35}.ink-rb small{font-size:9.5px;font-weight:700;opacity:.75}.ink-rb em{font-style:normal;font-size:10.5px;font-weight:900;color:#7cf29a}.ink-rb.on{box-shadow:inset 0 0 0 2.5px var(--gold)}.ink-rb.done:not(.on){box-shadow:inset 0 0 0 1.5px #3ac87a}
+.ink-cmp{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.ink-cmp>div{display:grid;grid-template-columns:1fr;gap:2px;font-size:12px;font-weight:800;animation:sgIn .3s var(--d) both}.ink-cmp>div{grid-template-columns:1fr 44px}.ink-cmp>div>span{grid-column:1/3}.ink-cmp em{animation-delay:.3s}.ink-cmp>small{font-size:10.5px;opacity:.7;text-align:right}
+.ink-ex{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.ink-ex>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.ink-ex i{font-style:normal;font-size:18px}.ink-ex span b{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.ink *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -12085,6 +12107,50 @@ function mtkBody(){ const X=MTKX||(MTKX={ph:'intro',candy:0,daily:true}), V=mtkS
 AST.push({n:'まてるかな？',ic:'⏳',c:'#9a6ad8',a:'#f6efff',h:274,f:()=>mtkOpen(),b:()=>mtkS().day===todayKey()?0:'!'});
 try{ SMAP_G[1].shops.push('まてるかな？'); }catch(e){}
 try{ const C={id:'tp',ic:'⏳',n:'時間のねだん（利子）',d:'まつと ふえる（あずけると利子がつく）、先にもらうと 多くはらう（借りると利子をはらう）。利子は 時間のねだん',shop:'まてるかな？',fn:'mtkFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- 🏆 ごほうび作戦室：教室そうじの「ごほうびルール」を えらぶ → クラスの みんなが どう動くか（ずるい 近道も）→ きれいさ・ごほうび代を くらべる。
+   インセンティブ（やる気を 引き出す しかけ）と「数字を 目標にすると、数字だけ よくする 動きが 出る」（グッドハートの法則）。数字・場面は おはなし ---- */
+const INK_K=['🧒','👧','👦','🧑','👩','🧔'];
+const INK_R=[
+  {k:'none',ic:'🙅',n:'ごほうび なし',d:'そうじは みんなの 仕事',clean:40,cost:0,act:['😐','🧹','😐','😴','😐','🧹'],say:'「やらなくても 同じだし…」',why:'やる気が 出る しかけが ないと、がんばる人が 少ない'},
+  {k:'cnt',ic:'🔢',n:'ごみ 1こ ＝ 1ポイント',d:'拾った 数で ポイント',clean:55,cost:80,act:['✂️','✂️','🧹','✂️','🧹','✂️'],say:'「紙を ちぎって 細かくすれば、ポイント 10倍！」',why:'「数」だけを 見ると、ごみを ちぎって 数を ふやす 子が 出た。ポイントは 多いのに 教室は あまり きれいに ならない'},
+  {k:'wgt',ic:'⚖️',n:'ごみの 重さで ポイント',d:'集めた ごみが 重いほど ポイント',clean:60,cost:70,act:['💧','🧹','💧','💧','🧹','💧'],say:'「ごみに 水を かけたら 重くなるよ！」',why:'「重さ」だけを 見ると、水で 重くする 子が 出た。ゆかが 水びたしに…'},
+  {k:'all',ic:'🎉',n:'教室が きれいなら 全員に ごほうび',d:'クラス みんなで 1つの ごほうび',clean:72,cost:60,act:['🧹','😴','🧹','🧹','😴','🧹'],say:'「だれかが やってくれるでしょ〜」',why:'みんなで もらえると、やらない子（ただ乗り）が 出やすい。でも けっこう きれいに なった'},
+  {k:'team',ic:'👥',n:'班ごとに 先生が チェック＆ほめる',d:'場所を 分けて、班の きれいさを 見る',clean:95,cost:30,act:['🧹','🧹','🧽','🧹','🧽','🧹'],say:'「わたしたちの 班の ところ、ピカピカに しよう！」',why:'自分の 班の 場所が はっきりして、「きれいさ」そのものを 見てもらえる。ずるい 近道が ない'}];
+let INKX=null;
+function inkS(){ const P=S.prof; if(!P.ink) P.ink={day:0,n:0}; return P.ink; }
+function inkOpen(){ INKX={ph:'intro',cur:null,tried:{},daily:true}; openSheet('ink'); sfx('open'); }
+function inkRule(i){ const X=INKX; X.cur=i; X.tried[INK_R[i].k]=1; X.ph='run'; sfx('select'); haptic(6); renderSheet(); setTimeout(()=>{ if(S.sheet==='ink'&&X.cur===i) sfx(INK_R[i].clean>=90?'fanfare':'coin'); },1600); }
+function inkFin(){ const X=INKX, V=inkS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('🏆 作戦マスター！ 🪙+10'),400); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function inkRoom(R,run){ const trashAll=['📄','🍌','🧃','📄','🍬','📄','🥤','📄','🍂','📄'], keep=run?Math.round(trashAll.length*(1-R.clean/100)):trashAll.length, pieces=run&&R.k==='cnt'?6:0, wet=run&&R.k==='wgt';
+  return `<div class="ink-room${wet?' wet':''}"><div class="bd">🧑‍🏫<small>先生</small></div>
+    ${INK_K.map((k,i)=>`<div class="ink-kid" style="--i:${i}"><span>${k}</span>${run?`<i class="ink-act" style="--d:${.3+i*.12}s">${R.act[i]}</i>`:''}</div>`).join('')}
+    <div class="ink-trash">${trashAll.map((t,i)=>`<i class="${i<keep?'':'ink-gone'}" style="--d:${.6+i*.08}s">${t}</i>`).join('')}${Array.from({length:pieces},(_,i)=>`<i class="ink-bit" style="--d:${.8+i*.1}s">▫️</i>`).join('')}</div>
+    ${run?`<div class="ink-say">${R.say}</div>`:''}</div>`; }
+function inkBody(){ const X=INKX||(INKX={ph:'intro',tried:{},daily:true}), V=inkS();
+  const hd=`<span class="label">🏆 INCENTIVE · ごほうび作戦室</span>`;
+  if(X.ph==='intro') return `<div class="ink">${hd}<h3 class="ttl">ごほうび作戦室</h3>${inkRoom(INK_R[0],false)}
+    <p class="ink-lead">教室が ごみだらけ！ あなたは 学級委員。<b>ごほうびの ルール</b>を きめて、みんなに そうじを がんばってもらおう。でも みんなは ルールを よーく 読むよ…</p>
+    <button class="btn gold big" style="width:100%" onclick="INKX.ph='pick';sfx('select');renderSheet()">📋 ルールを えらぶ</button>
+    <p class="note">場面・数字は おはなし。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`;
+  if(X.ph==='pick'||X.ph==='run'){ const R=X.cur!=null?INK_R[X.cur]:null, n=Object.keys(X.tried).length;
+    return `<div class="ink">${hd}<h3 class="ttl">${R&&X.ph==='run'?R.ic+' '+R.n:'どの ルールに する？'}</h3>
+    ${R&&X.ph==='run'?inkRoom(R,true)+`<div class="ink-meters" key="${X.cur}"><div><small>🧹 きれいさ</small><i><em class="ink-cl" style="--w:${R.clean}%"></em></i><b>${R.clean}%</b></div><div><small>🎁 ごほうび代</small><i><em class="ink-co" style="--w:${R.cost}%"></em></i><b>${R.cost}</b></div></div><div class="ink-why">${R.clean>=90?'✅':'🤔'} ${R.why}</div>`:''}
+    <div class="ink-rules">${INK_R.map((r,i)=>`<button class="ink-rb${X.cur===i?' on':''}${X.tried[r.k]?' done':''}" onclick="inkRule(${i})"><span>${r.ic}</span><b>${r.n}</b><small>${r.d}</small>${X.tried[r.k]?`<em>きれいさ ${r.clean}%</em>`:''}</button>`).join('')}</div>
+    ${n>=3?`<button class="btn gold big" style="width:100%" onclick="inkFin()">📜 まとめ ›</button>`:`<p class="note" style="text-align:center">3つ以上 ためしてみよう（${n}/3）</p>`}</div>`; }
+  const T=INK_R.filter(r=>X.tried[r.k]);
+  return `<div class="ink">${hd}<h3 class="ttl">ルールで 人は 動く</h3>
+    <div class="ink-cmp">${T.map((r,i)=>`<div style="--d:${i*.15}s"><span>${r.ic} ${r.n}</span><i><em class="ink-cl" style="--w:${r.clean}%"></em></i><b>${r.clean}%</b></div>`).join('')}<small>きれいさ（%）</small></div>
+    <div class="ink-ex"><div><i>🥕</i><span>人の やる気を 引き出す しかけを <b>インセンティブ</b> という。ごほうび・ほめる・ポイント など</span></div>
+      <div><i>✂️</i><span>でも「数」や「重さ」のような <b>数字だけ</b>を 目標にすると、数字だけ よくする <b>ずるい 近道</b>が 生まれやすい。イギリスの 経済学者の 名前から「<b>グッドハートの法則</b>」と よばれる 考え方だよ</span></div>
+      <div><i>🎯</i><span>だから ほんとうに ほしいこと（<b>きれいな 教室</b>）そのものを 見る ルールに するのが コツ</span></div></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> 会社の 給料や 国の 税金の しくみも、ぜんぶ インセンティブ。「<span class="fk-em">このルールだと、みんなは どう動く？</span>」と 考えるのが、ルールを つくる人の だいじな 仕事なんだね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="INKX={ph:'pick',cur:null,tried:{},daily:false};sfx('deal');renderSheet()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">場面・数字は おはなし。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'ごほうび作戦室',ic:'🏆',c:'#d8902a',a:'#fff6e0',h:36,f:()=>inkOpen(),b:()=>inkS().day===todayKey()?0:'!'});
+try{ SMAP_G[2].shops.push('ごほうび作戦室'); }catch(e){}
+try{ const C={id:'inc',ic:'🥕',n:'インセンティブ',d:'ごほうびなど やる気を引き出す しかけ。数字だけを目標にすると ずるい近道が生まれやすい。ほんとうに ほしいことを 見るルールに',shop:'ごほうび作戦室',fn:'inkFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -13383,6 +13449,7 @@ function renderSheet(){
   else if(k==='jol') body=jolBody();
   else if(k==='frm') body=frmBody();
   else if(k==='mtk') body=mtkBody();
+  else if(k==='ink') body=inkBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
