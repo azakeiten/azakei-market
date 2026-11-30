@@ -6812,6 +6812,24 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .ink-cmp{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.ink-cmp>div{display:grid;grid-template-columns:1fr;gap:2px;font-size:12px;font-weight:800;animation:sgIn .3s var(--d) both}.ink-cmp>div{grid-template-columns:1fr 44px}.ink-cmp>div>span{grid-column:1/3}.ink-cmp em{animation-delay:.3s}.ink-cmp>small{font-size:10.5px;opacity:.7;text-align:right}
 .ink-ex{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.ink-ex>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.ink-ex i{font-style:normal;font-size:18px}.ink-ex span b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.ink *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🌳 まなびの木 */
+.mnt-tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--panel2)}.mnt-tabs button{flex:1;padding:8px 4px;border:0;border-radius:10px;background:none;color:inherit;font-size:12.5px;font-weight:900;cursor:pointer}.mnt-tabs button.on{background:var(--gold);color:#2a1a0a}
+.mnt-wrap{position:relative;width:100%;aspect-ratio:360/430;border-radius:18px;background:linear-gradient(180deg,#a8dcff 0%,#d8f0ff 70%,#bfe8a0 70%,#8ac86a 100%);overflow:hidden}
+.mnt-svg{position:absolute;inset:0;width:100%;height:100%}
+.mnt-gr{fill:#6ab84a}
+.mnt-tr{fill:none;stroke:#8a5a3a;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;animation:mntDraw .7s ease-out forwards}
+.mnt-br{fill:none;stroke:#8a5a3a;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:mntDraw .8s var(--d) ease-out forwards}
+@keyframes mntDraw{to{stroke-dashoffset:0}}
+.mnt-can{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:.92;animation:mntGrow .6s var(--d) cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes mntGrow{to{transform:scale(var(--s))}}
+.mnt-fr{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;font-size:16px;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff,#e8f6e0 60%,#b8d8a8);box-shadow:0 2px 3px rgb(0 0 0 / .2);transform:scale(0);animation:jolPop .4s var(--d) both;opacity:.85}
+.mnt-fr::before{content:'';position:absolute;top:-5px;left:50%;width:2px;height:6px;margin-left:-1px;background:#5a3a2a;border-radius:1px}
+.mnt-fr.on{width:30px;height:30px;margin:-15px 0 0 -15px;opacity:1;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 0 0 2px #fff,0 0 12px var(--c),0 3px 6px rgb(0 0 0 / .3);animation:jolPop .4s var(--d) both,mntSway 2.6s calc(var(--d) + var(--sw)) ease-in-out infinite}
+@keyframes mntSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(1px)}}
+.mnt-fr:active{transform:scale(.9)}
+.mnt-lb{position:absolute;translate:-50% 0;padding:2px 8px;border-radius:99px;background:rgb(255 255 255 / .9);color:#2a2418;font-size:9.5px;font-weight:900;white-space:nowrap;box-shadow:0 0 0 2px var(--c);animation:sgIn .3s 1.2s both}.mnt-lb b{margin-left:4px;color:color-mix(in srgb,var(--c) 70%,#000)}
+.mnt-sun{position:absolute;left:12px;top:10px;font-style:normal;font-size:28px;animation:jolSun 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.mnt-wrap *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -10868,17 +10886,43 @@ function mnbPop(){ const q=MNB_Q.shift(); if(!q){ MNB_SHOW=false; return; } MNB_
   const close=()=>{ if(!ov.isConnected) return; ov.classList.add('out'); setTimeout(()=>{ ov.remove(); MNB_SHOW=false; if(MNB_Q.length) setTimeout(mnbPop,300); },300); };
   ov.onclick=close; document.body.appendChild(ov); sfx('shine'); setTimeout(()=>sfx('fanfare'),500); haptic(20); if(n===MNB.length) try{ confetti(); }catch(e){} setTimeout(close,5200); }
 function mnbCard(C,i,on,cl){ return `<div class="mnb-card${on?'':' lock'}${cl?' '+cl:''}" style="--d:${(i%4)*.05}s"><small class="no">No.${String(i+1).padStart(2,'0')}</small><i>${on?C.ic:'❔'}</i><b>${on?C.n:'？？？'}</b>${cl==='big'?`<p>${C.d}</p><small class="from">📍 ${C.shop}で まなんだ</small>`:''}<span class="mnb-shine"></span></div>`; }
-function mnbOpen(){ MNX={sel:null}; const M=mnbS(); M.seen=mnbN(); saveProfile(); openSheet('mnb'); sfx('open'); }
+function mnbOpen(){ MNX={sel:null,view:(MNX&&MNX.view)||'tree'}; const M=mnbS(); M.seen=mnbN(); saveProfile(); openSheet('mnb'); sfx('open'); }
 function mnbSel(i){ MNX.sel=i; sfx('flip'); renderSheet(); }
 function mnbGo(name){ const i=AST.findIndex(s=>s.n===name); closeSheet(); if(i>=0) setTimeout(()=>astGo(i),350); }
 function mnbBody(){ const G=mnbS().got, n=mnbN();
   if(MNX.sel!=null){ const C=MNB[MNX.sel], on=!!G[C.id];
     return `<div class="mnb"><span class="label">🃏 まなびカード No.${String(MNX.sel+1).padStart(2,'0')}</span>${on?mnbCard(C,MNX.sel,true,'big'):`<div class="mnb-card lock big"><i>❔</i><b>まだ見つけていないカード</b><p>「${C.shop}」で 遊ぶと 手に入るよ</p></div>`}
       <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="MNX.sel=null;sfx('click');renderSheet()">‹ アルバムへ</button>${on?'':`<button class="btn gold" style="flex:1" onclick="mnbGo('${C.shop}')">🚶 ${C.shop}へ</button>`}</div></div>`; }
-  return `<div class="mnb"><span class="label">🃏 MANABI CARDS · 経済のことば</span><h3 class="ttl">まなびカード館</h3>
+  if(MNX.view==='tree') return mnbTree(G,n);
+  return `<div class="mnb"><span class="label">🃏 MANABI CARDS · 経済のことば</span><h3 class="ttl">まなびカード館</h3>${mnbTabs()}
     <div class="mnb-prog"><b>${n}<small>/${MNB.length}</small></b><i><em style="width:${n/MNB.length*100}%"></em></i><span>${n===MNB.length?'🏆 コンプリート！':`あと${MNB.length-n}まい`}</span></div>
     <div class="mnb-grid">${MNB.map((C,i)=>`<button class="mnb-b" onclick="mnbSel(${i})" aria-label="${G[C.id]?C.n:'まだのカード：'+C.shop}">${mnbCard(C,i,!!G[C.id])}</button>`).join('')}</div>
     <p class="note">まなび通りのお店を 1回クリアすると カードが手に入るよ（1まい 🪙5、ぜんぶ集めると 🪙100）。まだのカードを タップすると そのお店へ ミオが案内するよ</p></div>`; }
+/* ---- 🌳 まなびの木：まなびカードを 5つの枝（お金のきほん／お店と市場／まちと政府／世界とつながり／えらぶ心）に 実として ならべる。
+   手に入れたカードは 色つきの実で ゆらゆら、まだのカードは つぼみ。木は カードが ふえるほど 大きく しげる。実をタップ → カードの くわしい画面へ ---- */
+const MNB_BR=[
+  {k:'money',ic:'💰',n:'お金のきほん',col:'#ffc83a',cx:76,cy:236,ids:['money','bill','infl','tp','inst','credit','fx','fx2']},
+  {k:'gov',ic:'🏛️',n:'まちと政府',col:'#4fa8ff',cx:92,cy:104,ids:['tax','bud','vote','pub','pg','ext']},
+  {k:'mind',ic:'🧠',n:'えらぶ心',col:'#ff8ac0',cx:180,cy:182,ids:['oc','mu','risk','ins','inc','prob','safe','stock']},
+  {k:'world',ic:'🌏',n:'世界とつながり',col:'#3ac87a',cx:268,cy:104,ids:['ca','loop','div','3r','grid','loss']},
+  {k:'shop',ic:'🏪',n:'お店と市場',col:'#ff9a5a',cx:284,cy:236,ids:['auc','cmp','bep','comp','info','ad','inv','log']}];
+function mnbTabs(){ const v=MNX.view||'grid'; return `<div class="mnt-tabs"><button class="${v==='tree'?'on':''}" onclick="MNX.view='tree';sfx('flip');renderSheet()">🌳 まなびの木</button><button class="${v!=='tree'?'on':''}" onclick="MNX.view='grid';sfx('flip');renderSheet()">🃏 カード一覧</button></div>`; }
+function mnbTree(G,n){ const W=360,H=430, pct=n/MNB.length, lv=pct>=1?'🏆 大きな木':pct>=.66?'🌳 しげった木':pct>=.33?'🌿 わかい木':'🌱 なえぎ', tw=10+pct*14;
+  const br=MNB_BR.map(B=>{ const cs=B.ids.map(id=>MNB.findIndex(c=>c.id===id)).filter(i=>i>=0), got=cs.filter(i=>G[MNB[i].id]).length; return {...B,cs,got}; });
+  const svg=`<svg viewBox="0 0 ${W} ${H}" class="mnt-svg" aria-hidden="true">
+    <defs><radialGradient id="mntLeaf" cx="50%" cy="40%"><stop offset="0" stop-color="#5ad88a"/><stop offset="1" stop-color="#2a8a5a"/></radialGradient></defs>
+    <ellipse cx="180" cy="${H-14}" rx="170" ry="20" class="mnt-gr"/>
+    ${br.map((B,j)=>`<path class="mnt-br" style="--d:${.3+j*.08}s;stroke-width:${4+pct*6+B.got}" d="M180 ${H-120} Q ${(180+B.cx)/2} ${(H-120+B.cy)/2+30} ${B.cx} ${B.cy+20}"/>`).join('')}
+    <path class="mnt-tr" style="stroke-width:${tw}" d="M180 ${H-14} C 176 ${H-60}, 184 ${H-90}, 180 ${H-120}"/>
+    ${br.map((B,j)=>`<circle class="mnt-can" style="--d:${.6+j*.08}s;--s:${.55+.45*Math.min(1,(B.got/B.cs.length)*1.2+pct*.3)}" cx="${B.cx}" cy="${B.cy}" r="58" fill="url(#mntLeaf)"/>`).join('')}
+  </svg>`;
+  const fr=br.map(B=>B.cs.map((i,k)=>{ const a=-Math.PI/2+k/B.cs.length*Math.PI*2, r=B.cs.length>6?40:34, x=B.cx+r*Math.cos(a), y=B.cy+r*Math.sin(a), C=MNB[i], on=!!G[C.id];
+    return `<button class="mnt-fr${on?' on':''}" style="left:${x/W*100}%;top:${y/H*100}%;--c:${B.col};--d:${.9+k*.05}s;--sw:${(k%3)*.4}s" onclick="mnbSel(${i})" aria-label="${on?C.n:'まだのカード'}">${on?C.ic:''}</button>`; }).join('')).join('');
+  const lb=br.map(B=>`<div class="mnt-lb" style="left:${B.cx/W*100}%;top:${(B.cy-70)/H*100}%;--c:${B.col}">${B.ic} ${B.n}<b>${B.got}/${B.cs.length}</b></div>`).join('');
+  return `<div class="mnb"><span class="label">🌳 MANABI TREE · まなびの木</span><h3 class="ttl">まなびカード館</h3>${mnbTabs()}
+    <div class="mnb-prog"><b>${n}<small>/${MNB.length}</small></b><i><em style="width:${pct*100}%"></em></i><span>${lv}</span></div>
+    <div class="mnt-wrap">${svg}${fr}${lb}<i class="mnt-sun">☀️</i></div>
+    <p class="note">色つきの 実は 手に入れたカード、白い つぼみは まだのカード。タップすると くわしく 見られるよ。カードが ふえるほど 木が 大きく しげる 🌳</p></div>`; }
 function mnbHook(C){ const o=window[C.fn]; if(typeof o!=='function') return;
   window[C.fn]=function(){ const pre=C.lv?((mysS().lv)||0):0; const r=o.apply(this,arguments); try{ if(C.lv ? ((mysS().lv||0)>pre) : (!C.c || C.c())) mnbGet(C.id); }catch(e){} return r; }; }
 MNB.forEach(mnbHook);
@@ -11059,7 +11103,7 @@ function fxrBody(){ const X=FXX||(FXX=fxrNew(todayKey()*29+5,true)), V=fxrS();
     <p class="note">レート・ねだんは ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10（全問せいかいで +5）'}</p></div>`; }
 AST.push({n:'AZAKEI空港',ic:'✈️',c:'#2a7ab8',a:'#eaf6ff',h:206,f:()=>fxrOpen(),b:()=>fxrS().day===todayKey()?0:'!'});
 try{ SMAP_G[1].shops.push('AZAKEI空港'); }catch(e){}
-try{ const C={id:'fx',ic:'💱',n:'円高・円安',d:'1ドルを買うのに 円が たくさんいるのが 円安、少なくてすむのが 円高。円安だと 外国の物が 高くなりやすい',shop:'AZAKEI空港',fn:'fxrFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+try{ const C={id:'fx2',ic:'💱',n:'円高・円安',d:'1ドルを買うのに 円が たくさんいるのが 円安、少なくてすむのが 円高。円安だと 外国の物が 高くなりやすい',shop:'AZAKEI空港',fn:'fxrFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 💳 キャッシュレス広場：1か月の買い物を 現金・プリペイド（前払い）・クレジット（後払い）で はらう → 翌月 請求書がとどく。
    「後払い＝あとで返すお金を 借りている」を体感。2022年4月から18さいで成年（親の同意なしで契約できる）は実際の話、ねだん・場面はおはなし ---- */
 const CSL_EV=[
