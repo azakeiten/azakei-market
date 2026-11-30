@@ -6623,6 +6623,36 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .kad-cmp{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:14px;background:rgb(255 255 255 / .05)}.kad-cmp>div{display:flex;justify-content:space-between;font-size:12px;font-weight:800}.kad-cmp b{color:var(--gold)}.kad-cmp small{font-size:11px;opacity:.8;line-height:1.5}
 .kad-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.kad-why>b{font-size:13px}.kad-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.kad-why i{font-style:normal;font-size:18px}.kad-why span b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.kad *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🥚 たまごのかご */
+.egg{display:flex;flex-direction:column;gap:10px}.egg>*{flex:none}
+.egg-lead{margin:0;font-size:12.5px;line-height:1.6;font-weight:700}.egg-lead b{color:var(--gold)}
+.egg-tbl{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.egg-tbl>div{display:grid;grid-template-columns:1.6fr repeat(4,1fr);align-items:center;font-size:12px;font-weight:800}.egg-tbl .h span{text-align:center;font-size:16px}
+.egg-tbl b{text-align:center;font-family:"Courier New",monospace;font-size:13px;opacity:.85}.egg-tbl b.up{color:#7cf29a;opacity:1}.egg-tbl b.dn{color:#ff9a9a;opacity:1}.egg-tbl small{font-size:10.5px;opacity:.7}
+.egg-pool{text-align:center;font-size:12px;font-weight:800}.egg-pool b{font-size:16px;letter-spacing:-2px}
+.egg-alloc{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.egg-al{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;background:var(--panel2);box-shadow:inset 0 3px 0 var(--c)}.egg-al>span{font-size:24px}.egg-al>b{font-size:10.5px}
+.egg-al .st{display:flex;align-items:center;gap:4px}.egg-al button{width:26px;height:26px;border:0;border-radius:50%;background:rgb(255 255 255 / .12);color:inherit;font-weight:900;cursor:pointer}.egg-al em{font-style:normal;font:900 18px "Courier New",monospace;color:var(--gold);min-width:20px;text-align:center}
+.egg-pre{display:flex;gap:5px;justify-content:center}.egg-pre button{padding:5px 12px;border:0;border-radius:99px;background:rgb(255 255 255 / .1);color:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.egg-top{display:flex;align-items:center;justify-content:space-between}.egg-top span{font-size:12px;font-weight:800}.egg-top b{font:900 18px "Courier New",monospace;color:var(--gold)}
+.egg-ev{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgb(138 200 255 / .25),var(--panel2));animation:eggFlip .5s cubic-bezier(.3,1.4,.5,1) both}.egg-ev>span{font-size:46px}.egg-ev b{display:block;font:400 22px var(--display,sans-serif)}.egg-ev small{font-size:12px;font-weight:700;opacity:.85}
+@keyframes eggFlip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+.egg-bks{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.egg-bk{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;border-radius:14px;background:var(--panel2);box-shadow:inset 0 3px 0 var(--c)}
+.egg-bk .sh{font-size:20px;display:flex;align-items:center;gap:4px}.egg-bk .sh small{font-size:11px;font-weight:900}
+.egg-bk .wk{width:100%;min-height:54px;padding:6px;border-radius:6px 6px 16px 16px;background:repeating-linear-gradient(45deg,#c89a5a 0 6px,#a8783a 6px 12px);box-shadow:inset 0 3px 0 #e8c080}
+.egg-bk .eg{display:flex;flex-wrap:wrap;justify-content:center;gap:0}.egg-bk .eg i{font-style:normal;font-size:16px;animation:sgIn .3s var(--d) both}
+.egg-bk>b{font:900 18px "Courier New",monospace}.egg-bk.up>b{color:#7cf29a}.egg-bk.dn>b{color:#ff9a9a}.egg-bk.up{animation:eggUp .5s both}.egg-bk.dn{animation:rcyShake .4s both}
+@keyframes eggUp{40%{transform:translateY(-6px)}}
+.egg-res{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px;border-radius:16px;background:var(--panel2);animation:fxrPop .5s both}.egg-res.up{box-shadow:inset 0 0 0 2px #3ac87a}.egg-res.dn{box-shadow:inset 0 0 0 2px #ff6a6a}.egg-res b{font-size:18px}.egg-res span{font-weight:800;font-size:12.5px}.egg-res small{font-size:11px;opacity:.75}
+.egg-sim{display:flex;flex-direction:column;gap:9px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.egg-sim>b{font-size:13px}
+.egg-sim .r{display:flex;flex-direction:column;gap:3px;animation:sgIn .3s var(--d) both}.egg-sim .r>span{font-size:12px;font-weight:900}.egg-sim .r.me>span{color:var(--gold)}.egg-sim .r>small{font-size:10.5px;font-weight:700;opacity:.85}.egg-sim .r small b{font-weight:900}.egg-sim .r small b.dn{color:#ff9a9a}
+.egg-sim .egg-bar{position:relative;height:18px;border-radius:6px;background:rgb(255 255 255 / .06)}
+.egg-bar .egg-rg{position:absolute;top:3px;bottom:3px;border-radius:4px;background:linear-gradient(90deg,#ff8a8a,#ffd84a,#7cf29a);opacity:.85;transform-origin:left;animation:eggGrow .8s calc(var(--d) + .2s) ease-out both}.egg-sim .r.me .egg-bar .egg-rg{box-shadow:0 0 0 2px var(--gold)}
+@keyframes eggGrow{from{transform:scaleX(0)}to{transform:none}}
+.egg-bar .egg-md{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;border-radius:2px}.egg-bar .egg-st{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed rgb(255 255 255 / .6)}
+.egg-lg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:10px;font-weight:800;opacity:.85}.egg-lg i{position:relative;display:inline-block;width:14px;height:8px;margin-right:4px;vertical-align:middle;border-radius:2px}.egg-lg i.egg-rg{background:linear-gradient(90deg,#ff8a8a,#ffd84a,#7cf29a)}.egg-lg i.egg-md{width:3px;height:12px;background:#fff}.egg-lg i.egg-st{width:0;height:12px;border-left:2px dashed #fff}
+.egg-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.egg-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.egg-why i{font-style:normal;font-size:18px}.egg-why span b{color:var(--gold)}
+.egg-cmp{text-align:center;padding:8px;border-radius:12px;background:rgb(255 255 255 / .05);font-size:12px;font-weight:800}.egg-cmp b{color:var(--gold);font-size:15px}
+@media (prefers-reduced-motion:reduce){.egg *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -11553,6 +11583,61 @@ function kadBody(){ const X=KDX||(KDX=kadNew(true)), V=kadS();
 AST.push({n:'みんなの花だん',ic:'🌷',c:'#c84a8a',a:'#fff0f8',h:320,f:()=>kadOpen(),b:()=>kadS().day===todayKey()?0:'!'});
 try{ SMAP_G[2].shops.push('みんなの花だん'); }catch(e){}
 try{ const C={id:'pg',ic:'🌷',n:'公共財とただ乗り',d:'公園や道路のように みんなが使える物は、お金を出さない人も使えてしまう（ただ乗り）。だから税金で みんなが少しずつ出しあう',shop:'みんなの花だん',fn:'kadFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+/* ---- 🥚 たまごのかご：12このたまごを 4つのお店のかごに 分けて入れる → 4回の天気で ふえたり へったり → 1000シーズンの シミュレーションで
+   「1つのかごに ぜんぶ」と「分ける」を くらべる（リスク分散）。どのお店も 平均すると同じ。数字は ゲーム用。「卵は一つのかごに盛るな」は投資の格言 ---- */
+const EGG_B=[{ic:'🍦',n:'アイス屋',col:'#6ac8ff'},{ic:'☂️',n:'かさ屋',col:'#9a7aff'},{ic:'🍢',n:'おでん屋',col:'#ff9a5a'},{ic:'🧸',n:'おもちゃ屋',col:'#ffd84a'}];
+const EGG_E=[{ic:'☀️',n:'もうしょ',d:'あつい日が つづいた！',m:[1.8,.6,.5,1.5]},{ic:'☔',n:'長雨',d:'雨が ずっと ふった…',m:[.6,1.8,1,1]},{ic:'❄️',n:'寒波',d:'さむい日が つづいた',m:[.5,1,1.9,1]},{ic:'🌤️',n:'おだやか',d:'ちょうどいい 天気',m:[1.5,1,1,.9]}];
+let EGX=null;
+function eggS(){ const P=S.prof; if(!P.egg) P.egg={day:0,n:0}; return P.egg; }
+function eggNew(seed,daily){ const R=mulberry(seed); return {a:[0,0,0,0], ev:[0,1,2,3].map(()=>Math.floor(R()*4)), r:-1, v:null, ph:'plan', daily}; }
+function eggOpen(){ EGX=eggNew(todayKey()*53+9,true); openSheet('egg'); sfx('open'); }
+function eggAdd(i,d){ const X=EGX, left=12-X.a.reduce((p,q)=>p+q,0); if(d>0&&left<=0){ haptic(15); return; } if(d<0&&X.a[i]<=0) return; X.a[i]+=d; sfx(d>0?'coin':'click'); haptic(4); renderSheet(); }
+function eggPreset(k){ const X=EGX; X.a=k==='all'?[12,0,0,0]:k==='even'?[3,3,3,3]:[0,0,0,0]; sfx('deal'); renderSheet(); }
+function eggStart(){ const X=EGX; if(X.a.reduce((p,q)=>p+q,0)!==12) return; X.v=X.a.slice(); X.r=0; X.ph='run'; X.prev=X.v.slice(); eggStep(true); }
+function eggStep(first){ const X=EGX; if(!first){ X.r++; } if(X.r>=4){ X.ph='sim'; X.sim=eggSim(); sfx('fanfare'); renderSheet(); return; }
+  const E=EGG_E[X.ev[X.r]]; X.prev=X.v.slice(); X.v=X.v.map((v,i)=>v*E.m[i]); sfx('flip'); renderSheet(); }
+function eggSim(){ const R=mulberry(12345), seas=Array.from({length:1000},()=>[0,1,2,3].map(()=>EGG_E[Math.floor(R()*4)])), sets=[{n:'あなたの 分け方',a:EGX.a,me:1},{n:'ぜんぶ アイス屋',a:[12,0,0,0]},{n:'3こずつ 分ける',a:[3,3,3,3]}];
+  return sets.map(st=>{ const res=[]; for(let k=0;k<1000;k++){ const p=[1,1,1,1]; for(let r=0;r<4;r++){ const e=seas[k][r]; for(let i=0;i<4;i++) p[i]*=e.m[i]; } res.push(st.a.reduce((s,v,i)=>s+v*p[i],0)); } res.sort((a,b)=>a-b);
+    return {...st, lo:res[50], hi:res[949], med:res[500], loss:Math.round(res.filter(x=>x<12).length/10), min:res[0], max:res[999]}; }); }
+function eggFin(){ const X=EGX, V=eggS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('🥚 かご名人！ 🪙+10'),400); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function eggBasket(i,n,cls){ const k=Math.round(n), ic=cls==='up'?'🐣':cls==='dn'?'🍳':'🥚'; return `<div class="egg-bk ${cls||''}" style="--c:${EGG_B[i].col}"><div class="sh">${EGG_B[i].ic}<small>${EGG_B[i].n}</small></div><div class="wk"><div class="eg">${Array.from({length:Math.min(k,20)},(_,j)=>`<i style="--d:${j*.03}s">${j<k?(cls&&j>=Math.round(Math.min(n,20))-2?ic:'🥚'):''}</i>`).join('')}</div></div><b>${n%1?n.toFixed(1):n}</b></div>`; }
+function eggBody(){ const X=EGX||(EGX=eggNew(todayKey()*53+9,true)), V=eggS();
+  const hd=`<span class="label">🥚 RISK · たまごのかご</span>`;
+  if(X.ph==='plan'){ const left=12-X.a.reduce((p,q)=>p+q,0);
+    return `<div class="egg">${hd}<h3 class="ttl">たまごを かごに 分けよう</h3>
+    <p class="egg-lead">12この たまごを、4つの お店に あずけるよ。天気しだいで、お店の かごの たまごは <b>ふえたり</b>（🐣）<b>へったり</b>（🍳）する。4回の 天気の あと、たまごは いくつ？</p>
+    <div class="egg-tbl"><div class="h"><span></span>${EGG_E.map(E=>`<span>${E.ic}</span>`).join('')}</div>${EGG_B.map((B,i)=>`<div><span>${B.ic} ${B.n}</span>${EGG_E.map(E=>`<b class="${E.m[i]>=1.5?'up':E.m[i]<=.7?'dn':''}">×${E.m[i]}</b>`).join('')}</div>`).join('')}<small>どのお店も、4つの天気を 平均すると 同じ（×1.1）</small></div>
+    <div class="egg-pool">のこりの たまご：<b>${'🥚'.repeat(left)||'なし！'}</b></div>
+    <div class="egg-alloc">${EGG_B.map((B,i)=>`<div class="egg-al" style="--c:${B.col}"><span>${B.ic}</span><b>${B.n}</b><div class="st"><button onclick="eggAdd(${i},-1)">−</button><em>${X.a[i]}</em><button onclick="eggAdd(${i},1)">＋</button></div></div>`).join('')}</div>
+    <div class="egg-pre"><button onclick="eggPreset('all')">🍦に ぜんぶ</button><button onclick="eggPreset('even')">3こずつ</button><button onclick="eggPreset('0')">リセット</button></div>
+    <button class="btn gold big" style="width:100%" onclick="eggStart()" ${left?'disabled':''}>${left?'たまごを ぜんぶ 入れてね':'🌦️ 4回の 天気へ ›'}</button>
+    <p class="note">数字は ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+  if(X.ph==='run'){ const E=EGG_E[X.ev[X.r]], tot=X.v.reduce((p,q)=>p+q,0);
+    return `<div class="egg">${hd}<div class="egg-top"><h3 class="ttl">${X.r+1}回目の 天気</h3><span>たまご 合計 <b>${tot.toFixed(1)}</b></span></div>
+    <div class="egg-ev" key="${X.r}"><span>${E.ic}</span><div><b>${E.n}</b><small>${E.d}</small></div></div>
+    <div class="egg-bks">${X.v.map((v,i)=>eggBasket(i,v,X.v[i]>X.prev[i]+.01?'up':X.v[i]<X.prev[i]-.01?'dn':'')).join('')}</div>
+    <button class="btn gold big" style="width:100%" onclick="eggStep()">${X.r<3?'つぎの 天気 ›':'けっかを 見る ›'}</button></div>`; }
+  if(X.ph==='sim'){ const tot=X.v.reduce((p,q)=>p+q,0), mx=Math.max(...X.sim.map(s=>s.hi))*1.05, px=v=>Math.min(100,v/mx*100);
+    return `<div class="egg">${hd}<h3 class="ttl">たまごは ${tot.toFixed(1)}こ に！</h3>
+    <div class="egg-res ${tot>=12?'up':'dn'}"><b>${tot>=12?'🐣 ふえた！':'🍳 へっちゃった…'}</b><span>12こ → ${tot.toFixed(1)}こ（${X.ev.map(e=>EGG_E[e].ic).join('')}）</span><small>でも これは 1シーズンだけの 運かも？</small></div>
+    <div class="egg-sim"><b>🔬 1000シーズン ためすと…</b>
+      ${X.sim.map((s,j)=>`<div class="r${s.me?' me':''}" style="--d:${j*.25}s"><span>${s.n}</span><div class="egg-bar"><i class="egg-st" style="left:${px(12)}%"></i><i class="egg-rg" style="left:${px(s.lo)}%;width:${px(s.hi)-px(s.lo)}%"></i><i class="egg-md" style="left:${px(s.med)}%"></i></div><small>だいたい ${s.lo.toFixed(0)}〜${s.hi.toFixed(0)}こ・<b class="${s.loss>30?'dn':''}">へった シーズン ${s.loss}%</b></small></div>`).join('')}
+      <div class="egg-lg"><span><i class="egg-rg"></i>ほとんどの シーズン（90%）</span><span><i class="egg-md"></i>まんなか</span><span><i class="egg-st"></i>はじめの12こ</span></div></div>
+    <button class="btn gold big" style="width:100%" onclick="eggFin()">📜 わかったこと ›</button></div>`; }
+  const S3=X.sim||eggSim();
+  return `<div class="egg">${hd}<h3 class="ttl">たまごは 1つのかごに 盛るな</h3>
+    <div class="egg-why"><div><i>🧺</i><span>1つの かごに ぜんぶ 入れると、当たれば 大きく ふえる けど、はずれると 大きく へる（<b>リスク</b>が 大きい）</span></div>
+      <div><i>🌈</i><span>天気で 得するお店が ちがうので、<b>分けて</b> 入れると どれかが ふえて どれかが へり、大きく へりにくい。これが <b>リスク分散</b></span></div>
+      <div><i>📈</i><span>「たまごを 1つのかごに 盛るな」は、お金を ふやす（投資する）ときの 有名な ことわざ。いろいろな 会社や 国に 分けて 持つ 考え方だよ</span></div></div>
+    <div class="egg-cmp">ぜんぶ🍦：へった シーズン <b>${S3[1].loss}%</b>　／　3こずつ：<b>${S3[2].loss}%</b></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> 分けると、<span class="fk-em">大きく へる心配が ぐっと へって</span>、まんなかの ふえ方も むしろ よくなったね。でも 本物の 世界では、分けても へることは あるよ</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="EGX=eggNew((Math.random()*1e9)|0,false);sfx('deal');renderSheet()">🔁 べつのシーズン</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">お店・天気・数字は おはなし。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'たまごのかご',ic:'🥚',c:'#d8a85a',a:'#fff8e8',h:40,f:()=>eggOpen(),b:()=>eggS().day===todayKey()?0:'!'});
+try{ SMAP_G[1].shops.push('たまごのかご'); }catch(e){}
+try{ const C={id:'risk',ic:'🥚',n:'リスク分散',d:'1つのかごに ぜんぶ入れると 大きくふえるか 大きくへる。分けて持つと 大きくへりにくい。「たまごは1つのかごに盛るな」',shop:'たまごのかご',fn:'eggFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -12845,6 +12930,7 @@ function renderSheet(){
   else if(k==='crc') body=crcBody();
   else if(k==='isl') body=islBody();
   else if(k==='kad') body=kadBody();
+  else if(k==='egg') body=eggBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
