@@ -6990,6 +6990,23 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .skl-cmp{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.skl-cmp>div{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;border-radius:8px;font-size:12px;font-weight:800}.skl-cmp b{font:900 15px "Courier New",monospace;color:var(--gold)}.skl-cmp .me{box-shadow:inset 0 0 0 2px var(--gold)}
 .skl-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.skl-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.skl-why i{font-style:normal;font-size:18px}.skl-why span b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.skl *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 📰 ニュース読み解き室 */
+.nws{display:flex;flex-direction:column;gap:10px}.nws>*{flex:none}
+.nws-lead{margin:0;font-size:12.5px;line-height:1.65;font-weight:700}.nws-lead b{color:var(--gold)}
+.nws-paper{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:4px;color:#1a1a1a;background:#f4efe2;box-shadow:0 8px 18px rgb(0 0 0 / .4);transform:rotate(-1.2deg);font-family:"Yu Mincho","Hiragino Mincho ProN",serif;animation:advIn .5s both}
+.nws-paper .nws-mast{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;border-bottom:3px double #1a1a1a;font:900 20px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:4px}.nws-paper .nws-mast small{font-size:11px;padding:1px 6px;background:#c0302a;color:#fff;letter-spacing:1px}
+.nws-paper .hl{font-size:19px;font-weight:900;line-height:1.4}.nws-paper .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nws-paper .cols i{height:30px;background:repeating-linear-gradient(0deg,#bbb 0 2px,transparent 2px 6px)}
+.nws-tick{overflow:hidden;white-space:nowrap;padding:6px 0;border-radius:8px;background:#1a1a22;color:#ffd84a;font-size:11.5px;font-weight:900}.nws-tick span{display:inline-block;padding-left:100%;animation:nwsTick 40s linear infinite}@keyframes nwsTick{to{transform:translateX(-100%)}}
+.nws-top{display:flex;align-items:center;justify-content:space-between}.nws-top span{font-size:12px;font-weight:800}.nws-top b{font:900 16px "Courier New",monospace;color:var(--gold)}
+.nws-art{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:4px;color:#1a1a1a;background:#f4efe2;box-shadow:0 6px 14px rgb(0 0 0 / .35);font-family:"Yu Mincho","Hiragino Mincho ProN",serif;animation:eggFlip .45s both}.nws-art small{font:900 10px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:1.5px solid #1a1a1a}.nws-art b{display:flex;align-items:center;gap:8px;font-size:17px;line-height:1.4}.nws-art b span{font-size:30px}
+.nws-ppl{display:flex;flex-direction:column;gap:6px}.nws-p{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:8px 10px;border-radius:14px;background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--line);animation:sgIn .3s var(--d) both}
+.nws-p .who{display:flex;align-items:center;gap:8px}.nws-p .who span{font-size:26px}.nws-p .who b{font-size:12.5px;line-height:1.35}
+.nws-p .bt{display:flex;gap:4px}.nws-p .bt button{width:44px;height:40px;border:0;border-radius:12px;background:rgb(255 255 255 / .08);font-size:22px;cursor:pointer;filter:grayscale(.7);opacity:.7;transition:all .15s}.nws-p .bt button.on{filter:none;opacity:1;transform:scale(1.08)}.nws-p .bt button.on.g{background:rgb(124 242 154 / .3);box-shadow:0 0 0 2px #3ac87a}.nws-p .bt button.on.r{background:rgb(255 106 106 / .3);box-shadow:0 0 0 2px #ff6a6a}
+.nws-p p{grid-column:1/3;margin:0;font-size:11.5px;line-height:1.55;font-weight:700;animation:sgIn .3s both}.nws-p.ok{box-shadow:inset 0 0 0 2px #3ac87a}.nws-p.ng{box-shadow:inset 0 0 0 2px #ff6a6a}
+.nws-rel{padding:9px 12px;border:0;border-radius:12px;background:rgb(154 122 255 / .18);box-shadow:inset 0 0 0 1.5px #9a7aff;color:inherit;font-size:12.5px;font-weight:900;text-align:left;cursor:pointer}
+.nws-sc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border-radius:16px;background:linear-gradient(180deg,rgb(255 255 255 / .1),var(--panel2));box-shadow:inset 0 0 0 2px var(--gold);animation:fxrPop .5s both}.nws-sc b{font:900 36px "Courier New",monospace;color:var(--gold)}.nws-sc b small{font-size:16px}.nws-sc span{font-weight:900}
+.nws-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.nws-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.nws-why i{font-style:normal;font-size:18px}.nws-why span b{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.nws *{animation-duration:.01s!important;animation-delay:0s!important}.nws-tick span{animation:none;padding-left:0}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -12752,6 +12769,54 @@ AST.push({n:'未来のしごと道',ic:'🤖',c:'#5a7ab8',a:'#eef4ff',h:220,f:()
 try{ SMAP_G[1].shops.push('未来のしごと道'); }catch(e){}
 try{ const C={id:'hc',ic:'🌱',n:'自分への投資',d:'今かせぐのをがまんして ウデをみがくと あとでたくさんかせげる（人的資本）。くらしを守りながら、どこまで学ぶかも考える',shop:'未来のしごと道',fn:'sklFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 try{ const B=MNB_BR.find(b=>b.k==='mind'); if(B&&!B.ids.includes('hc')) B.ids.push('hc'); }catch(e){}
+/* ---- 📰 ニュース読み解き室：ニュースの 見出し（かくう）を 読んで、登場人物が「トクしやすい😊／こまりやすい😟」を えらぶ → こたえあわせ（理由＋関連まなびカード）。
+   1日3本（8本から）。これまでの まなびカードを「つなげて」考える 復習ショップ。見出しは おはなし ---- */
+const NWS_H=[
+  {ic:'💱',h:'円安が すすむ　1ドル＝160円に',card:'fx',a:[{ic:'🚗',n:'車を 外国に 売る会社',v:1,e:'外国で 売れた ドルを 円に かえると、たくさんの 円に なる'},{ic:'✈️',n:'海外旅行に 行く 家族',v:-1,e:'同じ 円で もらえる ドルが へる'},{ic:'🧳',n:'日本に 来る 外国の 旅行者',v:1,e:'自分の国の お金を 円にすると たくさんに なり、日本の物が 安く感じる'},{ic:'🥖',n:'外国の 小麦を 使う パン屋',v:-1,e:'小麦を 買う 円が ふえて、ざいりょう代が 上がりやすい'}]},
+  {ic:'🏦',h:'日本銀行が 金利を 引き上げ',card:'rate',a:[{ic:'🐷',n:'銀行に 貯金が ある人',v:1,e:'あずけた お金に つく 利子が ふえやすい'},{ic:'🏠',n:'お金を 借りて 家を 買いたい人',v:-1,e:'借りる ときの 利息が ふえる'},{ic:'🏭',n:'借金で 工場を 広げたい 会社',v:-1,e:'借りにくく なるので、計画を 見なおすかも'}]},
+  {ic:'🌡️',h:'猛暑が 1か月 つづく',card:'risk',a:[{ic:'🍦',n:'アイス屋',v:1,e:'あつい日は アイスが よく 売れる'},{ic:'❄️',n:'エアコンを 売る 会社',v:1,e:'エアコンを 買う人・使う人が ふえる'},{ic:'🥬',n:'野菜を 買う 家庭',v:-1,e:'暑さで 野菜が 育ちにくく、ねだんが 上がりやすい'},{ic:'🎪',n:'外での イベント',v:-1,e:'暑すぎると 人が 出かけにくい'}]},
+  {ic:'🛢️',h:'石油の ねだんが 大きく 下がる',card:'ca',a:[{ic:'🚚',n:'トラックで 運ぶ 会社',v:1,e:'燃料代が 安くなる'},{ic:'🛫',n:'飛行機会社',v:1,e:'ジェット燃料が 安くなる'},{ic:'⛽',n:'石油を 売る 国',v:-1,e:'同じ量を 売っても 入る お金が へる'}]},
+  {ic:'🏬',h:'町に 大きな ショッピングモールが 開店',card:'comp',a:[{ic:'🏪',n:'町の 小さな 商店',v:-1,e:'お客さんを とられやすい（競争）'},{ic:'🛍️',n:'買い物を する 人',v:1,e:'品物が 多く、安くなりやすい'},{ic:'👷',n:'町で 仕事を さがす人',v:1,e:'モールで 働く 人が ひつようになる'}]},
+  {ic:'🎮',h:'新しい ゲーム機が 大ヒット',card:'gdp',a:[{ic:'🕹️',n:'ゲーム機の 会社',v:1,e:'たくさん 売れて もうかる'},{ic:'🔩',n:'部品を 作る 会社',v:1,e:'部品の 注文が ふえる'},{ic:'🏢',n:'ライバルの ゲーム会社',v:-1,e:'お客さんが そちらに 流れやすい'}]},
+  {ic:'🧳',h:'外国からの 旅行者が 過去最多に',card:'ext',a:[{ic:'🏨',n:'ホテル',v:1,e:'とまる 人が ふえる'},{ic:'🎁',n:'おみやげ屋',v:1,e:'たくさん 買ってもらえる'},{ic:'🏘️',n:'観光地に 住む人',v:-1,e:'こみあって バスに 乗れない などの こまりごとも（外部性）'}]},
+  {ic:'🧾',h:'消費税が 上がることに',card:'tax',a:[{ic:'🏛️',n:'国の お財布（税収）',v:1,e:'集まる 税金が ふえる'},{ic:'👨‍👩‍👧',n:'買い物を する 家庭',v:-1,e:'同じ物でも はらう お金が ふえる'},{ic:'🏪',n:'お店',v:-1,e:'買いひかえで 売上が へりやすい'}]}];
+let NWSX=null;
+function nwsS(){ const P=S.prof; if(!P.nws) P.nws={day:0,n:0}; return P.nws; }
+function nwsNew(seed,daily){ const R=mulberry(seed); return {ord:NWS_H.map((_,i)=>[R(),i]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(a=>a[1]), k:0, sel:[], chk:false, ok:0, tot:0, ph:'intro', daily}; }
+function nwsOpen(){ NWSX=nwsNew(todayKey()*83+5,true); openSheet('nws'); sfx('open'); }
+function nwsSet(i,v){ const X=NWSX; if(X.chk) return; X.sel[i]=v; sfx('click'); haptic(3); renderSheet(); }
+function nwsCheck(){ const X=NWSX, H=NWS_H[X.ord[X.k]]; if(H.a.some((_,i)=>X.sel[i]==null)){ toast('📰 ぜんいんの 😊／😟 を えらんでね'); return; } X.chk=true; let ok=0; H.a.forEach((a,i)=>{ if(X.sel[i]===a.v) ok++; }); X.ok+=ok; X.tot+=H.a.length; sfx(ok===H.a.length?'fanfare':'select'); haptic(8); renderSheet(); }
+function nwsNext(){ const X=NWSX; if(X.k<2){ X.k++; X.sel=[]; X.chk=false; sfx('flip'); renderSheet(); } else nwsFin(); }
+function nwsCard(id){ const i=MNB.findIndex(c=>c.id===id); if(i<0) return; closeSheet(); setTimeout(()=>{ mnbOpen(); MNX.sel=i; renderSheet(); },350); }
+function nwsFin(){ const X=NWSX, V=nwsS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); const c=10+(X.ok===X.tot?5:0); S.prof.coin=(S.prof.coin||0)+c; setTimeout(()=>toast('📰 ニュース名人！ 🪙+'+c),400); }
+  saveProfile(); sfx('fanfare'); if(X.ok===X.tot) confetti(); renderSheet(); }
+function nwsBody(){ const X=NWSX||(NWSX=nwsNew(todayKey()*83+5,true)), V=nwsS();
+  const hd=`<span class="label">📰 NEWS ROOM · ニュース読み解き室</span>`;
+  if(X.ph==='intro') return `<div class="nws">${hd}<h3 class="ttl">ニュース読み解き室</h3>
+    <div class="nws-paper"><div class="nws-mast">AZAKEI 新聞<small>号外</small></div><div class="hl">ニュースの うらに<br>「トクする人」と「こまる人」</div><div class="cols"><i></i><i></i><i></i></div></div>
+    <p class="nws-lead">ニュースは、だれかに とって いいことでも、ほかの だれかには こまること かも。見出しを 読んで、登場人物が <b>😊 トクしやすい</b> か <b>😟 こまりやすい</b> かを えらぼう（3本）</p>
+    <div class="nws-tick"><span>${NWS_H.map(h=>h.ic+' '+h.h).join('　｜　')}</span></div>
+    <button class="btn gold big" style="width:100%" onclick="NWSX.ph='q';sfx('select');renderSheet()">📰 1本め を 読む</button>
+    <p class="note">見出しは おはなし。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10（ぜんぶ せいかいで +5）'}</p></div>`;
+  if(X.ph==='q'){ const H=NWS_H[X.ord[X.k]], C=MNB.find(c=>c.id===H.card);
+    return `<div class="nws">${hd}<div class="nws-top"><h3 class="ttl">${X.k+1}本め / 3</h3><span>せいかい <b>${X.ok}</b>/${X.tot}</span></div>
+    <div class="nws-art" key="${X.k}"><small>AZAKEI 新聞　経済面</small><b><span>${H.ic}</span>${H.h}</b></div>
+    <div class="nws-ppl">${H.a.map((a,i)=>{ const s=X.sel[i], ok=X.chk&&s===a.v; return `<div class="nws-p${X.chk?(ok?' ok':' ng'):''}" style="--d:${i*.08}s"><div class="who"><span>${a.ic}</span><b>${a.n}</b></div>
+      <div class="bt"><button class="${s===1?'on g':''}" onclick="nwsSet(${i},1)">😊</button><button class="${s===-1?'on r':''}" onclick="nwsSet(${i},-1)">😟</button></div>
+      ${X.chk?`<p>${ok?'⭕':'❌'} ${a.v>0?'😊 トクしやすい':'😟 こまりやすい'}：${a.e}</p>`:''}</div>`; }).join('')}</div>
+    ${X.chk?`${C?`<button class="nws-rel" onclick="nwsCard('${C.id}')">🃏 関連カード：${C.ic} ${C.n} ›</button>`:''}<button class="btn gold big" style="width:100%" onclick="nwsNext()">${X.k<2?'つぎの ニュース ›':'けっか ›'}</button>`:`<button class="btn gold big" style="width:100%" onclick="nwsCheck()">✅ こたえあわせ</button>`}</div>`; }
+  const pc=Math.round(X.ok/X.tot*100);
+  return `<div class="nws">${hd}<h3 class="ttl">読み解き けっか</h3>
+    <div class="nws-sc"><b>${X.ok}<small>/${X.tot}</small></b><span>${pc===100?'🗞️ ニュース名人！':pc>=70?'👍 よく 読めてる！':'📖 カードで ふくしゅう しよう'}</span></div>
+    <div class="nws-why"><div><i>🔗</i><span>1つの できごとが、<b>立場によって</b> トクにも こまりごとにも なる</span></div>
+      <div><i>🧩</i><span>為替・金利・競争・税金… まなびカードの ことばを つなげると、ニュースの「<b>なぜ？</b>」が 見えてくる</span></div>
+      <div><i>🤔</i><span>「〜しやすい」と 考えるのが コツ。本物の 経済は いろいろな ことが かさなって 動くよ</span></div></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> テレビや 新聞で 経済ニュースを 見たら、「<span class="fk-em">これで だれが うれしくて、だれが こまる？</span>」って 考えてみてね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="NWSX=nwsNew((Math.random()*1e9)|0,false);NWSX.ph='q';sfx('deal');renderSheet()">🔁 べつの ニュース</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">見出しは おはなし。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'ニュース読み解き室',ic:'📰',c:'#4a4a5a',a:'#f4f4f0',h:0,f:()=>nwsOpen(),b:()=>nwsS().day===todayKey()?0:'!'});
+try{ SMAP_G[1].shops.push('ニュース読み解き室'); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -14058,6 +14123,7 @@ function renderSheet(){
   else if(k==='gdp') body=gdpBody();
   else if(k==='zei') body=zeiBody();
   else if(k==='skl') body=sklBody();
+  else if(k==='nws') body=nwsBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
