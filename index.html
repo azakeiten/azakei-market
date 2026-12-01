@@ -7013,6 +7013,29 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .smap-sh{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 6px;margin:0 2px 8px}.smap-sh span{font-size:16px}.smap-sh b{font-size:13px}.smap-sh em{font-style:normal;font-size:11px;font-weight:900;color:var(--b)}
 .smap-sh i{grid-column:1/4;height:5px;border-radius:99px;background:rgb(255 255 255 / .1);overflow:hidden}.smap-sh i u{display:block;height:100%;border-radius:99px;background:var(--b)}
 .smap-card{position:absolute;left:50%;top:-7px;transform:translateX(-50%);white-space:nowrap;box-shadow:0 1px 3px rgb(0 0 0 / .4);font-style:normal;font-size:9px;font-weight:900;padding:0 3px;border-radius:5px;background:rgb(0 0 0 / .35);color:#fff;line-height:1.5}.smap-card.got{background:#2a9a5a}
+/* 🫙 3つのびん */
+.jar{display:flex;flex-direction:column;gap:10px}.jar>*{flex:none}
+.jar-lead{margin:0;font-size:12.5px;line-height:1.65;font-weight:700}.jar-lead b{color:var(--gold)}
+.jar-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}
+.jar-g{display:flex;flex-direction:column;align-items:center;gap:3px}.jar-g .lid{width:56%;height:10px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#d8c8a8,#a8906a)}
+.jar-g .body{position:relative;width:78%;height:96px;border-radius:10px 10px 18px 18px;background:rgb(255 255 255 / .08);box-shadow:inset 0 0 0 2px rgb(255 255 255 / .35),inset 6px 0 0 rgb(255 255 255 / .12);overflow:hidden;display:grid;place-items:center}
+.jar-g .liq{position:absolute;left:0;right:0;bottom:0;height:var(--h);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));transition:height .6s cubic-bezier(.3,1.3,.5,1);opacity:.85}
+.jar-g .liq::before{content:'';position:absolute;left:0;right:0;top:-3px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--c) 50%,#fff);opacity:.7}
+.jar-g .drop{position:absolute;top:-4px;font-style:normal;font-size:16px;animation:jarDrop .7s ease-in both}@keyframes jarDrop{from{transform:translateY(-20px);opacity:0}to{transform:translateY(40px);opacity:0}50%{opacity:1}}
+.jar-g .body b{position:relative;z-index:1;font:900 15px "Courier New",monospace;color:#fff;text-shadow:0 1px 3px rgb(0 0 0 / .6)}.jar-g>span{font-size:11.5px;font-weight:900}
+.jar-sch{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.jar-sch>div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:10px;background:var(--panel2)}.jar-sch small{font-size:10px;font-weight:900;opacity:.75}.jar-sch span{font-size:17px}
+.jar-top{display:flex;align-items:center;justify-content:space-between}.jar-top span{font-size:11.5px;font-weight:800}.jar-top b{font:900 16px "Courier New",monospace;color:var(--gold)}
+.jar-next{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.jar-next>small{font-size:10.5px;font-weight:900;opacity:.75}.jar-next>div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgb(255 255 255 / .05);box-shadow:inset 3px 0 0 var(--c)}.jar-next span{font-size:22px}.jar-next b{font-size:12.5px}.jar-next em{font-style:normal;font:900 12px "Courier New",monospace;color:var(--c);white-space:nowrap}
+.jar-col{display:flex;flex-direction:column;align-items:center;gap:5px}.jar-st{display:flex;align-items:center;gap:4px}.jar-st button{width:28px;height:28px;border:0;border-radius:50%;background:rgb(255 255 255 / .12);color:inherit;font-weight:900;cursor:pointer}.jar-st em{font-style:normal;font:900 12px "Courier New",monospace;min-width:38px;text-align:center;color:var(--gold)}
+.jar-left{text-align:center;padding:6px;border-radius:10px;background:rgb(255 200 58 / .1);font-size:12.5px;font-weight:800}.jar-left b{color:var(--gold)}.jar-left.ok{background:rgb(124 242 154 / .12);color:#7cf29a}
+.jar-evs{display:flex;flex-direction:column;gap:6px}.jar-evs>div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:10px;border-radius:14px;background:var(--panel2);box-shadow:inset 3px 0 0 var(--c);animation:eggFlip .45s var(--d) both}.jar-evs span{font-size:28px}.jar-evs b{display:block;font-size:13px}.jar-evs small{font-size:10.5px;opacity:.75}.jar-evs em{font-style:normal;font-size:12px;font-weight:900}
+.jar-evs .ok em{color:#7cf29a}.jar-evs .ng{opacity:.75}.jar-evs .ng em{color:#ff9a9a}.jar-evs .ng span{filter:grayscale(1)}
+.jar-sc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px;border-radius:16px;background:var(--panel2);box-shadow:inset 0 0 0 2px var(--gold);animation:fxrPop .5s both}.jar-sc>b{font:900 34px "Courier New",monospace;color:var(--gold)}.jar-sc>b small{font-size:15px}.jar-sc>span{font-weight:900}.jar-sc>div{display:flex;gap:8px}.jar-sc i{font-style:normal;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 25%,transparent);box-shadow:inset 0 0 0 1.5px var(--c);font-size:12px;font-weight:900}
+.jar-miss{display:flex;flex-wrap:wrap;gap:4px;padding:10px 12px;border-radius:14px;background:rgb(255 106 106 / .1)}.jar-miss b{width:100%;font-size:12px}.jar-miss span{padding:2px 8px;border-radius:99px;background:rgb(255 255 255 / .08);font-size:11px;font-weight:800}
+.jar-tip{padding:10px 12px;border-radius:14px;background:rgb(255 200 58 / .1);box-shadow:inset 3px 0 0 var(--gold);font-size:12px;line-height:1.6;font-weight:700}
+.jar-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.jar-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.jar-why i{font-style:normal;font-size:18px}.jar-why span b{color:var(--gold)}
+.jar-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.jar-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.jar-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
+@media (prefers-reduced-motion:reduce){.jar *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -12836,6 +12859,63 @@ function nwsBody(){ const X=NWSX||(NWSX=nwsNew(todayKey()*83+5,true)), V=nwsS();
     <p class="note">見出しは おはなし。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
 AST.push({n:'ニュース読み解き室',ic:'📰',c:'#4a4a5a',a:'#f4f4f0',h:0,f:()=>nwsOpen(),b:()=>nwsS().day===todayKey()?0:'!'});
 try{ SMAP_G[1].shops.push('ニュース読み解き室'); }catch(e){}
+/* ---- 🫙 3つのびん：毎月 おこづかい1000円を「つかう」「ためる」「ゆずる」の 3つの びんに 分ける（6か月）。
+   月ごとの できごと（まんが・募金・誕生日プレゼント・新作ゲーム・遊園地…）は その びんの お金で。6月には「ためる」で 自転車3000円。
+   ぜんぶ かなえる 分け方を さがす パズル。赤い羽根共同募金（1947年から）は 実際の話。数字は ゲーム用 ---- */
+const JAR_K=[{k:'s',ic:'🛍️',n:'つかう',col:'#ff9a5a'},{k:'v',ic:'🐷',n:'ためる',col:'#4fa8ff'},{k:'g',ic:'💗',n:'ゆずる',col:'#ff6aa8'}];
+const JAR_E=[[{j:'s',ic:'🍬',n:'友だちと 駄菓子屋',p:300,pt:2}],[{j:'g',ic:'🌧️',n:'大雨の ひさい地へ 募金',p:200,pt:2},{j:'s',ic:'📚',n:'ほしかった まんが',p:500,pt:3}],[{j:'g',ic:'🎁',n:'友だちの 誕生日 プレゼント',p:300,pt:3}],
+  [{j:'s',ic:'🎮',n:'新作ゲーム',p:800,pt:4}],[{j:'g',ic:'🪶',n:'赤い羽根 共同募金',p:100,pt:1},{j:'s',ic:'🎡',n:'家族で 遊園地',p:600,pt:3}],[{j:'v',ic:'🚲',n:'ゆめの 自転車',p:3000,pt:8}]];
+const JAR_MAX=JAR_E.flat().reduce((a,e)=>a+e.pt,0);
+let JARX=null;
+function jarS(){ const P=S.prof; if(!P.jar) P.jar={day:0,n:0,best:0}; return P.jar; }
+function jarNew(daily){ return {m:0, b:{s:0,v:0,g:0}, a:{s:400,v:400,g:200}, log:[], pt:{s:0,v:0,g:0}, ph:'intro', daily}; }
+function jarOpen(){ JARX=jarNew(true); openSheet('jar'); sfx('open'); }
+function jarSet(k,d){ const X=JARX, a=X.a, tot=a.s+a.v+a.g; if(d>0&&tot>=1000){ haptic(15); return; } if(d<0&&a[k]<=0) return; a[k]+=d; sfx('click'); haptic(3); renderSheet(); }
+function jarGo(){ const X=JARX, a=X.a; if(a.s+a.v+a.g!==1000){ toast('🫙 1000円 ぜんぶ 分けてね'); return; } ['s','v','g'].forEach(k=>X.b[k]+=a[k]);
+  const ev=JAR_E[X.m].map(e=>{ const ok=X.b[e.j]>=e.p; if(ok){ X.b[e.j]-=e.p; X.pt[e.j]+=e.pt; } return {...e,ok}; }); X.log.push(ev); X.ph='res'; sfx(ev.every(e=>e.ok)?'fanfare':'slam'); haptic(8); renderSheet(); }
+function jarNext(){ const X=JARX; X.m++; X.ph=X.m>=6?'end0':'plan'; sfx('flip'); renderSheet(); }
+function jarFin(){ const X=JARX, V=jarS(); X.ph='end'; V.n=(V.n||0)+1; const tot=X.pt.s+X.pt.v+X.pt.g; V.best=Math.max(V.best||0,tot);
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); const c=10+(tot===JAR_MAX?5:0); S.prof.coin=(S.prof.coin||0)+c; setTimeout(()=>toast('🫙 びん名人！ 🪙+'+c),400); }
+  saveProfile(); sfx('fanfare'); if(tot===JAR_MAX) confetti(); renderSheet(); }
+function jarGlass(K,amt,add,max){ const h=Math.min(100,amt/Math.max(max,1)*100); return `<div class="jar-g" style="--c:${K.col}"><div class="lid"></div><div class="body"><i class="liq" style="--h:${h}%"></i>${add?`<i class="drop">🪙</i>`:''}<b>${amt.toLocaleString()}</b></div><span>${K.ic} ${K.n}</span></div>`; }
+function jarBody(){ const X=JARX||(JARX=jarNew(true)), V=jarS();
+  const hd=`<span class="label">🫙 THREE JARS · 3つのびん</span>`;
+  if(X.ph==='intro') return `<div class="jar">${hd}<h3 class="ttl">3つのびん</h3>
+    <div class="jar-row">${JAR_K.map(K=>jarGlass(K,K.k==='v'?600:K.k==='s'?400:200,false,700)).join('')}</div>
+    <p class="jar-lead">おこづかいは 毎月 <b>1000円</b>。<b>🛍️つかう・🐷ためる・💗ゆずる</b> の 3つの びんに 分けよう。6か月の あいだに いろんな できごとが あるよ。そして 6月には <b>🚲 3000円の 自転車</b>を「ためる」びんで 買いたい！</p>
+    <div class="jar-sch">${JAR_E.map((evs,i)=>`<div><small>${i+1}月</small>${evs.map(e=>`<span title="${e.n}">${e.ic}</span>`).join('')}</div>`).join('')}</div>
+    <button class="btn gold big" style="width:100%" onclick="JARX.ph='plan';sfx('select');renderSheet()">🫙 1月の 分け方を きめる</button>
+    <p class="note">数字は ゲーム用。${V.best?'ベスト '+V.best+'/'+JAR_MAX+'・':''}${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10（ぜんぶ かなえて +5）'}</p></div>`;
+  if(X.ph==='plan'){ const a=X.a, left=1000-a.s-a.v-a.g;
+    return `<div class="jar">${hd}<div class="jar-top"><h3 class="ttl">${X.m+1}月の 分け方</h3><span>${'😊'.repeat(0)}ポイント <b>${X.pt.s+X.pt.v+X.pt.g}</b></span></div>
+    <div class="jar-next"><small>今月の できごと</small>${JAR_E[X.m].map(e=>{ const K=JAR_K.find(k=>k.k===e.j); return `<div style="--c:${K.col}"><span>${e.ic}</span><b>${e.n}</b><em>${K.ic} ${e.p.toLocaleString()}円</em></div>`; }).join('')}</div>
+    <div class="jar-row">${JAR_K.map(K=>`<div class="jar-col">${jarGlass(K,X.b[K.k]+a[K.k],a[K.k]>0,3000)}<div class="jar-st"><button onclick="jarSet('${K.k}',-100)">−</button><em>+${a[K.k]}</em><button onclick="jarSet('${K.k}',100)">＋</button></div></div>`).join('')}</div>
+    <div class="jar-left ${left?'':'ok'}">${left?`のこり <b>${left}円</b> を 分けてね`:'✅ 1000円 ぜんぶ 分けた！'}</div>
+    <button class="btn gold big" style="width:100%" onclick="jarGo()" ${left?'disabled':''}>📅 ${X.m+1}月を すごす</button></div>`; }
+  if(X.ph==='res'){ const ev=X.log[X.log.length-1];
+    return `<div class="jar">${hd}<h3 class="ttl">${X.m+1}月の できごと</h3>
+    <div class="jar-evs">${ev.map((e,i)=>{ const K=JAR_K.find(k=>k.k===e.j); return `<div class="${e.ok?'ok':'ng'}" style="--c:${K.col};--d:${i*.3}s"><span>${e.ic}</span><div><b>${e.n}</b><small>${K.ic} ${K.n}の びんから ${e.p.toLocaleString()}円</small></div><em>${e.ok?(e.j==='g'?'💗+':e.j==='v'?'🚲+':'😊+')+e.pt:'びんが たりない…'}</em></div>`; }).join('')}</div>
+    <div class="jar-row">${JAR_K.map(K=>jarGlass(K,X.b[K.k],false,3000)).join('')}</div>
+    <button class="btn gold big" style="width:100%" onclick="jarNext()">${X.m<5?(X.m+2)+'月へ ›':'6か月の けっか ›'}</button></div>`; }
+  const tot=X.pt.s+X.pt.v+X.pt.g, miss=X.log.flat().filter(e=>!e.ok);
+  if(X.ph==='end0') return `<div class="jar">${hd}<h3 class="ttl">6か月の けっか</h3>
+    <div class="jar-sc"><b>${tot}<small>/${JAR_MAX}</small></b><span>${tot===JAR_MAX?'🎉 ぜんぶ かなえた！':miss.length<=1?'👍 あと少し！':'🤔 びんの 分け方を くふうしてみよう'}</span>
+      <div><i style="--c:#ff9a5a">😊 ${X.pt.s}</i><i style="--c:#4fa8ff">🚲 ${X.pt.v}</i><i style="--c:#ff6aa8">💗 ${X.pt.g}</i></div></div>
+    ${miss.length?`<div class="jar-miss"><b>かなわなかった こと</b>${miss.map(e=>`<span>${e.ic} ${e.n}</span>`).join('')}</div>`:''}
+    <div class="jar-tip">💡 ヒント：${miss.some(e=>e.j==='v')?'自転車は 3000円。ためるびんに 毎月 500円ずつ 入れると 6か月で ちょうど 3000円！':miss.some(e=>e.j==='g')?'ゆずるびんは、できごとの 前の月から 少しずつ ためておくと あわてない':miss.length?'大きな 買い物の 月の 前は、つかうびんに 多めに 入れておこう':'先の 予定を 見て、びんごとに 計画できたね！'}</div>
+    <button class="btn gold big" style="width:100%" onclick="jarFin()">📜 まとめ ›</button></div>`;
+  return `<div class="jar">${hd}<h3 class="ttl">お金の 3つの つかいみち</h3>
+    <div class="jar-why"><div><i>🛍️</i><span><b>つかう</b>：いま ほしい物・したいこと。楽しい！ でも つかいすぎると 大きな ゆめに とどかない</span></div>
+      <div><i>🐷</i><span><b>ためる</b>：先の 大きな 目標の ために。毎月 少しずつ が コツ</span></div>
+      <div><i>💗</i><span><b>ゆずる</b>：だれかの ために つかう。プレゼントや 募金で、こまっている人を ささえられる</span></div></div>
+    <div class="jar-pin"><small>📜 本物の話</small><p>学校などで よく 見る「<b>赤い羽根 共同募金</b>」は、1947年に はじまった。集まった お金は、地域の 福祉活動や、災害に あった 地域の ささえに 使われているよ</p></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> びんを 分けると、「<span class="fk-em">何に どれだけ 使うか</span>」を 先に 決められる。おうちでも 3つの はこや ふくろで ためしてみてね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="JARX=jarNew(false);JARX.ph='plan';sfx('deal');renderSheet()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">数字は ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'3つのびん',ic:'🫙',c:'#4aa8a8',a:'#eaffff',h:180,f:()=>jarOpen(),b:()=>jarS().day===todayKey()?0:'!'});
+try{ SMAP_G[2].shops.push('3つのびん'); }catch(e){}
+try{ const C={id:'jar',ic:'🫙',n:'つかう・ためる・ゆずる',d:'おこづかいを 3つのびんに分けると、何にどれだけ使うかを先に決められる。ためるは毎月少しずつ、ゆずるは だれかを ささえる使い道',shop:'3つのびん',fn:'jarFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+try{ const B=MNB_BR.find(b=>b.k==='money'); if(B&&!B.ids.includes('jar')) B.ids.push('jar'); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -14143,6 +14223,7 @@ function renderSheet(){
   else if(k==='zei') body=zeiBody();
   else if(k==='skl') body=sklBody();
   else if(k==='nws') body=nwsBody();
+  else if(k==='jar') body=jarBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
