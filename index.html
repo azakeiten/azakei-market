@@ -7122,6 +7122,18 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .msk-fin{display:flex;gap:10px;align-items:center;margin:8px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,rgb(154 122 255 / .22),var(--panel2,#1d2148));box-shadow:inset 0 0 0 1.5px #9a7aff}.msk-fin>span{font-size:30px}.msk-fin>div{display:flex;flex-direction:column;gap:2px}.msk-fin b{font-size:13px}.msk-fin small{font-size:11.5px;font-weight:700;opacity:.9}.msk-fin small b{color:var(--gold);font-size:12px}
 .msk-cert{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.msk-cert>b{font-size:13px}.msk-cert>div{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgb(255 255 255 / .05)}.msk-cert>div.off{opacity:.6}.msk-cert span{font-size:22px}.msk-cert div div{display:flex;flex-direction:column}.msk-cert div b{font-size:12px}.msk-cert small{font-size:10.5px;font-weight:700;opacity:.85}
 @media (prefers-reduced-motion:reduce){.msk-badge,.msk-badge.hit{animation:none}}
+/* ❄️ WINTER MARKET */
+.wmk-snow{position:fixed;inset:0;z-index:44;pointer-events:none;overflow:hidden}
+.wmk-snow i{position:absolute;top:-12px;width:calc(7px * var(--s));height:calc(7px * var(--s));border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,rgb(220 235 255 / .7));opacity:.75;filter:blur(.3px);animation:wmkFall var(--t) var(--d) linear infinite}
+@keyframes wmkFall{0%{transform:translate(0,-10px)}50%{transform:translate(18px,52vh)}100%{transform:translate(-8px,104vh)}}
+body.wmk-on .paper{box-shadow:0 0 0 4px #d8ecff,0 0 0 7px rgb(160 200 255 / .55),0 0 26px rgb(190 220 255 / .45),0 20px 40px -18px #000!important}
+body.wmk-on .paper .wmk-x{display:none}
+body.wmk-on .seat .ava::after{content:'';position:absolute;left:52%;top:-11px;width:22px;height:16px;background:linear-gradient(170deg,#e8343a 0 70%,#b81c22);clip-path:polygon(0 100%,100% 100%,62% 0);transform:rotate(16deg);transform-origin:50% 100%;pointer-events:none}
+body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;width:30px;height:7px;border-radius:99px;background:#fff;box-shadow:16px -12px 0 -1px #fff;z-index:1;pointer-events:none;transform:translateX(-30%) rotate(8deg)}
+.wmk-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 120px);z-index:70;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;background:linear-gradient(90deg,#1a3a6a,#2a5aa8,#1a3a6a);box-shadow:0 0 0 2px #d8ecff,0 0 30px rgb(160 200 255 / .6);color:#fff;transform:translateX(-50%);white-space:nowrap;pointer-events:none;animation:wmkBan 3.2s ease-in-out both}
+.wmk-banner b{font:400 18px var(--display,sans-serif);letter-spacing:2px}.wmk-banner small{font-size:10px;font-weight:800;opacity:.85}.wmk-banner span{font-size:20px}
+@keyframes wmkBan{0%{opacity:0;transform:translate(-50%,-20px) scale(.9)}12%,82%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-10px)}}
+@media (prefers-reduced-motion:reduce){.wmk-banner{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -13855,6 +13867,18 @@ function mskFinPanel(){ if(!G||!G.msk) return ''; const K=MSK_SK.find(x=>x.k===G
 function mskCertList(){ const G2=mnbS().got;
   return `<div class="msk-cert"><b>📚 まなびスキル（対戦で 1つ そうびできる）</b>${MSK_SK.map(K=>{ const B=MNB_BR.find(b=>b.k===K.k), n=B?B.ids.filter(id=>G2[id]).length:0, tot=B?B.ids.length:0, lv=mskLv(K.k);
     return `<div class="${lv?'on':'off'}"><span>${lv?K.ic:'🔒'}</span><div><b>${K.n} ${lv>1?'<em class="msk-lv2">Lv.2 MASTER</em>':lv?'<em class="msk-lv1">Lv.1</em>':''}</b><small>${lv?mskDesc(K,lv):`${B?B.ic+' '+B.n:''}の カードを あと ${Math.max(0,3-n)}まいで 解放`}${lv===1?`　・Lv.2まで あと ${tot-n}まい`:''}</small></div></div>`; }).join('')}</div>`; }
+/* ---- ❄️ WINTER MARKET：12月1日〜1月7日は、対戦画面が 冬の 特別仕様に（見た目だけ・ルールは そのまま）。
+   ふわふわの 雪（pointer-events:none・控えめ）、新聞カードに 霜の ふち、プレイヤーの アイコンに サンタぼうし、試合開始時に「WINTER MARKET 開催中」の バナー。
+   reduced() のときは 雪を 降らせない。対戦画面かどうかは 1秒ごとに G と 画面の .paper を 見て 判定 ---- */
+function wmkOn(){ const d=new Date(), m=d.getMonth()+1; return m===12 || (m===1 && d.getDate()<=7); }
+let WMK_G=null;
+function wmkTick(){ const inMatch=!!(typeof G!=='undefined' && G && G.phase && G.phase!=='final' && document.querySelector('#app .paper'));
+  const on=wmkOn() && inMatch; document.body.classList.toggle('wmk-on', on);
+  let sn=document.querySelector('.wmk-snow');
+  if(on && !reduced()){ if(!sn){ sn=document.createElement('div'); sn.className='wmk-snow'; sn.setAttribute('aria-hidden','true'); sn.innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*4.6+((i*37)%9))%100}%;--d:${(i*0.73)%9}s;--t:${9+(i*1.7)%8}s;--s:${.5+((i*13)%7)/10}"></i>`).join(''); document.body.appendChild(sn); } }
+  else if(sn) sn.remove();
+  if(on && G!==WMK_G){ WMK_G=G; const b=document.createElement('div'); b.className='wmk-banner'; b.innerHTML=`<span>❄️</span><b>WINTER MARKET</b><small>12月の とくべつ ステージ 開催中</small><span>🎄</span>`; document.body.appendChild(b); setTimeout(()=>b.remove(),3200); } }
+setInterval(()=>{ try{ wmkTick(); }catch(e){} },1000);
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
