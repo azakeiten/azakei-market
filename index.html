@@ -7134,6 +7134,10 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .wmk-banner b{font:400 18px var(--display,sans-serif);letter-spacing:2px}.wmk-banner small{font-size:10px;font-weight:800;opacity:.85}.wmk-banner span{font-size:20px}
 @keyframes wmkBan{0%{opacity:0;transform:translate(-50%,-20px) scale(.9)}12%,82%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-10px)}}
 @media (prefers-reduced-motion:reduce){.wmk-banner{animation:none}}
+/* ⚔️ スキルバトル */
+.msk-rv{display:inline-flex;align-items:center;gap:1px;margin-right:4px;padding:1px 5px;border-radius:99px;background:rgb(0 0 0 / .3);font-style:normal;font-size:12px}.msk-rv u{text-decoration:none;font-size:8.5px;font-weight:900;color:#ff9a9a;margin-left:2px}
+.msk-ic{display:inline-grid;place-items:center;margin-left:2px;font-size:10px;filter:grayscale(.6);opacity:.7}.msk-ic.hit{filter:none;opacity:1;animation:mskHit .6s 3 both}
+.msk-rvf{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px;font-size:10.5px;font-weight:800;opacity:.9}.msk-rvf em{font-style:normal;width:100%;color:#ff9a9a}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -13821,7 +13825,7 @@ function fx2Slip(prev){ if(!G||!G.last||!G.players) return; const me=myIndex(); 
   el.innerHTML=`<div class="fx2-hd"><b>🧾 このターンの けっさん</b><small>${(G.turn||0)+1}ターンめ</small></div>
     ${rows.map((w,j)=>`<div class="fx2-row fx2-${w[3]}" style="--d:${.15+j*.32}s"><span>${w[0]}</span><em>${w[1]}</em><b>${w[2]>0?'+':''}${w[2]}</b></div>`).join('')}
     <div class="fx2-tot${r.total<0?' fx2-neg':''}" style="--d:${.15+rows.length*.32}s"><span>ごうけい</span><b>${r.total>0?'+':''}${r.total}</b></div>
-    <div class="fx2-rk" style="--d:${.35+rows.length*.32}s">${ra.map(pi=>{ const mv=flat?0:rB[pi]-rA[pi]; return `<span class="${pi===me?'fx2-me':''}"><i>${rA[pi]}</i>${esc(nm(pi))}<u>${G.players[pi].score}</u>${mv>0?'<em class="fx2-up">▲</em>':mv<0?'<em class="fx2-dn">▼</em>':''}</span>`; }).join('')}</div>
+    <div class="fx2-rk" style="--d:${.35+rows.length*.32}s">${ra.map(pi=>{ const mv=flat?0:rB[pi]-rA[pi]; return `<span class="${pi===me?'fx2-me':''}"><i>${rA[pi]}</i>${esc(nm(pi))}${mskIc(pi)}<u>${G.players[pi].score}</u>${mv>0?'<em class="fx2-up">▲</em>':mv<0?'<em class="fx2-dn">▼</em>':''}</span>`; }).join('')}</div>
     <small class="fx2-tap">タップで とじる</small>`;
   el.onclick=fx2Close; document.body.appendChild(el); const fx2iv=setInterval(()=>{ if(!el.isConnected){ clearInterval(fx2iv); return; } if(!G||G.phase!=='reveal'){ clearInterval(fx2iv); fx2Close(); } },300);
   if(!reduced()){ rows.forEach((w,j)=>setTimeout(()=>{ if(el.isConnected) sfx(w[2]>0?'tick':'click'); },150+j*320)); setTimeout(()=>{ if(el.isConnected){ sfx(r.total>=5?'coin':'press'); haptic(8); } },150+rows.length*320); }
@@ -13838,13 +13842,13 @@ const MSK_SK=[
 let MSK_OK=false;
 (function(){ const _sg=startGame; startGame=function(){ const plain=[...arguments].every(a=>!a) && (typeof MIR_ON==='undefined'||!MIR_ON); const r=_sg.apply(this,arguments); try{ MSK_OK=plain && G && !G.online && G.players.filter(isHuman).length===1; if(G) G.msk=null; }catch(e){ MSK_OK=false; } return r; }; })();
 function mskUnlocked(){ try{ const G2=mnbS().got; return MSK_SK.filter(K=>{ const B=MNB_BR.find(b=>b.k===K.k); return B && B.ids.filter(id=>G2[id]).length>=3; }); }catch(e){ return []; } }
-function mskPick(k){ if(!G||G.turn!==0||G.msk) return; const K=MSK_SK.find(x=>x.k===k); if(!K) return; G.msk={k, used:false, lv:mskLv(k), n:0, sum:0}; sfx('shine'); mskBadge(); haptic(10); try{ toast(`📚 まなびスキル「${K.n}」を そうび！`); }catch(e){} render(); }
+function mskPick(k){ if(!G||G.turn!==0||G.msk) return; const K=MSK_SK.find(x=>x.k===k); if(!K) return; G.msk={k, used:false, lv:mskLv(k), n:0, sum:0}; mskRivals(k); sfx('shine'); mskBadge(); haptic(10); try{ toast(`📚 まなびスキル「${K.n}」を そうび！`); }catch(e){} render(); }
 function mskRow(){ if(!MSK_OK||!G||G.online) return ''; const me=myIndex(); if(me<0||G.active!==me) return '';
   if(G.msk){ const K=MSK_SK.find(x=>x.k===G.msk.k); return K?`<div class="msk-on"><span>${K.ic}</span><b>まなびスキル：${K.n} ${G.msk.lv>1?'<em class="msk-lv2">Lv.2 MASTER</em>':'<em class="msk-lv1">Lv.1</em>'}</b><small>${mskDesc(K,G.msk.lv)}${G.msk.k==='mind'&&G.msk.used?'（つかいきった）':''}</small></div>`:''; }
   if(G.turn!==0) return ''; const U=mskUnlocked();
   if(!U.length) return `<div class="msk-lock">📚 まなびカードを 同じ枝で 3まい あつめると「まなびスキル」が つかえるよ</div>`;
   return `<div class="msk-pick"><b>📚 まなびスキルを 1つ えらべるよ（任意）</b><div>${U.map(K=>`<button onclick="mskPick('${K.k}')"><span>${K.ic}</span><b>${K.n} ${mskLv(K.k)>1?'<em class="msk-lv2">Lv.2</em>':''}</b><small>${mskDesc(K,mskLv(K.k))}</small></button>`).join('')}</div></div>`; }
-function mskWrap(pi,p,cnt,t){ p._mskV=0; if(!MSK_OK||!G||!G.msk||!isHuman(p)) return t; const k=G.msk.k, kk=cnt[p.pick]; let v=0;
+function mskWrap(pi,p,cnt,t){ p._mskV=0; if(!MSK_OK||!G||!G.msk) return t; if(!isHuman(p)) return mskCpu(pi,p,cnt,t); const k=G.msk.k, kk=cnt[p.pick]; let v=0;
   const L=G.msk.lv||1, plus=L-1;
   if(k==='money' && G.turn===TURNS-1) v=2+plus;
   else if(k==='gov' && kk>=2) v=1+plus;
@@ -13859,11 +13863,11 @@ function mskWrap(pi,p,cnt,t){ p._mskV=0; if(!MSK_OK||!G||!G.msk||!isHuman(p)) re
 function mskLv(k){ try{ const G2=mnbS().got, B=MNB_BR.find(b=>b.k===k); if(!B) return 0; const n=B.ids.filter(id=>G2[id]).length; return n>=B.ids.length?2:n>=3?1:0; }catch(e){ return 0; } }
 function mskDesc(K,lv){ const p=(lv||1)>1; return K.k==='money'?`さいごの ターンに +${p?3:2}`:K.k==='gov'?`ほかの人と 被った ターンは +${p?2:1}`:K.k==='mind'?`${p?'2回':'1回'}だけ、マイナスに なった ターンを 0点に`:K.k==='world'?`手札で いちばん 点が 高い カードを 出したら +${p?2:1}`:`独占したら さらに +${p?2:1}`; }
 function mskBadge(){ document.querySelectorAll('.msk-badge').forEach(e=>e.remove()); if(!G||!G.msk) return; const K=MSK_SK.find(x=>x.k===G.msk.k); if(!K) return;
-  const b=document.createElement('button'); b.className='msk-badge'+(G.msk.lv>1?' lv2':''); b.innerHTML=`<span>${K.ic}</span><b>${K.n}</b>${G.msk.lv>1?'<i>Lv.2</i>':''}<em id="mskBn">${G.msk.n||0}</em>`; b.title=mskDesc(K,G.msk.lv);
+  const b=document.createElement('button'); b.className='msk-badge'+(G.msk.lv>1?' lv2':''); b.innerHTML=`${mskRivIcons()}<span>${K.ic}</span><b>${K.n}</b>${G.msk.lv>1?'<i>Lv.2</i>':''}<em id="mskBn">${G.msk.n||0}</em>`; b.title=mskDesc(K,G.msk.lv);
   b.onclick=()=>{ try{ toast(`📚 ${K.n}：${mskDesc(K,G.msk.lv)}（発動 ${G.msk.n||0}回）`); }catch(e){} }; document.body.appendChild(b);
   const iv=setInterval(()=>{ if(!b.isConnected){ clearInterval(iv); return; } if(!G||!G.msk||G.phase==='final'){ clearInterval(iv); b.remove(); return; } const n=document.getElementById('mskBn'); if(n&&+n.textContent!==(G.msk.n||0)){ n.textContent=G.msk.n||0; b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); } },400); }
-function mskFinPanel(){ if(!G||!G.msk) return ''; const K=MSK_SK.find(x=>x.k===G.msk.k); if(!K) return '';
-  return `<section class="msk-fin"><span>${K.ic}</span><div><b>📚 まなびスキル「${K.n}」${G.msk.lv>1?' Lv.2':''}</b><small>${G.msk.n?`この試合で ${G.msk.n}回 発動！ 合計 <b>${G.msk.sum>0?'+':''}${G.msk.sum}点</b>`:'この試合では 発動しなかった… つぎは どの スキルに しようかな？'}</small></div></section>`; }
+function mskFinPanel(){ if(!G||!G.msk) return ''; const rv=mskRivFin(); const K=MSK_SK.find(x=>x.k===G.msk.k); if(!K) return '';
+  return `<section class="msk-fin"><span>${K.ic}</span><div><b>📚 まなびスキル「${K.n}」${G.msk.lv>1?' Lv.2':''}</b><small>${G.msk.n?`この試合で ${G.msk.n}回 発動！ 合計 <b>${G.msk.sum>0?'+':''}${G.msk.sum}点</b>`:'この試合では 発動しなかった… つぎは どの スキルに しようかな？'}</small>${rv?`<div class="msk-rvf"><em>⚔️ ライバルの スキル</em>${rv}</div>`:''}</div></section>`; }
 function mskCertList(){ const G2=mnbS().got;
   return `<div class="msk-cert"><b>📚 まなびスキル（対戦で 1つ そうびできる）</b>${MSK_SK.map(K=>{ const B=MNB_BR.find(b=>b.k===K.k), n=B?B.ids.filter(id=>G2[id]).length:0, tot=B?B.ids.length:0, lv=mskLv(K.k);
     return `<div class="${lv?'on':'off'}"><span>${lv?K.ic:'🔒'}</span><div><b>${K.n} ${lv>1?'<em class="msk-lv2">Lv.2 MASTER</em>':lv?'<em class="msk-lv1">Lv.1</em>':''}</b><small>${lv?mskDesc(K,lv):`${B?B.ic+' '+B.n:''}の カードを あと ${Math.max(0,3-n)}まいで 解放`}${lv===1?`　・Lv.2まで あと ${tot-n}まい`:''}</small></div></div>`; }).join('')}</div>`; }
@@ -13879,6 +13883,22 @@ function wmkTick(){ const inMatch=!!(typeof G!=='undefined' && G && G.phase && G
   else if(sn) sn.remove();
   if(on && G!==WMK_G){ WMK_G=G; const b=document.createElement('div'); b.className='wmk-banner'; b.innerHTML=`<span>❄️</span><b>WINTER MARKET</b><small>12月の とくべつ ステージ 開催中</small><span>🎄</span>`; document.body.appendChild(b); setTimeout(()=>b.remove(),3200); } }
 setInterval(()=>{ try{ wmkTick(); }catch(e){} },1000);
+/* ---- ⚔️ スキルバトル：あなたが まなびスキルを そうびすると、CPUの ライバルも あなたと ちがう スキルを 1つずつ そうび（Lv.1）。
+   発動すると トースト＋決算スリップの 順位チップに アイコン。結果画面に ライバルの 発動回数。対象は まなびスキルと 同じ（ふつうの オフライン対戦だけ） ---- */
+function mskRivals(k){ const others=MSK_SK.filter(x=>x.k!==k); let j=(G.turn+G.players.length+k.length)%others.length; G.cpuSk={}; G.cpuSt={};
+  G.players.forEach((q,i)=>{ if(!isHuman(q)){ G.cpuSk[i]=others[j%others.length].k; G.cpuSt[i]={n:0,sum:0,uses:0}; j++; } });
+  try{ const t=G.players.map((q,i)=>G.cpuSk[i]?`${esc(q.name)}${MSK_SK.find(x=>x.k===G.cpuSk[i]).ic}`:'').filter(Boolean).join('・'); setTimeout(()=>toast(`⚔️ ライバルも スキルを そうび！ ${t}`),1400); }catch(e){} }
+function mskCpu(pi,p,cnt,t){ const k=G.cpuSk&&G.cpuSk[pi]; if(!k) return t; const st=G.cpuSt[pi], kk=cnt[p.pick]; let v=0;
+  if(k==='money' && G.turn===TURNS-1) v=2;
+  else if(k==='gov' && kk>=2) v=1;
+  else if(k==='shop' && kk===1) v=1;
+  else if(k==='world'){ try{ const pc=pcfg(pi), mine=baseFor(pc,p,G.deck,G.turn,p.pick); if(p.hand.every(c=>baseFor(pc,p,G.deck,G.turn,c)<=mine)) v=1; }catch(e){} }
+  else if(k==='mind' && !st.uses && t<0){ v=-t; st.uses=1; }
+  if(v){ p._mskV=v; st.n++; st.sum+=v; const K=MSK_SK.find(x=>x.k===k), nmv=p.name; setTimeout(()=>{ try{ if(G&&G.phase==='reveal') toast(`⚔️ ${nmv}の スキル ${K.ic}「${K.n}」発動 ${v>0?'+'+v:v}`); }catch(e){} }, 3000+pi*350); }
+  return t+v; }
+function mskIc(pi){ if(!G||!G.msk) return ''; const k=isHuman(G.players[pi])?G.msk.k:(G.cpuSk&&G.cpuSk[pi]); const K=k&&MSK_SK.find(x=>x.k===k); if(!K) return ''; const hit=G.players[pi]._mskV; return `<b class="msk-ic${hit?' hit':''}" title="${K.n}">${K.ic}</b>`; }
+function mskRivIcons(){ if(!G||!G.cpuSk) return ''; return `<i class="msk-rv">${Object.keys(G.cpuSk).map(i=>MSK_SK.find(x=>x.k===G.cpuSk[i]).ic).join('')}<u>vs</u></i>`; }
+function mskRivFin(){ if(!G||!G.cpuSk) return ''; return Object.keys(G.cpuSk).map(i=>{ const K=MSK_SK.find(x=>x.k===G.cpuSk[i]), st=G.cpuSt[i]; return `<span>${K.ic} ${esc(G.players[i].name)}：${st.n}回${st.n?' '+(st.sum>0?'+':'')+st.sum:''}</span>`; }).join(''); }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
