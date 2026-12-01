@@ -7036,6 +7036,24 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .jar-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.jar-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.jar-why i{font-style:normal;font-size:18px}.jar-why span b{color:var(--gold)}
 .jar-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.jar-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.jar-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
 @media (prefers-reduced-motion:reduce){.jar *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🏅 修了証 */
+.mnt-tabs button{font-size:12px}
+.mce-paper{position:relative;padding:8px;border-radius:6px;background:linear-gradient(135deg,#c8a050,#e8c878 30%,#b8903a 60%,#e8c878);box-shadow:0 10px 24px rgb(0 0 0 / .45);animation:advIn .5s both}
+.mce-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 14px 14px;border-radius:3px;color:#2a2418;text-align:center;background:radial-gradient(circle at 20% 20%,rgb(255 255 255 / .6),transparent 40%),repeating-linear-gradient(0deg,#fbf6e8 0 3px,#f6efdc 3px 4px);box-shadow:inset 0 0 0 2px #c8a050,inset 0 0 0 6px #fbf6e8,inset 0 0 0 7px #c8a050;font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
+.mce-h{font-size:22px;font-weight:900;letter-spacing:8px;color:#7a1a1a}
+.mce-nm{font-size:24px;padding:0 14px 2px;border-bottom:1.5px solid #6a5a40}
+.mce-in p{margin:0;font-size:12.5px;line-height:1.9;font-weight:600}.mce-in p b{color:#7a1a1a}
+.mce-rk{font-size:40px;animation:jolPop .6s .4s cubic-bezier(.3,1.6,.5,1) both}
+.mce-ft{display:flex;justify-content:space-between;width:100%;font-size:10.5px;font-weight:700;text-align:left;line-height:1.5}.mce-ft span:last-child{text-align:right}
+.mce-stamp{position:absolute;right:20px;bottom:30px;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:3px solid #d0302a;color:#d0302a;font:900 11px/1.2 "Yu Mincho","Hiragino Mincho ProN",serif;font-style:normal;text-align:center;opacity:.85;transform:rotate(-14deg);animation:mceStamp .5s 1s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes mceStamp{from{transform:rotate(-14deg) scale(2.4);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:.85}}
+.mce-meds{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.mce-md{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;animation:jolPop .45s var(--d) both}.mce-md .disc{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font-size:22px;background:rgb(255 255 255 / .08);box-shadow:inset 0 0 0 2px rgb(255 255 255 / .15)}
+.mce-md.mce-g .disc{background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc83a 50%,#b8861a);box-shadow:0 0 0 3px var(--c),0 0 14px rgb(255 200 58 / .6)}.mce-md.mce-s .disc{background:radial-gradient(circle at 35% 30%,#fff,#c8d0dc 50%,#8a94a8);box-shadow:0 0 0 3px var(--c)}.mce-md.mce-b .disc{background:radial-gradient(circle at 35% 30%,#ffe0c0,#d8905a 50%,#8a5a2a);box-shadow:0 0 0 3px var(--c)}
+.mce-md b{font-size:9.5px;line-height:1.25}.mce-md small{font:900 10px "Courier New",monospace;color:var(--c)}
+.mce-sug{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.mce-sug>b{font-size:13px}.mce-sug.done{font-weight:900;text-align:center;color:var(--gold)}
+.mce-sug button{display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:12px;background:rgb(255 255 255 / .06);color:inherit;text-align:left;cursor:pointer}.mce-sug button span{font-size:24px}.mce-sug button div{flex:1;display:flex;flex-direction:column}.mce-sug button b{font-size:12.5px}.mce-sug button small{font-size:10.5px;opacity:.75}.mce-sug button i{font-style:normal;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.mce-paper,.mce-rk,.mce-stamp,.mce-md{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -11113,6 +11131,7 @@ function mnbBody(){ const G=mnbS().got, n=mnbN();
     return `<div class="mnb"><span class="label">🃏 まなびカード No.${String(MNX.sel+1).padStart(2,'0')}</span>${on?mnbCard(C,MNX.sel,true,'big'):`<div class="mnb-card lock big"><i>❔</i><b>まだ見つけていないカード</b><p>「${C.shop}」で 遊ぶと 手に入るよ</p></div>`}
       <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="MNX.sel=null;sfx('click');renderSheet()">‹ アルバムへ</button>${on?'':`<button class="btn gold" style="flex:1" onclick="mnbGo('${C.shop}')">🚶 ${C.shop}へ</button>`}</div></div>`; }
   if(MNX.view==='tree') return mnbTree(G,n);
+  if(MNX.view==='cert') return mnbCert(G,n);
   return `<div class="mnb"><span class="label">🃏 MANABI CARDS · 経済のことば</span><h3 class="ttl">まなびカード館</h3>${mnbTabs()}
     <div class="mnb-prog"><b>${n}<small>/${MNB.length}</small></b><i><em style="width:${n/MNB.length*100}%"></em></i><span>${n===MNB.length?'🏆 コンプリート！':`あと${MNB.length-n}まい`}</span></div>
     <div class="mnb-grid">${MNB.map((C,i)=>`<button class="mnb-b" onclick="mnbSel(${i})" aria-label="${G[C.id]?C.n:'まだのカード：'+C.shop}">${mnbCard(C,i,!!G[C.id])}</button>`).join('')}</div>
@@ -11125,7 +11144,7 @@ const MNB_BR=[
   {k:'mind',ic:'🧠',n:'えらぶ心',col:'#ff8ac0',cx:180,cy:182,ids:['oc','mu','risk','ins','inc','prob','safe','stock']},
   {k:'world',ic:'🌏',n:'世界とつながり',col:'#3ac87a',cx:268,cy:104,ids:['ca','loop','div','3r','grid','loss']},
   {k:'shop',ic:'🏪',n:'お店と市場',col:'#ff9a5a',cx:284,cy:236,ids:['auc','cmp','bep','comp','info','ad','inv','log']}];
-function mnbTabs(){ const v=MNX.view||'grid'; return `<div class="mnt-tabs"><button class="${v==='tree'?'on':''}" onclick="MNX.view='tree';sfx('flip');renderSheet()">🌳 まなびの木</button><button class="${v!=='tree'?'on':''}" onclick="MNX.view='grid';sfx('flip');renderSheet()">🃏 カード一覧</button></div>`; }
+function mnbTabs(){ const v=MNX.view||'grid'; return `<div class="mnt-tabs"><button class="${v==='tree'?'on':''}" onclick="MNX.view='tree';sfx('flip');renderSheet()">🌳 木</button><button class="${v==='grid'?'on':''}" onclick="MNX.view='grid';sfx('flip');renderSheet()">🃏 一覧</button><button class="${v==='cert'?'on':''}" onclick="MNX.view='cert';sfx('shine');renderSheet()">🏅 修了証</button></div>`; }
 function mnbTree(G,n){ const W=360,H=430, pct=n/MNB.length, lv=pct>=1?'🏆 大きな木':pct>=.66?'🌳 しげった木':pct>=.33?'🌿 わかい木':'🌱 なえぎ', tw=10+pct*14;
   const br=MNB_BR.map(B=>{ const cs=B.ids.map(id=>MNB.findIndex(c=>c.id===id)).filter(i=>i>=0), got=cs.filter(i=>G[MNB[i].id]).length; return {...B,cs,got}; });
   const svg=`<svg viewBox="0 0 ${W} ${H}" class="mnt-svg" aria-hidden="true">
@@ -11142,6 +11161,24 @@ function mnbTree(G,n){ const W=360,H=430, pct=n/MNB.length, lv=pct>=1?'🏆 大�
     <div class="mnb-prog"><b>${n}<small>/${MNB.length}</small></b><i><em style="width:${pct*100}%"></em></i><span>${lv}</span></div>
     <div class="mnt-wrap">${svg}${fr}${lb}<i class="mnt-sun">☀️</i></div>
     <p class="note">色つきの 実は 手に入れたカード、白い つぼみは まだのカード。タップすると くわしく 見られるよ。カードが ふえるほど 木が 大きく しげる 🌳</p></div>`; }
+/* ---- 🏅 修了証：まなびカード館の 3つめの タブ。枝ごとの メダル（全部=金・半分以上=銀・1まい以上=銅）、
+   名前入りの 修了証（和紙ふう＋朱の はんこが ポン）、ランク、「つぎに 行くと いい お店」（カードが 少ない 枝から 3けん） ---- */
+function mnbCert(G,n){ const nm=(typeof NET!=='undefined'&&NET.name)||'あなた', d=String(todayKey()), ds=`${d.slice(0,4)}年${+d.slice(4,6)}月${+d.slice(6,8)}日`, pct=n/MNB.length;
+  const br=MNB_BR.map(B=>{ const got=B.ids.filter(id=>G[id]).length, r=got/B.ids.length; return {B,got,r,m:r>=1?'mce-g':r>=.5?'mce-s':got?'mce-b':'mce-n'}; });
+  const rank=pct>=1?['👑','けいざい はかせ（全カード）']:pct>=.75?['🏆','けいざい 名人']:pct>=.5?['🥈','けいざい たんけん隊長']:pct>=.25?['🥉','けいざい たんけん隊']:['🌱','けいざい 見習い'];
+  const sug=br.slice().sort((a,b)=>a.r-b.r).flatMap(o=>o.B.ids.filter(id=>!G[id]).map(id=>MNB.find(c=>c.id===id)).filter(Boolean)).filter((c,i,a)=>a.findIndex(x=>x.shop===c.shop)===i).slice(0,3);
+  return `<div class="mnb"><span class="label">🏅 CERTIFICATE · 修了証</span><h3 class="ttl">まなびカード館</h3>${mnbTabs()}
+    <div class="mce-paper"><div class="mce-in">
+      <small class="mce-h">修 了 証</small>
+      <b class="mce-nm">${esc(nm)} さん</b>
+      <p>あなたは AZAKEI まなび通りで <b>${n}まい</b> の まなびカードを あつめ、<br>「<b>${rank[1]}</b>」に なったことを ここに しょうします。</p>
+      <div class="mce-rk">${rank[0]}</div>
+      <div class="mce-ft"><span>${ds}</span><span>AZAKEI まなび通り<br>ガイド ミオ</span></div>
+      ${n?`<i class="mce-stamp">AZAKEI<br>まなび</i>`:''}
+    </div></div>
+    <div class="mce-meds">${br.map((o,i)=>`<div class="mce-md ${o.m}" style="--c:${o.B.col};--d:${.4+i*.12}s"><span class="disc">${o.m==='mce-n'?'🔒':o.B.ic}</span><b>${o.B.n}</b><small>${o.got}/${o.B.ids.length}</small></div>`).join('')}</div>
+    <p class="note" style="text-align:center">メダル：🥇ぜんぶ　🥈半分いじょう　🥉1まいいじょう</p>
+    ${sug.length?`<div class="mce-sug"><b>🚶 つぎに 行くと いい お店</b>${sug.map(c=>`<button onclick="mnbGo('${c.shop}')"><span>${c.ic}</span><div><b>${c.shop}</b><small>「${c.n}」が 手に入るかも</small></div><i>›</i></button>`).join('')}</div>`:'<div class="mce-sug done">🎉 ぜんぶの カードを あつめたよ！ おめでとう！</div>'}</div>`; }
 function mnbHook(C){ const o=window[C.fn]; if(typeof o!=='function') return;
   window[C.fn]=function(){ const pre=C.lv?((mysS().lv)||0):0; const r=o.apply(this,arguments); try{ if(C.lv ? ((mysS().lv||0)>pre) : (!C.c || C.c())) mnbGet(C.id); }catch(e){} return r; }; }
 MNB.forEach(mnbHook);
