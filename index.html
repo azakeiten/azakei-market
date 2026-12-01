@@ -7159,6 +7159,21 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 @keyframes kykCap{from{opacity:0;transform:translateY(4px)}}
 .kyk-done i,.kyk-done .kyk-cap,.kyk-done{animation:none!important}.kyk-done i{opacity:1;left:var(--x)}.kyk-done.kyk-pass i,.kyk-done.kyk-out i{opacity:0}
 @media (prefers-reduced-motion:reduce){.kyk-ov,.kyk-ov i,.kyk-cap{animation:none!important}.kyk-ov i{opacity:1}.kyk-pass i,.kyk-out i{opacity:0}}
+/* 🏗️ お店の 成長 */
+.gro-fin{display:flex;flex-direction:column;gap:6px;margin:8px 0;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,rgb(126 224 160 / .16),var(--panel2,#1d2148));box-shadow:inset 0 0 0 1.5px rgb(126 224 160 / .55)}.gro-fin>b{font-size:13.5px}.gro-fin>small{font-size:11px;font-weight:700;line-height:1.5;opacity:.9}
+.gro-path{display:flex;align-items:flex-end;justify-content:center;gap:4px}.gro-path span{display:flex;flex-direction:column;align-items:center;gap:1px;opacity:.3;filter:grayscale(1);animation:sgIn .35s var(--d) both}.gro-path span.on{opacity:1;filter:none}.gro-path i{font-style:normal;font-size:24px}.gro-path span:nth-of-type(3) i{font-size:28px}.gro-path span:nth-of-type(4) i{font-size:32px}.gro-path small{font-size:9.5px;font-weight:900}.gro-path u{text-decoration:none;opacity:.5;margin-bottom:14px}
+.gro-path span.now{padding:3px 5px;border-radius:10px;background:rgb(126 224 160 / .2);box-shadow:0 0 0 1.5px #7ee0a0}
+.gro-b{display:inline-grid;place-items:center;margin-left:3px;font-size:12px;line-height:1;vertical-align:1px;transform-origin:50% 100%}
+.gro-b.g2{font-size:14px}.gro-b.g3{font-size:16px;filter:drop-shadow(0 0 4px rgb(255 200 58 / .7))}
+.gro-b.gro-up{animation:groUp .8s cubic-bezier(.3,1.6,.5,1) both}.gro-b.gro-dn{animation:groDn .6s ease both}
+@keyframes groUp{0%{transform:scale(.4)}60%{transform:scale(1.7)}100%{transform:scale(1)}}
+@keyframes groDn{0%{transform:scale(1.2);opacity:.5}100%{transform:scale(1);opacity:1}}
+.gro-rb{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);z-index:72;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:230px;max-width:calc(100vw - 32px);padding:9px 16px 10px;border-radius:18px;background:linear-gradient(160deg,#2a5a3a,#1a3a2a);box-shadow:0 0 0 2px #7ee0a0,0 10px 30px rgb(0 0 0 / .5);color:#fff;text-align:center;transform:translateX(-50%);pointer-events:none;animation:groRb 3s ease-in-out both}
+.gro-rb b{font-size:14px;color:#c8ffd8}.gro-rb em{font-style:normal;font-size:10.5px;font-weight:700;opacity:.9;line-height:1.45}
+.gro-st{display:flex;align-items:center;gap:5px}.gro-st i{font-style:normal;font-size:22px}.gro-st small{font-size:10.5px;font-weight:900}.gro-st u{text-decoration:none;font-weight:900;color:var(--gold-t,#ffc83a)}
+.gro-st .gro-new{font-size:30px;animation:groUp .8s .35s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes groRb{0%{opacity:0;transform:translate(-50%,-14px) scale(.92)}10%,85%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px)}}
+@media (prefers-reduced-motion:reduce){.gro-b.gro-up,.gro-b.gro-dn,.gro-rb,.gro-st .gro-new{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -13953,6 +13968,21 @@ function kykFx(){ if(!G||G.phase!=='reveal') return; let row; try{ row=G.cfg.tab
     ov.innerHTML=`${ppl}${mode==='split'?Array.from({length:k-1},(_,q)=>`<s style="--x:${((q+1)/k*100).toFixed(1)}%"></s>`).join(''):''}<b class="kyk-cap">${cap}</b>`;
     const lf=L.querySelector('.lf'); if(lf) L.insertBefore(ov,lf); else L.appendChild(ov); if(fast) ov.classList.add('kyk-done'); });
   const bd=document.querySelector('.board'); if(bd && G.turn<2 && !document.querySelector('.kyk-note')){ const n=document.createElement('p'); n.className='kyk-note'; n.innerHTML='🚶 お客さん ＝ 点数の もと。<b>独占</b>なら ひとりじめ、<b>被る</b>と お店の 数で わけあう。お店が ないと 通りすぎちゃう'; bd.after(n); } }
+/* ---- 🏗️ お店の 成長：点数（もうけ）が たまると、席の お店が 屋台→お店→デパート→本社ビルへ 大きくなる（見た目だけ）。
+   しきい値は 試合の ターン数に 合わせて のびちぢみ。段階が 上がった ターンは 席の お店が ぽんと 大きくなり、
+   あなたなら 上に「お店が 成長！」の リボン（もうけを また お店に つかう＝投資）。下がったら 静かに 小さくなる ---- */
+const GRO_S=[{ic:'🛒',n:'屋台'},{ic:'🏪',n:'お店'},{ic:'🏬',n:'デパート'},{ic:'🏢',n:'本社ビル'}];
+function groLv(v){ const T=(typeof totalTurns==="function"?totalTurns():TURNS)*3.5, t=[.25,.55,.9].map(x=>Math.max(1,Math.round(x*T))); return v>=t[2]?3:v>=t[1]?2:v>=t[0]?1:0; }
+function groChip(i){ try{ const p=G.players[i], v=G.phase==='reveal'?p.shown:p.score, L=groLv(v), S=GRO_S[L]; return `<span class="gro-b g${L}" id="gro${i}" title="お店：${S.n}" role="img" aria-label="お店：${S.n}">${S.ic}</span>`; }catch(e){ return ''; } }
+function groFin(){ try{ const me=myIndex(); if(me<0||!G) return ''; const p=G.players[me]; const lv=[0,...p.hist].map(groLv), L=groLv(p.score), mx=Math.max(...lv);
+  return `<section class="gro-fin"><b>🏗️ あなたの お店の あゆみ</b><div class="gro-path">${GRO_S.map((S,k)=>`<span class="${k<=mx?'on':''}${k===L?' now':''}" style="--d:${k*.18}s"><i>${S.ic}</i><small>${S.n}</small></span>`).join('<u>›</u>')}</div><small>${L===3?'本社ビルまで 成長！ もうけを つみかさねた 大成功の 経営者だ':mx>L?`いちどは ${GRO_S[mx].n}まで 成長したけど、マイナスで 小さく なっちゃった。リスクに そなえるのも 経営の 力`:L===0?'つぎは もうけを ためて、お店を 大きく しよう':`${GRO_S[L].n}まで 成長！ あと すこしで ${GRO_S[L+1].n}だった`}</small></section>`; }catch(e){ return ''; } }
+function groFx(prev){ const me=myIndex(); let up=null;
+  G.players.forEach((p,i)=>{ const a=groLv(prev[i]), b=groLv(p.score); if(a===b) return;
+    setTimeout(()=>{ const el=document.getElementById('gro'+i); if(!el||!G||G.phase!=='reveal') return; const S=GRO_S[b]; el.textContent=S.ic; el.className='gro-b g'+b+(b>a?' gro-up':' gro-dn'); el.title='お店：'+S.n; el.setAttribute('aria-label','お店：'+S.n); },reduced()?0:1500+i*120);
+    if(i===me && b>a) up={a,b}; });
+  if(up) setTimeout(()=>{ if(!G||G.phase!=='reveal') return; document.querySelectorAll('.gro-rb').forEach(e=>e.remove()); const A=GRO_S[up.a], B=GRO_S[up.b], r=document.createElement('div'); r.className='gro-rb'; r.setAttribute('role','status');
+    r.innerHTML=`<b>🏗️ お店が 成長！</b><span class="gro-st"><i>${A.ic}</i><small>${A.n}</small><u>→</u><i class="gro-new">${B.ic}</i><small>${B.n}</small></span><em>${up.b===3?'もうけを つみかさねて、とうとう 本社ビルに！':'もうけを また お店に つかうと（投資）、もっと 大きく なれる'}</em>`;
+    document.body.appendChild(r); try{ sfx('coin'); }catch(e){} setTimeout(()=>r.remove(),reduced()?2600:3000); }, reduced()?200:1750); }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -13971,7 +14001,7 @@ function revealFx(){
   G.cnt.forEach((k,c)=>{ if(k===1){ anyMono=true; setTimeout(()=>burstAt(document.getElementById('lane'+c),['#ffc83a','#ffe08a','#ffffff',rootCs.getPropertyValue('--i'+c).trim()],phone()?28:44),phone()?700:420); } if(k>1) anyHit=true; });
   if(anyHit) setTimeout(()=>{ sfx('buzz'); haptic(40); },380);
   if(anyMono) setTimeout(()=>sfx('coin'),520);
-  rivalFx(prev); pwFx(); yomiFx(); try{ labLive(); }catch(e){} try{ mirLive(); }catch(e){} try{ raceGo(prev); }catch(e){}
+  rivalFx(prev); try{ groFx(prev); }catch(e){} pwFx(); yomiFx(); try{ labLive(); }catch(e){} try{ mirLive(); }catch(e){} try{ raceGo(prev); }catch(e){}
   try{ setTimeout(kykFx, 350); }catch(e){}
   cpuChatter(); speakLive(); try{ sigFx(); }catch(e){}
   setTimeout(()=>{ try{ if(G&&G.phase==='reveal') fx2Slip(prev); }catch(e){} }, reduced()?0:1600);
@@ -19582,7 +19612,7 @@ function seatsView(){
     const lead = p.score===top && top>0 && G.phase!=='reveal';
     return `<div class="seat${G.teams?' team t'+G.teams[i]:''}${(G.online?i===G.me:isHuman(p)&&humans()===1)?' me':''}${i===G.active?' active':''}" data-i="${i}">${lead?CROWN('crown'):''}<span class="rk">#${rk[i]}</span>
       <div class="ava${i===myIndex()?frc():''}" style="--s:var(--s${p.seat%6})">${avHTML(p)}</div>
-      <div class="nm">${esc(p.name)}${pwChip(i)}${isHuman(p)?'':`<span class="tagx${p.type==='pro'?' pro':''}">${cpuLabel(p)}</span>`}</div>
+      <div class="nm">${esc(p.name)}${groChip(i)}${pwChip(i)}${isHuman(p)?'':`<span class="tagx${p.type==='pro'?' pro':''}">${cpuLabel(p)}</span>`}</div>
       <div class="sc" id="sc${i}">${G.phase==='reveal'?p.shown:p.score}${spark(p.hist)}</div>
       <div class="meta">${p.used.filter(u=>Math.floor(u.turn/TURNS)===(G.round||0)).map(u=>`<span class="dot c${u.ind}" title="${IND[u.ind]}" role="img" aria-label="出した産業：${IND[u.ind]}"></span>`).join('')}${p.brand!=null?`<span class="brd sm" style="--c:var(--i${p.brand})" title="ブランド">${IND[p.brand]}</span>`:""}<span class="eye${p.foreUsed?' on':''}" title="未来予測">${EYE}${p.foreUsed?FORE[G.cfg.fore].short+'済':'未使用'}</span></div>
       <div class="play">${play}</div>${ttSeat(i)}</div>`;
@@ -19736,7 +19766,7 @@ function finalView(){
       ${G.kmT?`<button class="dgx-open km-open" onclick="kmOpenLast()"><i>📖</i><span><b>この試合が4コマまんがに！</b><small>ミオの4コマ 第${(S.prof.km||[]).slice(-1)[0]?.no||''}話を読む</small></span></button>`:''}
       <div class="row" style="justify-content:center"><button class="btn big pb-btn" onclick="photoShoot()">📸 記念撮影</button>${myIndex()>=0?'<button class="btn cyan big" onclick="openResultCard()">画像カード</button><button class="btn big" onclick="shareResult()">テキストでシェア</button>':''}${G.online&&!G.host?'<span class="note">ホストの操作を待っています</span><button class="btn big" onclick="leaveRoom()">退出</button>':`<button class="btn gold big pulse" onclick="restartGame()">もう一戦！</button><button class="btn big" onclick="quit()">${G.online?'ロビーへ':'タイトルへ'}</button>`}</div></section>
     ${prdNote()}${pcNewPanel()}${mcStripPanel()}${endTalk()}${mioFinal()}${autoDiffNote()}${bondUpPanel()}${cgUpPanel()}${mailFinPanel()}${townFinPanel()}${recBrokePanel()}${goalPanel()}${labWinPanel()}${G.partyGot?`<section class="trwin" style="--rc:#ff9ad9"><span class="rva">🎉</span><span><span class="label">PARTY</span><b>みんなで遊んだボーナス</b><span class="note">この端末に +${G.partyGot.coin}コイン・+${G.partyGot.xp}XP（みんなで${G.partyGot.n}回目）</span></span></section>`:''}${boardPanel()}${G.reward&&G.reward.wm&&G.reward.wm.cleared.length?`<section class="trwin" style="--rc:#a77bff"><span class="rva">📅</span><span><span class="label">WEEKLY MISSION</span><b>${G.reward.wm.cleared.map(esc).join('・')} 達成！</b><span class="note">週間ミッション +${G.reward.wm.coin}コイン</span></span></section>`:''}${G.reward&&G.reward.luck?`<section class="trwin" style="--rc:var(--i${G.reward.luck.ind})"><span class="rva">🍀</span><span><span class="label">LUCKY</span><b>ラッキー産業で独占！</b><span class="note">今日のラッキー産業「${IND[G.reward.luck.ind]}」で独占して +${G.reward.luck.coin}コイン</span></span></section>`:''}${seasonWin()}${G.reward&&G.reward.trb?`<section class="trwin" style="--rc:${CHARS[G.reward.trk].c}"><span class="rva">${chIc(CHARS[G.reward.trk])}</span><span><span class="label">TODAY'S RIVAL</span><b>${G.reward.trk}を撃破！</b><span class="note">今日のライバルボーナス +${G.reward.trb}コイン</span></span></section>`:''}
-    ${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
+    ${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
     ${rewardPanel()}
     ${fbPanel()}
     ${finNav()}
