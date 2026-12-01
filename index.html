@@ -7108,6 +7108,12 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .fx2-up{font-style:normal;color:#1a9a4a;animation:fx2Bob .6s ease-in-out 3}.fx2-dn{font-style:normal;color:#c0304a}@keyframes fx2Bob{50%{transform:translateY(-3px)}}
 .fx2-tap{text-align:center;font-size:9.5px;font-weight:800;opacity:.5}
 .fx2-slip.fx2-fast,.fx2-fast *{animation-duration:.01s!important;animation-delay:0s!important}
+/* 📚 まなびスキル */
+.msk-pick{display:flex;flex-direction:column;gap:6px;margin:6px 0;padding:10px;border-radius:14px;background:linear-gradient(135deg,rgb(154 122 255 / .2),rgb(255 200 58 / .1));box-shadow:inset 0 0 0 1.5px #9a7aff}.msk-pick>b{font-size:12.5px}
+.msk-pick>div{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.msk-pick button{flex:0 0 132px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px;border:0;border-radius:12px;background:var(--panel2,#1d2148);box-shadow:inset 0 0 0 1.5px var(--line);color:inherit;text-align:left;cursor:pointer}
+.msk-pick button span{font-size:20px}.msk-pick button b{font-size:12px}.msk-pick button small{font-size:9.5px;font-weight:700;opacity:.8;line-height:1.35}
+.msk-on{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;margin:6px 0;padding:7px 10px;border-radius:12px;background:rgb(154 122 255 / .16);box-shadow:inset 0 0 0 1.5px #9a7aff}.msk-on span{grid-row:1/3;font-size:22px}.msk-on b{font-size:12px}.msk-on small{font-size:10px;font-weight:700;opacity:.8}
+.msk-lock{margin:6px 0;padding:6px 10px;border-radius:10px;background:rgb(255 255 255 / .05);font-size:10.5px;font-weight:800;opacity:.75}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -13658,7 +13664,7 @@ function resolveTurn(){
   G.last=G.players.map((p,pi)=>{
     const yb = G.yomi && p.guess!=null && ymx>=2 && cnt[p.guess]===ymx ? 1 : 0;
     const mb = mirReadHit(p) ? 1 : 0;   /* 🪞 鏡読み：分身の一手を当てたら +1 */
-    const pc=pcfg(pi), base=baseFor(pc,p,G.deck,G.turn,p.pick), pb=pwBonus(pi,p,base,cnt[p.pick]), total=tacAdj(p, cnt[p.pick], bossAdj(p, base, cnt[p.pick], sdGain(pc,base,cnt[p.pick],p.pick)+pb.v+yb+mb))*(closeXOn()?pwMult(pi,pre):1) + chainBonus(p,cnt);
+    const pc=pcfg(pi), base=baseFor(pc,p,G.deck,G.turn,p.pick), pb=pwBonus(pi,p,base,cnt[p.pick]), total=mskWrap(pi,p,cnt,tacAdj(p, cnt[p.pick], bossAdj(p, base, cnt[p.pick], sdGain(pc,base,cnt[p.pick],p.pick)+pb.v+yb+mb))*(closeXOn()?pwMult(pi,pre):1) + chainBonus(p,cnt));
     p.shown=p.score; p.score+=total; if(cnt[p.pick]===1) p.uniq++; if(cnt[p.pick]===1 && hd0[pi]>=2) p.ywin=(p.ywin||0)+1;
     const alt = isHuman(p) ? (()=>{ let b=null; const chB=c=>G.chain && p.last!=null && CHAIN_NEXT[p.last]===c ? ((p._clPrev||1)+1>=3?2:1) : 0;   // チェーン分も「もしも」に入れる
       (p.hand||[]).forEach(c=>{ const k=cnt[c]+(c===p.pick?0:1), v=sdGain(pc, baseFor(pc,p,G.deck,G.turn,c), k, c)+chB(c); if(!b || v>b.v) b={c,v,k}; }); return b?{c:b.c, v:b.v, k:b.k, mine:sdGain(pc,base,cnt[p.pick],p.pick)+chB(p.pick)}:null; })() : null;   // もしもの一手：相手の出し方はそのままで、手札のどれが一番よかったか
@@ -13787,7 +13793,7 @@ function fx2Slip(prev){ if(!G||!G.last||!G.players) return; const me=myIndex(); 
   const r=G.last[me], pc=(typeof pcfg==='function'?pcfg(me):G.cfg), g=gain(pc,r.base,r.k), x2=(typeof closeXOn==='function'&&closeXOn());
   const rows=[[`${FX2_IC[r.ind]} ${IND[r.ind]}`,'ニュースの 点',r.base,'n']];
   if(r.k===1) rows.push(['👑','ひとりじめ（独占）ボーナス',g-r.base,'m']); else if(g!==r.base) rows.push([`💥 ${r.k}人`,'かぶった…',g-r.base,'h']); else rows.push([`💥 ${r.k}人`,'かぶった（ボーナスなし）',0,'h']);
-  const rest=r.total-g; if(rest) rows.push([x2?'✖️2':'✨',x2?'さいごの ターン 2倍 など':'とくべつルール',rest,'x']);
+  const mv=(G.players[me]&&G.players[me]._mskV)||0; if(mv) rows.push(['📚','まなびスキル「'+(MSK_SK.find(k=>k.k===(G.msk&&G.msk.k))||{n:''}).n+'」',mv,'m']); const rest=r.total-g-mv; if(rest) rows.push([x2?'✖️2':'✨',x2?'さいごの ターン 2倍 など':'とくべつルール',rest,'x']);
   const now=G.players.map(p=>p.score), cr=a=>a.map(v=>1+a.filter(w=>w>v).length), rB=cr(prev), rA=cr(now), flat=prev.every(v=>v===prev[0]), ra=now.map((v,i)=>[v,i]).sort((p,q)=>q[0]-p[0]).map(o=>o[1]);
   const nm=i=>{ const p=G.players[i]; return (p&&p.name)||(G.cfg.names&&G.cfg.names[i])||('P'+(i+1)); };
   const el=document.createElement('div'); el.className='fx2-slip'+(reduced()?' fx2-fast':''); el.setAttribute('role','status');
@@ -13800,6 +13806,32 @@ function fx2Slip(prev){ if(!G||!G.last||!G.players) return; const me=myIndex(); 
   el.onclick=fx2Close; document.body.appendChild(el); const fx2iv=setInterval(()=>{ if(!el.isConnected){ clearInterval(fx2iv); return; } if(!G||G.phase!=='reveal'){ clearInterval(fx2iv); fx2Close(); } },300);
   if(!reduced()){ rows.forEach((w,j)=>setTimeout(()=>{ if(el.isConnected) sfx(w[2]>0?'tick':'click'); },150+j*320)); setTimeout(()=>{ if(el.isConnected){ sfx(r.total>=5?'coin':'press'); haptic(8); } },150+rows.length*320); }
   clearTimeout(FX2_T); FX2_T=setTimeout(fx2Close, 5500+rows.length*200); }
+/* ---- 📚 まなびスキル：まなびの木の 枝ごとに カードを 3まい以上 あつめると、その枝の スキルが つかえる。
+   ふつうの オフライン対戦（引数なしの startGame・オンライン／デイリー／チャレンジ／カップ等は 対象外）で、1ターンめに 1つ えらべる。
+   人間プレイヤー（1人）だけ。小さな ボーナス（+1〜+2）で、発動すると カットイン＋決算スリップに 表示 ---- */
+const MSK_SK=[
+  {k:'money',ic:'💰',n:'利子のちから',d:'さいごの ターンに +2（ためたお金に 利子がつく）'},
+  {k:'gov',ic:'🏛️',n:'みんなのささえ',d:'ほかの人と 被った ターンは +1'},
+  {k:'mind',ic:'🧠',n:'リスク分散',d:'1回だけ、マイナスに なった ターンを 0点に'},
+  {k:'world',ic:'🌏',n:'比較優位',d:'手札で いちばん 点が 高い カードを 出したら +1'},
+  {k:'shop',ic:'🏪',n:'ニッチ戦略',d:'独占したら さらに +1'}];
+let MSK_OK=false;
+(function(){ const _sg=startGame; startGame=function(){ const plain=[...arguments].every(a=>!a) && (typeof MIR_ON==='undefined'||!MIR_ON); const r=_sg.apply(this,arguments); try{ MSK_OK=plain && G && !G.online && G.players.filter(isHuman).length===1; if(G) G.msk=null; }catch(e){ MSK_OK=false; } return r; }; })();
+function mskUnlocked(){ try{ const G2=mnbS().got; return MSK_SK.filter(K=>{ const B=MNB_BR.find(b=>b.k===K.k); return B && B.ids.filter(id=>G2[id]).length>=3; }); }catch(e){ return []; } }
+function mskPick(k){ if(!G||G.turn!==0||G.msk) return; const K=MSK_SK.find(x=>x.k===k); if(!K) return; G.msk={k, used:false}; sfx('shine'); haptic(10); try{ toast(`📚 まなびスキル「${K.n}」を そうび！`); }catch(e){} render(); }
+function mskRow(){ if(!MSK_OK||!G||G.online) return ''; const me=myIndex(); if(me<0||G.active!==me) return '';
+  if(G.msk){ const K=MSK_SK.find(x=>x.k===G.msk.k); return K?`<div class="msk-on"><span>${K.ic}</span><b>まなびスキル：${K.n}</b><small>${K.d}${G.msk.k==='mind'&&G.msk.used?'（つかった）':''}</small></div>`:''; }
+  if(G.turn!==0) return ''; const U=mskUnlocked();
+  if(!U.length) return `<div class="msk-lock">📚 まなびカードを 同じ枝で 3まい あつめると「まなびスキル」が つかえるよ</div>`;
+  return `<div class="msk-pick"><b>📚 まなびスキルを 1つ えらべるよ（任意）</b><div>${U.map(K=>`<button onclick="mskPick('${K.k}')"><span>${K.ic}</span><b>${K.n}</b><small>${K.d}</small></button>`).join('')}</div></div>`; }
+function mskWrap(pi,p,cnt,t){ p._mskV=0; if(!MSK_OK||!G||!G.msk||!isHuman(p)) return t; const k=G.msk.k, kk=cnt[p.pick]; let v=0;
+  if(k==='money' && G.turn===TURNS-1) v=2;
+  else if(k==='gov' && kk>=2) v=1;
+  else if(k==='shop' && kk===1) v=1;
+  else if(k==='world'){ try{ const pc=pcfg(pi), mine=baseFor(pc,p,G.deck,G.turn,p.pick); if(p.hand.every(c=>baseFor(pc,p,G.deck,G.turn,c)<=mine)) v=1; }catch(e){} }
+  else if(k==='mind' && !G.msk.used && t<0){ v=-t; G.msk.used=true; }
+  if(v){ p._mskV=v; const K=MSK_SK.find(x=>x.k===k); setTimeout(()=>{ try{ if(G&&G.phase==='reveal'&&!reduced()){ cutIn('スキル発動！',`${K.ic} ${K.n} ${v>0?'+'+v:v}`,'big'); sfx('shine'); haptic([20,30,20]); } }catch(e){} }, 2300); }
+  return t+v; }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19496,7 +19528,7 @@ function handDock(news){
   const nextLabel = next===null ? '' : (C.hist?`${yearOf(next)}年 ${nm(next)}`:nm(next));
   const dmin=dockMinOn(), dan=G.dkAnim; G.dkAnim=null;
   return `<div class="dock sheet${p.fut?' futmode':''}${dmin?' min':''}${dan?' dk-'+dan:''}" aria-label="手札">${dockGrab(dmin)}${dmin?dockSum(p):''}<div class="dk-info">${guideTip()}${readTip(RD)}${ordUI()}${raceBar()}
-    ${stepBar('choose')}</div>${bnRow()}${sdRow()}${ttStrip()}${declUI()}
+    ${stepBar('choose')}</div>${bnRow()}${sdRow()}${ttStrip()}${declUI()}${mskRow()}
     ${p.fut?'<span class="futbar">FUTURES · 点数は次のNEWS −1</span>':''}
     <div class="row spread"><h3>${esc(p.name)} の手札</h3><span class="note hide-sm">左上の数字が${p.fut?'先物での':'このターンの'}点数</span>${xcOn()?(x=>`<span class="xc-chip xc-dock" style="--k1:${x.sky[0]};--k2:${x.sky[1]}">${x.t} ${x.ses}</span>`)(xcAt(G.turn,TURNS)):""}</div>
     <div class="fan${deal&&!reduced()?' deal':''}">${cards}</div>${G.sel!==null&&!reduced()?`<div class="flk-tip"><i>👆</i>選んだカードを<b>上へはじいて</b>も出せるよ</div>`:''}${mirRow()}
