@@ -7054,6 +7054,24 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .mce-sug{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.mce-sug>b{font-size:13px}.mce-sug.done{font-weight:900;text-align:center;color:var(--gold)}
 .mce-sug button{display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:12px;background:rgb(255 255 255 / .06);color:inherit;text-align:left;cursor:pointer}.mce-sug button span{font-size:24px}.mce-sug button div{flex:1;display:flex;flex-direction:column}.mce-sug button b{font-size:12.5px}.mce-sug button small{font-size:10.5px;opacity:.75}.mce-sug button i{font-style:normal;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.mce-paper,.mce-rk,.mce-stamp,.mce-md{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🛃 関税シーソー */
+.kzi{display:flex;flex-direction:column;gap:10px}.kzi>*{flex:none}
+.kzi-lead{margin:0;font-size:12.5px;line-height:1.65;font-weight:700}.kzi-lead b{color:var(--gold)}
+.kzi .ttl b{font:900 26px "Courier New",monospace;color:var(--gold)}
+.kzi-sea{display:grid;grid-template-columns:72px 1fr 72px;align-items:stretch;gap:4px;height:128px;padding:8px;border-radius:16px;background:linear-gradient(180deg,#4ac0e8,#2a8ac8)}
+.kzi-land{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;background:radial-gradient(ellipse at 50% 40%,#bfe8a0,#7ac85a);box-shadow:inset 0 0 0 2px rgb(255 255 255 / .35);text-align:center}.kzi-land span{font-size:26px}.kzi-land small{font-size:9.5px;font-weight:900;color:#1a3a1a}
+.kzi-land .farm{font-size:10px;letter-spacing:-2px;max-width:66px;line-height:1.1}.kzi-angry{position:absolute;top:3px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:1px 6px;border-radius:99px;background:#ff5a5a;color:#fff;font-size:9px;animation:rcyShake .5s infinite alternate}
+.kzi-lanes{display:flex;flex-direction:column;justify-content:space-around;overflow:hidden;position:relative}
+.kzi-lanes>div{position:relative;height:40px}.kzi-lanes i{position:absolute;top:8px;font-style:normal;font-size:15px;white-space:nowrap}
+.kzi-lanes .in i{animation:kziIn 2.8s var(--d) linear infinite}.kzi-lanes .out i{animation:kziOut 3.2s var(--d) linear infinite}.kzi-lanes .out.hit i{filter:grayscale(.5)}
+@keyframes kziIn{from{left:100%}to{left:-40px}}@keyframes kziOut{from{left:-40px}to{left:100%}}
+.kzi-lanes em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000}
+.kzi-sl{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.kzi-sl input{width:100%;height:28px;accent-color:#ffc83a}.kzi-sl .lb{display:flex;justify-content:space-between;font-size:10px;font-weight:800;opacity:.75}
+.kzi-met{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.kzi-met>div{display:grid;grid-template-columns:22px 1fr 70px 44px;align-items:center;gap:6px;font-size:11.5px;font-weight:800}.kzi-met span{font-size:16px}
+.kzi-met i{height:12px;border-radius:99px;background:rgb(255 255 255 / .08);overflow:hidden}.kzi-met em{display:block;height:100%;border-radius:99px;transition:width .3s}.kzi-met u{text-decoration:none;text-align:right;font:900 12.5px "Courier New",monospace}
+.kzi-see{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kzi-see>div{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:14px;font-size:11.5px;font-weight:800;line-height:1.45}.kzi-see b{font-size:13px}.kzi-see .kzi-up{background:rgb(124 242 154 / .12);box-shadow:inset 0 0 0 1.5px #3ac87a}.kzi-see .kzi-dn{background:rgb(255 106 106 / .12);box-shadow:inset 0 0 0 1.5px #ff6a6a}
+.kzi-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.kzi-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.kzi-why i{font-style:normal;font-size:18px}.kzi-why span b{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.kzi-lanes i{animation:none;position:static;display:inline-block}.kzi-angry{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -12953,6 +12971,50 @@ AST.push({n:'3つのびん',ic:'🫙',c:'#4aa8a8',a:'#eaffff',h:180,f:()=>jarOpe
 try{ SMAP_G[2].shops.push('3つのびん'); }catch(e){}
 try{ const C={id:'jar',ic:'🫙',n:'つかう・ためる・ゆずる',d:'おこづかいを 3つのびんに分けると、何にどれだけ使うかを先に決められる。ためるは毎月少しずつ、ゆずるは だれかを ささえる使い道',shop:'3つのびん',fn:'jarFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 try{ const B=MNB_BR.find(b=>b.k==='money'); if(B&&!B.ids.includes('jar')) B.ids.push('jar'); }catch(e){}
+/* ---- 🚢 関税シーソー：外国の みかん（1kg 100円）に かける 関税を スライダーで 0〜100%。
+   ねだん P=100×(1+t)、買う量 300−P、国内の農家が 作る量 P−50、輸入＝買う量−国内（0以上）、関税収入＝輸入×100×t。
+   関税が 30%を こえると 相手の国が「やり返し」（日本の車に 関税）→ 車の 輸出が へる。日本は お米などに 高い関税／WTO（1995年〜）は 実際の話。数字は ゲーム用 ---- */
+let KZIX=null;
+function kziS(){ const P=S.prof; if(!P.kzi) P.kzi={day:0,n:0}; return P.kzi; }
+function kziCalc(t){ const P=100*(1+t/100), D=Math.max(0,300-P), Qs=Math.max(0,Math.min(D,P-50)), M=Math.max(0,D-Qs), rev=M*100*t/100, ret=t>30, car=ret?Math.max(40,100-(t-30)*1.2):100;
+  return {t,P,D,Qs,M,rev,farm:Qs*P,ret,car}; }
+function kziOpen(){ KZIX={ph:'intro',t:0,tried:{zero:1},daily:true}; openSheet('kzi'); sfx('open'); }
+function kziSet(v){ const X=KZIX; X.t=+v; const c=kziCalc(X.t); if(X.t===0) X.tried.zero=1; if(X.t>=20&&X.t<=30) X.tried.mid=1; if(X.t>=60) X.tried.high=1;
+  const q=id=>document.getElementById(id); if(q('kziScene')) q('kziScene').innerHTML=kziScene(c); if(q('kziMet')) q('kziMet').innerHTML=kziMet(c); if(q('kziTv')) q('kziTv').textContent=X.t;
+  const n=Object.keys(X.tried).length, b=q('kziGo'); if(b){ b.disabled=n<3; b.textContent=n<3?`0%・20〜30%・60%以上 を ためしてね（${n}/3）`:'📜 わかったこと ›'; } if(X.t%10===0) sfx('click'); }
+function kziScene(c){ const ships=Math.round(c.M/30), cars=Math.round(c.car/25);
+  return `<div class="kzi-sea"><div class="kzi-land jp"><span>🗾</span><small>日本</small><div class="farm">${'🍊'.repeat(Math.max(1,Math.round(c.Qs/25)))}</div></div>
+    <div class="kzi-lanes"><div class="in">${Array.from({length:ships},(_,i)=>`<i style="--d:${i*.35}s">🚢🍊</i>`).join('')||'<em>輸入 ストップ…</em>'}</div><div class="out${c.ret?' hit':''}">${Array.from({length:cars},(_,i)=>`<i style="--d:${i*.4}s">🚗🚢</i>`).join('')}</div></div>
+    <div class="kzi-land fr"><span>🌍</span><small>みかんの国</small>${c.ret?'<b class="kzi-angry">😠 やり返し！</b>':''}</div></div>`; }
+function kziMet(c){ const rows=[['🍊','みかん 1kgの ねだん',Math.round(c.P)+'円',c.P/200,'#ff9a5a'],['👨‍🌾','国内の みかん農家の 売上',Math.round(c.farm/100)+'',c.farm/22500,'#3ac87a'],['🚢','輸入する みかん',Math.round(c.M)+'',c.M/150,'#4fa8ff'],['🏛️','国に 入る 関税',Math.round(c.rev/100)+'',c.rev/4000,'#c8a0ff'],['🚗','日本の 車の 輸出',Math.round(c.car)+'%',c.car/100,c.car<100?'#ff6a6a':'#8ac8ff']];
+  return rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b><i><em style="width:${Math.max(0,Math.min(1,r[3]))*100}%;background:${r[4]}"></em></i><u>${r[2]}</u></div>`).join(''); }
+function kziFin(){ const X=KZIX, V=kziS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('🚢 関税の しくみ 発見！ 🪙+10'),400); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function kziBody(){ const X=KZIX||(KZIX={ph:'intro',t:0,tried:{zero:1},daily:true}), V=kziS();
+  const hd=`<span class="label">🚢 TARIFF · 関税シーソー</span>`;
+  if(X.ph==='intro') return `<div class="kzi">${hd}<h3 class="ttl">関税シーソー</h3><div>${kziScene(kziCalc(0))}</div>
+    <p class="kzi-lead">外国の みかんは 1kg <b>100円</b>と 安い。国内の みかん農家は「外国の みかんに 負けちゃう…」。そこで 国は 輸入品に <b>関税</b>（入ってくる 品物に かける 税金）を かけることが できる。あなたが きめてみよう！</p>
+    <button class="btn gold big" style="width:100%" onclick="KZIX.ph='play';sfx('select');renderSheet()">🎚️ 関税を きめる</button>
+    <p class="note">数字は ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`;
+  if(X.ph==='play'){ const c=kziCalc(X.t), n=Object.keys(X.tried).length;
+    return `<div class="kzi">${hd}<h3 class="ttl">みかんの 関税 <b id="kziTv">${X.t}</b>%</h3>
+    <div id="kziScene">${kziScene(c)}</div>
+    <div class="kzi-sl"><input type="range" min="0" max="100" step="5" value="${X.t}" oninput="kziSet(this.value)" aria-label="関税の割合"><div class="lb"><span>0%（なし）</span><span>⚠️30%〜 やり返し</span><span>100%</span></div></div>
+    <div class="kzi-met" id="kziMet">${kziMet(c)}</div>
+    <button class="btn gold big" id="kziGo" style="width:100%" onclick="kziFin()" ${n<3?'disabled':''}>${n<3?`0%・20〜30%・60%以上 を ためしてね（${n}/3）`:'📜 わかったこと ›'}</button></div>`; }
+  return `<div class="kzi">${hd}<h3 class="ttl">関税の シーソー</h3>
+    <div class="kzi-see"><div class="kzi-up"><b>関税を 上げると</b><span>😊 国内の 農家は 売りやすい</span><span>😊 国に 関税が 入る</span></div><div class="kzi-dn"><b>でも…</b><span>😟 みかんが 高くなる（買う人が こまる）</span><span>😟 相手の国が やり返すと、ほかの 産業（車）が こまる</span></div></div>
+    <div class="kzi-why"><div><i>🛃</i><span><b>関税</b>は 外国から 入ってくる 品物に かける 税金。国内の 産業を まもる（<b>保護貿易</b>）ために 使われる</span></div>
+      <div><i>🌾</i><span>日本は お米などに 高い 関税を かけて、国内の 農家を まもってきた</span></div>
+      <div><i>🤝</i><span>関税の かけあいで 貿易が へらないよう、国どうしの ルールを 話しあう <b>WTO（世界貿易機関）</b>が 1995年に できたよ</span></div></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> 関税は シーソーみたい。だれかを まもると、べつの だれかが こまることが ある。「<span class="fk-em">どちらを どれくらい だいじにするか</span>」を 国どうしで 話しあっているんだね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="KZIX={ph:'play',t:0,tried:{zero:1},daily:false};sfx('deal');renderSheet()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">数字は ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'関税シーソー',ic:'🛃',c:'#2a7aa8',a:'#e8f6ff',h:204,f:()=>kziOpen(),b:()=>kziS().day===todayKey()?0:'!'});
+try{ SMAP_G[1].shops.push('関税シーソー'); }catch(e){}
+try{ const C={id:'tariff',ic:'🛃',n:'関税と保護貿易',d:'関税は輸入品にかける税金。国内の産業をまもれるが、ねだんが上がり、相手の国がやり返すと ほかの産業がこまる。WTOで ルールを話しあう',shop:'関税シーソー',fn:'kziFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+try{ const B=MNB_BR.find(b=>b.k==='world'); if(B&&!B.ids.includes('tariff')) B.ids.push('tariff'); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -14261,6 +14323,7 @@ function renderSheet(){
   else if(k==='skl') body=sklBody();
   else if(k==='nws') body=nwsBody();
   else if(k==='jar') body=jarBody();
+  else if(k==='kzi') body=kziBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
