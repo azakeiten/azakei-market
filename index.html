@@ -7114,6 +7114,14 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .msk-pick button span{font-size:20px}.msk-pick button b{font-size:12px}.msk-pick button small{font-size:9.5px;font-weight:700;opacity:.8;line-height:1.35}
 .msk-on{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;margin:6px 0;padding:7px 10px;border-radius:12px;background:rgb(154 122 255 / .16);box-shadow:inset 0 0 0 1.5px #9a7aff}.msk-on span{grid-row:1/3;font-size:22px}.msk-on b{font-size:12px}.msk-on small{font-size:10px;font-weight:700;opacity:.8}
 .msk-lock{margin:6px 0;padding:6px 10px;border-radius:10px;background:rgb(255 255 255 / .05);font-size:10.5px;font-weight:800;opacity:.75}
+/* 📚 まなびスキル 2.0 */
+.msk-lv1,.msk-lv2{font-style:normal;font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:99px;vertical-align:1px}.msk-lv1{background:rgb(255 255 255 / .15)}.msk-lv2{background:linear-gradient(90deg,#ffc83a,#ff8ac0);color:#2a1a0a}
+.msk-badge{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);z-index:55;display:flex;align-items:center;gap:4px;padding:5px 10px 5px 6px;border:0;border-radius:99px;background:linear-gradient(135deg,#3a2a6a,#5a3aa8);box-shadow:0 0 0 2px #9a7aff,0 6px 14px rgb(0 0 0 / .4);color:#fff;font-size:11px;font-weight:900;cursor:pointer;animation:jolPop .4s both}
+.msk-badge.lv2{box-shadow:0 0 0 2px #ffc83a,0 0 14px rgb(255 200 58 / .5),0 6px 14px rgb(0 0 0 / .4)}.msk-badge span{font-size:16px}.msk-badge i{font-style:normal;font-size:9px;padding:0 5px;border-radius:99px;background:#ffc83a;color:#2a1a0a}
+.msk-badge em{font-style:normal;display:grid;place-items:center;min-width:18px;height:18px;border-radius:50%;background:#fff;color:#5a3aa8;font:900 11px "Courier New",monospace}.msk-badge.hit{animation:mskHit .6s both}@keyframes mskHit{30%{transform:scale(1.25);filter:brightness(1.4)}}
+.msk-fin{display:flex;gap:10px;align-items:center;margin:8px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,rgb(154 122 255 / .22),var(--panel2,#1d2148));box-shadow:inset 0 0 0 1.5px #9a7aff}.msk-fin>span{font-size:30px}.msk-fin>div{display:flex;flex-direction:column;gap:2px}.msk-fin b{font-size:13px}.msk-fin small{font-size:11.5px;font-weight:700;opacity:.9}.msk-fin small b{color:var(--gold);font-size:12px}
+.msk-cert{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.msk-cert>b{font-size:13px}.msk-cert>div{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgb(255 255 255 / .05)}.msk-cert>div.off{opacity:.6}.msk-cert span{font-size:22px}.msk-cert div div{display:flex;flex-direction:column}.msk-cert div b{font-size:12px}.msk-cert small{font-size:10.5px;font-weight:700;opacity:.85}
+@media (prefers-reduced-motion:reduce){.msk-badge,.msk-badge.hit{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -11237,7 +11245,7 @@ function mnbCert(G,n){ const nm=(typeof NET!=='undefined'&&NET.name)||'あなた
       ${n?`<i class="mce-stamp">AZAKEI<br>まなび</i>`:''}
     </div></div>
     <div class="mce-meds">${br.map((o,i)=>`<div class="mce-md ${o.m}" style="--c:${o.B.col};--d:${.4+i*.12}s"><span class="disc">${o.m==='mce-n'?'🔒':o.B.ic}</span><b>${o.B.n}</b><small>${o.got}/${o.B.ids.length}</small></div>`).join('')}</div>
-    <p class="note" style="text-align:center">メダル：🥇ぜんぶ　🥈半分いじょう　🥉1まいいじょう</p>
+    <p class="note" style="text-align:center">メダル：🥇ぜんぶ　🥈半分いじょう　🥉1まいいじょう</p>${mskCertList()}
     ${sug.length?`<div class="mce-sug"><b>🚶 つぎに 行くと いい お店</b>${sug.map(c=>`<button onclick="mnbGo('${c.shop}')"><span>${c.ic}</span><div><b>${c.shop}</b><small>「${c.n}」が 手に入るかも</small></div><i>›</i></button>`).join('')}</div>`:'<div class="mce-sug done">🎉 ぜんぶの カードを あつめたよ！ おめでとう！</div>'}</div>`; }
 function mnbHook(C){ const o=window[C.fn]; if(typeof o!=='function') return;
   window[C.fn]=function(){ const pre=C.lv?((mysS().lv)||0):0; const r=o.apply(this,arguments); try{ if(C.lv ? ((mysS().lv||0)>pre) : (!C.c || C.c())) mnbGet(C.id); }catch(e){} return r; }; }
@@ -13818,20 +13826,35 @@ const MSK_SK=[
 let MSK_OK=false;
 (function(){ const _sg=startGame; startGame=function(){ const plain=[...arguments].every(a=>!a) && (typeof MIR_ON==='undefined'||!MIR_ON); const r=_sg.apply(this,arguments); try{ MSK_OK=plain && G && !G.online && G.players.filter(isHuman).length===1; if(G) G.msk=null; }catch(e){ MSK_OK=false; } return r; }; })();
 function mskUnlocked(){ try{ const G2=mnbS().got; return MSK_SK.filter(K=>{ const B=MNB_BR.find(b=>b.k===K.k); return B && B.ids.filter(id=>G2[id]).length>=3; }); }catch(e){ return []; } }
-function mskPick(k){ if(!G||G.turn!==0||G.msk) return; const K=MSK_SK.find(x=>x.k===k); if(!K) return; G.msk={k, used:false}; sfx('shine'); haptic(10); try{ toast(`📚 まなびスキル「${K.n}」を そうび！`); }catch(e){} render(); }
+function mskPick(k){ if(!G||G.turn!==0||G.msk) return; const K=MSK_SK.find(x=>x.k===k); if(!K) return; G.msk={k, used:false, lv:mskLv(k), n:0, sum:0}; sfx('shine'); mskBadge(); haptic(10); try{ toast(`📚 まなびスキル「${K.n}」を そうび！`); }catch(e){} render(); }
 function mskRow(){ if(!MSK_OK||!G||G.online) return ''; const me=myIndex(); if(me<0||G.active!==me) return '';
-  if(G.msk){ const K=MSK_SK.find(x=>x.k===G.msk.k); return K?`<div class="msk-on"><span>${K.ic}</span><b>まなびスキル：${K.n}</b><small>${K.d}${G.msk.k==='mind'&&G.msk.used?'（つかった）':''}</small></div>`:''; }
+  if(G.msk){ const K=MSK_SK.find(x=>x.k===G.msk.k); return K?`<div class="msk-on"><span>${K.ic}</span><b>まなびスキル：${K.n} ${G.msk.lv>1?'<em class="msk-lv2">Lv.2 MASTER</em>':'<em class="msk-lv1">Lv.1</em>'}</b><small>${mskDesc(K,G.msk.lv)}${G.msk.k==='mind'&&G.msk.used?'（つかいきった）':''}</small></div>`:''; }
   if(G.turn!==0) return ''; const U=mskUnlocked();
   if(!U.length) return `<div class="msk-lock">📚 まなびカードを 同じ枝で 3まい あつめると「まなびスキル」が つかえるよ</div>`;
-  return `<div class="msk-pick"><b>📚 まなびスキルを 1つ えらべるよ（任意）</b><div>${U.map(K=>`<button onclick="mskPick('${K.k}')"><span>${K.ic}</span><b>${K.n}</b><small>${K.d}</small></button>`).join('')}</div></div>`; }
+  return `<div class="msk-pick"><b>📚 まなびスキルを 1つ えらべるよ（任意）</b><div>${U.map(K=>`<button onclick="mskPick('${K.k}')"><span>${K.ic}</span><b>${K.n} ${mskLv(K.k)>1?'<em class="msk-lv2">Lv.2</em>':''}</b><small>${mskDesc(K,mskLv(K.k))}</small></button>`).join('')}</div></div>`; }
 function mskWrap(pi,p,cnt,t){ p._mskV=0; if(!MSK_OK||!G||!G.msk||!isHuman(p)) return t; const k=G.msk.k, kk=cnt[p.pick]; let v=0;
-  if(k==='money' && G.turn===TURNS-1) v=2;
-  else if(k==='gov' && kk>=2) v=1;
-  else if(k==='shop' && kk===1) v=1;
-  else if(k==='world'){ try{ const pc=pcfg(pi), mine=baseFor(pc,p,G.deck,G.turn,p.pick); if(p.hand.every(c=>baseFor(pc,p,G.deck,G.turn,c)<=mine)) v=1; }catch(e){} }
-  else if(k==='mind' && !G.msk.used && t<0){ v=-t; G.msk.used=true; }
+  const L=G.msk.lv||1, plus=L-1;
+  if(k==='money' && G.turn===TURNS-1) v=2+plus;
+  else if(k==='gov' && kk>=2) v=1+plus;
+  else if(k==='shop' && kk===1) v=1+plus;
+  else if(k==='world'){ try{ const pc=pcfg(pi), mine=baseFor(pc,p,G.deck,G.turn,p.pick); if(p.hand.every(c=>baseFor(pc,p,G.deck,G.turn,c)<=mine)) v=1+plus; }catch(e){} }
+  else if(k==='mind' && (G.msk.uses||0)<L && t<0){ v=-t; G.msk.uses=(G.msk.uses||0)+1; G.msk.used=G.msk.uses>=L; }
+  if(v){ G.msk.n=(G.msk.n||0)+1; G.msk.sum=(G.msk.sum||0)+v; }
   if(v){ p._mskV=v; const K=MSK_SK.find(x=>x.k===k); setTimeout(()=>{ try{ if(G&&G.phase==='reveal'&&!reduced()){ cutIn('スキル発動！',`${K.ic} ${K.n} ${v>0?'+'+v:v}`,'big'); sfx('shine'); haptic([20,30,20]); } }catch(e){} }, 2300); }
   return t+v; }
+/* ---- 📚 まなびスキル 2.0：枝の カードを ぜんぶ あつめると Lv.2 MASTER（効果+1／リスク分散は2回）。
+   対戦中は 画面左下に スキルバッジ（めくり中も 見える）。結果画面に 発動回数と 合計点。修了証タブに 5つの スキルの 一覧と あと何まいで 解放か ---- */
+function mskLv(k){ try{ const G2=mnbS().got, B=MNB_BR.find(b=>b.k===k); if(!B) return 0; const n=B.ids.filter(id=>G2[id]).length; return n>=B.ids.length?2:n>=3?1:0; }catch(e){ return 0; } }
+function mskDesc(K,lv){ const p=(lv||1)>1; return K.k==='money'?`さいごの ターンに +${p?3:2}`:K.k==='gov'?`ほかの人と 被った ターンは +${p?2:1}`:K.k==='mind'?`${p?'2回':'1回'}だけ、マイナスに なった ターンを 0点に`:K.k==='world'?`手札で いちばん 点が 高い カードを 出したら +${p?2:1}`:`独占したら さらに +${p?2:1}`; }
+function mskBadge(){ document.querySelectorAll('.msk-badge').forEach(e=>e.remove()); if(!G||!G.msk) return; const K=MSK_SK.find(x=>x.k===G.msk.k); if(!K) return;
+  const b=document.createElement('button'); b.className='msk-badge'+(G.msk.lv>1?' lv2':''); b.innerHTML=`<span>${K.ic}</span><b>${K.n}</b>${G.msk.lv>1?'<i>Lv.2</i>':''}<em id="mskBn">${G.msk.n||0}</em>`; b.title=mskDesc(K,G.msk.lv);
+  b.onclick=()=>{ try{ toast(`📚 ${K.n}：${mskDesc(K,G.msk.lv)}（発動 ${G.msk.n||0}回）`); }catch(e){} }; document.body.appendChild(b);
+  const iv=setInterval(()=>{ if(!b.isConnected){ clearInterval(iv); return; } if(!G||!G.msk||G.phase==='final'){ clearInterval(iv); b.remove(); return; } const n=document.getElementById('mskBn'); if(n&&+n.textContent!==(G.msk.n||0)){ n.textContent=G.msk.n||0; b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); } },400); }
+function mskFinPanel(){ if(!G||!G.msk) return ''; const K=MSK_SK.find(x=>x.k===G.msk.k); if(!K) return '';
+  return `<section class="msk-fin"><span>${K.ic}</span><div><b>📚 まなびスキル「${K.n}」${G.msk.lv>1?' Lv.2':''}</b><small>${G.msk.n?`この試合で ${G.msk.n}回 発動！ 合計 <b>${G.msk.sum>0?'+':''}${G.msk.sum}点</b>`:'この試合では 発動しなかった… つぎは どの スキルに しようかな？'}</small></div></section>`; }
+function mskCertList(){ const G2=mnbS().got;
+  return `<div class="msk-cert"><b>📚 まなびスキル（対戦で 1つ そうびできる）</b>${MSK_SK.map(K=>{ const B=MNB_BR.find(b=>b.k===K.k), n=B?B.ids.filter(id=>G2[id]).length:0, tot=B?B.ids.length:0, lv=mskLv(K.k);
+    return `<div class="${lv?'on':'off'}"><span>${lv?K.ic:'🔒'}</span><div><b>${K.n} ${lv>1?'<em class="msk-lv2">Lv.2 MASTER</em>':lv?'<em class="msk-lv1">Lv.1</em>':''}</b><small>${lv?mskDesc(K,lv):`${B?B.ic+' '+B.n:''}の カードを あと ${Math.max(0,3-n)}まいで 解放`}${lv===1?`　・Lv.2まで あと ${tot-n}まい`:''}</small></div></div>`; }).join('')}</div>`; }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19614,7 +19637,7 @@ function finalView(){
       ${G.kmT?`<button class="dgx-open km-open" onclick="kmOpenLast()"><i>📖</i><span><b>この試合が4コマまんがに！</b><small>ミオの4コマ 第${(S.prof.km||[]).slice(-1)[0]?.no||''}話を読む</small></span></button>`:''}
       <div class="row" style="justify-content:center"><button class="btn big pb-btn" onclick="photoShoot()">📸 記念撮影</button>${myIndex()>=0?'<button class="btn cyan big" onclick="openResultCard()">画像カード</button><button class="btn big" onclick="shareResult()">テキストでシェア</button>':''}${G.online&&!G.host?'<span class="note">ホストの操作を待っています</span><button class="btn big" onclick="leaveRoom()">退出</button>':`<button class="btn gold big pulse" onclick="restartGame()">もう一戦！</button><button class="btn big" onclick="quit()">${G.online?'ロビーへ':'タイトルへ'}</button>`}</div></section>
     ${prdNote()}${pcNewPanel()}${mcStripPanel()}${endTalk()}${mioFinal()}${autoDiffNote()}${bondUpPanel()}${cgUpPanel()}${mailFinPanel()}${townFinPanel()}${recBrokePanel()}${goalPanel()}${labWinPanel()}${G.partyGot?`<section class="trwin" style="--rc:#ff9ad9"><span class="rva">🎉</span><span><span class="label">PARTY</span><b>みんなで遊んだボーナス</b><span class="note">この端末に +${G.partyGot.coin}コイン・+${G.partyGot.xp}XP（みんなで${G.partyGot.n}回目）</span></span></section>`:''}${boardPanel()}${G.reward&&G.reward.wm&&G.reward.wm.cleared.length?`<section class="trwin" style="--rc:#a77bff"><span class="rva">📅</span><span><span class="label">WEEKLY MISSION</span><b>${G.reward.wm.cleared.map(esc).join('・')} 達成！</b><span class="note">週間ミッション +${G.reward.wm.coin}コイン</span></span></section>`:''}${G.reward&&G.reward.luck?`<section class="trwin" style="--rc:var(--i${G.reward.luck.ind})"><span class="rva">🍀</span><span><span class="label">LUCKY</span><b>ラッキー産業で独占！</b><span class="note">今日のラッキー産業「${IND[G.reward.luck.ind]}」で独占して +${G.reward.luck.coin}コイン</span></span></section>`:''}${seasonWin()}${G.reward&&G.reward.trb?`<section class="trwin" style="--rc:${CHARS[G.reward.trk].c}"><span class="rva">${chIc(CHARS[G.reward.trk])}</span><span><span class="label">TODAY'S RIVAL</span><b>${G.reward.trk}を撃破！</b><span class="note">今日のライバルボーナス +${G.reward.trb}コイン</span></span></section>`:''}
-    ${chalPanel()}${ordPanel()}
+    ${mskFinPanel()}${chalPanel()}${ordPanel()}
     ${rewardPanel()}
     ${fbPanel()}
     ${finNav()}
