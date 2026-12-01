@@ -7143,6 +7143,22 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .ewd-c{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:12px;background:rgb(255 255 255 / .06);color:inherit;text-align:left;cursor:pointer;animation:sgIn .35s var(--d) both}
 .ewd-c>span{font-size:26px}.ewd-c div{display:flex;flex-direction:column;gap:1px}.ewd-c em{font-style:normal;font-size:11px;font-weight:900;color:#8ac8ff}.ewd-c b{font-size:13px}.ewd-c b i{font-style:normal;font-size:9.5px;opacity:.7}.ewd-c small{font-size:10.5px;font-weight:700;line-height:1.5;opacity:.85}.ewd-c u{text-decoration:none;color:var(--gold);font-weight:900}
 .ewd-n{font-size:10px;opacity:.6;text-align:center}
+/* 🚶 お客さんの 流れ（レーンの 足元の 上の 帯） */
+.kyk-ov{position:relative;height:38px;flex:none;overflow:hidden;pointer-events:none;border-top:1px dashed rgb(255 255 255 / .12);animation:kykGrow .35s ease-out both}
+@keyframes kykGrow{from{height:0}}
+.kyk-ov i{position:absolute;left:var(--x);top:3px;font-style:normal;font-size:14px;line-height:1;opacity:0;transform:translateX(-50%);filter:drop-shadow(0 1px 1px rgb(0 0 0 / .5));animation:kykIn 1.2s var(--d) cubic-bezier(.25,.8,.35,1) forwards}
+@keyframes kykIn{0%{opacity:0;left:-12%}20%{opacity:1}40%{transform:translateX(-50%) translateY(-2px)}60%{transform:translateX(-50%)}80%{transform:translateX(-50%) translateY(-2px)}100%{opacity:1;left:var(--x);transform:translateX(-50%)}}
+.kyk-pass i{animation:kykPass 2.6s var(--d) linear forwards}
+@keyframes kykPass{0%{opacity:0;left:-12%}15%,80%{opacity:.75}100%{opacity:0;left:112%}}
+.kyk-out i{animation:kykOut 1.8s var(--d) ease-in forwards}
+@keyframes kykOut{0%{opacity:0;left:var(--x)}20%{opacity:1;left:var(--x)}100%{opacity:0;left:115%}}
+.kyk-note{margin:6px 2px 0;font-size:10.5px;font-weight:700;line-height:1.5;opacity:.8;text-align:center;animation:kykCap .4s 1.4s both}.kyk-note b{color:var(--gold-t)}
+.kyk-ov s{position:absolute;left:var(--x);top:2px;height:16px;border-left:2px dashed rgb(255 255 255 / .4)}
+.kyk-cap{position:absolute;left:2px;right:2px;bottom:2px;padding:1px 3px;border-radius:99px;background:rgb(0 0 0 / .45);font-size:9px;font-weight:900;line-height:1.35;text-align:center;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:kykCap .4s 1.1s both}
+.kyk-mono .kyk-cap{background:linear-gradient(90deg,#c88a00,#ffc83a);color:#2a1a0a}.kyk-split .kyk-cap{background:rgb(225 80 90 / .85)}.kyk-out .kyk-cap,.kyk-pass .kyk-cap{background:rgb(60 70 140 / .8)}
+@keyframes kykCap{from{opacity:0;transform:translateY(4px)}}
+.kyk-done i,.kyk-done .kyk-cap,.kyk-done{animation:none!important}.kyk-done i{opacity:1;left:var(--x)}.kyk-done.kyk-pass i,.kyk-done.kyk-out i{opacity:0}
+@media (prefers-reduced-motion:reduce){.kyk-ov,.kyk-ov i,.kyk-cap{animation:none!important}.kyk-ov i{opacity:1}.kyk-pass i,.kyk-out i{opacity:0}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -13919,6 +13935,24 @@ function ewdPanel(){ try{ const me=myIndex(); if(me<0||!G) return ''; const p=G.
   return `<section class="ewd"><b>📚 この試合の 経済ことば</b>${pick.map((o,i)=>{ const C=MNB.find(c=>c.id===o.id); if(!C) return ''; const ci=MNB.indexOf(C), got=!!Gt[o.id];
     return `<button class="ewd-c" style="--d:${i*.12}s" onclick="ewdGo(${ci})"><span>${C.ic}</span><div><em>${o.t}</em><b>${C.n}${got?'':' <i>🔒まだ</i>'}</b><small>${o.d}</small></div><u>›</u></button>`; }).join('')}<small class="ewd-n">タップで まなびカードへ${pick.some(o=>!Gt[o.id])?'（🔒は お店で 手に入るよ）':''}</small></section>`; }catch(e){ return ''; } }
 function ewdGo(ci){ try{ mnbOpen(); MNX.sel=ci; renderSheet(); }catch(e){} }
+/* ---- 🚶 お客さんの 流れ：OPEN！ の 市場ボードで、NEWSの 点数を「お客さんの 数」として 見せる（見た目だけ）。
+   プラスの 産業には お客さんが 上から やってきて、独占なら 1つの お店に ぜんぶ、被りなら お店の 数で 分けあう。
+   お店が ない 産業では お客さんが 通りすぎ、マイナスの 産業では お客さんが はなれていく。reduced() のときは 説明の ひとことだけ ---- */
+const KYK_P=['🧒','👩','👴','🧑','👧','👨','👵','🧑‍🦱'];
+function kykFx(){ if(!G||G.phase!=='reveal') return; let row; try{ row=G.cfg.table[G.deck[G.turn]]; }catch(e){ return; } if(!row) return; const fast=reduced();
+  IND.forEach((_,c)=>{ const L=document.getElementById('lane'+c); if(!L||L.querySelector('.kyk-ov')) return; const k=G.cnt[c]||0; let v=+row[c]||0;
+    if(k===1){ const oi=G.players.findIndex(q=>q.pick===c); if(oi>=0 && G.last[oi]) v=+G.last[oi].total||0; }   // 独占は ボーナスこみの 点数＝来た お客さん
+    const n=Math.min(6,Math.max(1,Math.abs(v)));
+    const mode=v<=0?'out':k===0?'pass':k===1?'mono':'split';
+    const cap=mode==='out'?(v<0?'はなれていく':'来ない'):mode==='pass'?'通りすぎ…':mode==='mono'?'ひとりじめ':`${k}店で わける`;
+    const tip=mode==='out'?(v<0?'この NEWSで お客さんが はなれていった（マイナス）':'この NEWSでは お客さんが 来なかった'):mode==='pass'?'お客さんは 来たのに、お店が 1つも なかった！':mode==='mono'?'ライバルが いないので、お客さんを ひとりじめ（独占）':'お店が 多いと、お客さんを 分けあう（競争）';
+    const ov=document.createElement('div'); ov.className='kyk-ov kyk-'+mode; ov.title=tip; ov.setAttribute('aria-label',tip);
+    let ppl=''; if(v!==0) for(let j=0;j<n;j++){ let x;
+      if(mode==='split'){ const col=j%k, row=Math.floor(j/k), per=Math.ceil(n/k); x=(col/k*100)+((row+.5)/per)*(100/k); } else x=n===1?50:(14+j*(72/(n-1)));
+      ppl+=`<i style="--x:${x.toFixed(1)}%;--d:${(j*.14+c*.04).toFixed(2)}s">${KYK_P[(j+c*3)%KYK_P.length]}</i>`; }
+    ov.innerHTML=`${ppl}${mode==='split'?Array.from({length:k-1},(_,q)=>`<s style="--x:${((q+1)/k*100).toFixed(1)}%"></s>`).join(''):''}<b class="kyk-cap">${cap}</b>`;
+    const lf=L.querySelector('.lf'); if(lf) L.insertBefore(ov,lf); else L.appendChild(ov); if(fast) ov.classList.add('kyk-done'); });
+  const bd=document.querySelector('.board'); if(bd && G.turn<2 && !document.querySelector('.kyk-note')){ const n=document.createElement('p'); n.className='kyk-note'; n.innerHTML='🚶 お客さん ＝ 点数の もと。<b>独占</b>なら ひとりじめ、<b>被る</b>と お店の 数で わけあう。お店が ないと 通りすぎちゃう'; bd.after(n); } }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -13938,6 +13972,7 @@ function revealFx(){
   if(anyHit) setTimeout(()=>{ sfx('buzz'); haptic(40); },380);
   if(anyMono) setTimeout(()=>sfx('coin'),520);
   rivalFx(prev); pwFx(); yomiFx(); try{ labLive(); }catch(e){} try{ mirLive(); }catch(e){} try{ raceGo(prev); }catch(e){}
+  try{ setTimeout(kykFx, 350); }catch(e){}
   cpuChatter(); speakLive(); try{ sigFx(); }catch(e){}
   setTimeout(()=>{ try{ if(G&&G.phase==='reveal') fx2Slip(prev); }catch(e){} }, reduced()?0:1600);
   const me=myIndex(), r=me>=0?G.last[me]:null;     // 自分の見せ場はカットインで
