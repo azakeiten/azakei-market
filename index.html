@@ -7092,6 +7092,22 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .snz-cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.snz-cmp>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;background:var(--panel2);text-align:center;animation:fxrPop .4s both}.snz-cmp>div.off{opacity:.5}.snz-cmp span{font-size:11px;font-weight:900}.snz-cmp b{font:900 13px "Courier New",monospace;color:var(--gold)}.snz-cmp small{font-size:15px;font-weight:900;color:#7cf29a}
 .snz-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.snz-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.6}.snz-why i{font-style:normal;font-size:18px}.snz-why span b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.snz *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🧾 ターン決算スリップ */
+.fx2-slip{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:60;width:min(340px,92vw);transform:translateX(-50%);display:flex;flex-direction:column;gap:3px;padding:10px 12px 8px;border-radius:6px 6px 14px 14px;color:#2a2418;background:repeating-linear-gradient(0deg,#fffdf4 0 22px,#f1ead6 22px 23px);box-shadow:0 12px 28px rgb(0 0 0 / .45),inset 0 4px 0 var(--ic,#ffc83a);cursor:pointer;animation:fx2In .4s cubic-bezier(.2,.9,.3,1.2) both;font-family:var(--body,sans-serif)}
+.fx2-slip::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:8px;background:radial-gradient(circle at 6px 0,transparent 5px,#f1ead6 5.5px) 0 0/12px 8px repeat-x}
+@keyframes fx2In{from{opacity:0;transform:translate(-50%,-30px) rotate(-3deg)}to{opacity:1;transform:translate(-50%,0)}}
+.fx2-slip.fx2-out{animation:fx2Out .28s ease-in forwards}@keyframes fx2Out{to{opacity:0;transform:translate(-50%,-24px) scale(.95)}}
+.fx2-hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;border-bottom:1.5px dashed #b8a888}.fx2-hd b{font-size:13px}.fx2-hd small{font-size:10.5px;font-weight:800;opacity:.6}
+.fx2-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;min-height:24px;font-size:12px;font-weight:800;animation:fx2Row .35s var(--d) both}.fx2-row span{font-size:12px;font-weight:900;white-space:nowrap}.fx2-row em{font-style:normal;opacity:.8}.fx2-row b{font:900 15px "Courier New",monospace}
+@keyframes fx2Row{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.fx2-m b{color:#c07a00}.fx2-m{background:linear-gradient(90deg,rgb(255 200 58 / .35),transparent);border-radius:6px;padding:0 4px}.fx2-h b{color:#c0304a}.fx2-x b{color:#7a3ac8}
+.fx2-tot{display:flex;justify-content:space-between;align-items:center;margin-top:2px;padding-top:4px;border-top:2px double #6a5a40;animation:fx2Pop .45s var(--d) cubic-bezier(.3,1.6,.5,1) both}.fx2-tot span{font-size:12.5px;font-weight:900}.fx2-tot b{font:900 26px "Courier New",monospace;color:#1a7a3a}.fx2-neg b{color:#c0304a}
+@keyframes fx2Pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.fx2-rk{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;animation:fx2Row .35s var(--d) both}.fx2-rk>span{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:99px;background:rgb(0 0 0 / .06);font-size:10.5px;font-weight:800}
+.fx2-rk i{font-style:normal;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#2a2418;color:#fff;font-size:9px}.fx2-rk u{text-decoration:none;font-family:"Courier New",monospace;font-weight:900}.fx2-rk .fx2-me{background:rgb(255 200 58 / .45);box-shadow:inset 0 0 0 1.5px #c8902a}
+.fx2-up{font-style:normal;color:#1a9a4a;animation:fx2Bob .6s ease-in-out 3}.fx2-dn{font-style:normal;color:#c0304a}@keyframes fx2Bob{50%{transform:translateY(-3px)}}
+.fx2-tap{text-align:center;font-size:9.5px;font-weight:800;opacity:.5}
+.fx2-slip.fx2-fast,.fx2-fast *{animation-duration:.01s!important;animation-delay:0s!important}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -13761,6 +13777,29 @@ function ceremonyOverlay(){
     ${G.teams?(()=>{ const {s}=teamScores(), w=s[0]===s[1]?-1:s[0]>s[1]?0:1; return `<div class="cr-team" style="--d:${900+(n-1)*650+500}ms"><span class="${w===0?"win":""}">${TEAM_NAMES[0]} ${s[0]}</span><i>VS</i><span class="${w===1?"win":""}">${s[1]} ${TEAM_NAMES[1]}</span></div>`; })():""}
     <div class="cr-list">${rows}</div>${crComeback(rk,n)}${(()=>{ const so=G.players.map(p=>p.score).sort((a,b)=>b-a), d=so[0]-so[1]; return so.length>1&&d<=1 ? `<div class="cr-close" style="--d:${900+(n-1)*650+400}ms">${d===0?(G.cfg.tiebreak?"同点！ 独占回数で決着":"同点で並んだ！"):"わずか1点差の大接戦！"}</div>` : ""; })()}${(c=>c?`<div class="cr-cup" style="--d:${900+(n-1)*650+700}ms;--cc:${c.c}"><span class="tro huge">${c.ic}</span><b>${c.n} 優勝！</b></div>`:'')(cupChamp())}${G.recBroke&&G.recBroke.length?`<div class="cr-rec" style="--d:${900+(n-1)*650+1200}ms"><b>🏅 自己ベスト更新！</b><span>${G.recBroke.map(b=>{ const r=REC_DEF.find(x=>x.k===b.k); return `${r.n} ${b.v}${r.u}`; }).join('<br>')}</span></div>`:''}<div class="note">タップで結果画面へ</div></div></div>`;
 }
+/* ---- 🧾 ターン決算スリップ（カードゲーム本体の演出強化）：めくり終わったら、画面上に「このターンの けっさん」を レシートふうに 1行ずつ 表示。
+   ニュースの点 → 独占ボーナス／被り → 特別ルール・最終×2 など → 合計、さらに 全員の 順位の 上がり下がり（▲▼）。
+   ルールや点数は 一切 かえない（表示だけ）。タップか 5.5秒で とじる。reduced() のときは アニメなしで 表示 ---- */
+const FX2_IC=['⚡','🏦','🏭','🛍️','🚚','📱'];
+let FX2_T=0;
+function fx2Close(){ const o=document.querySelector('.fx2-slip'); if(!o) return; o.classList.add('fx2-out'); setTimeout(()=>o.remove(),280); clearTimeout(FX2_T); }
+function fx2Slip(prev){ if(!G||!G.last||!G.players) return; const me=myIndex(); if(me<0||!G.last[me]) return; fx2Close(); const old=document.querySelector('.fx2-slip'); if(old) old.remove();
+  const r=G.last[me], pc=(typeof pcfg==='function'?pcfg(me):G.cfg), g=gain(pc,r.base,r.k), x2=(typeof closeXOn==='function'&&closeXOn());
+  const rows=[[`${FX2_IC[r.ind]} ${IND[r.ind]}`,'ニュースの 点',r.base,'n']];
+  if(r.k===1) rows.push(['👑','ひとりじめ（独占）ボーナス',g-r.base,'m']); else if(g!==r.base) rows.push([`💥 ${r.k}人`,'かぶった…',g-r.base,'h']); else rows.push([`💥 ${r.k}人`,'かぶった（ボーナスなし）',0,'h']);
+  const rest=r.total-g; if(rest) rows.push([x2?'✖️2':'✨',x2?'さいごの ターン 2倍 など':'とくべつルール',rest,'x']);
+  const now=G.players.map(p=>p.score), cr=a=>a.map(v=>1+a.filter(w=>w>v).length), rB=cr(prev), rA=cr(now), flat=prev.every(v=>v===prev[0]), ra=now.map((v,i)=>[v,i]).sort((p,q)=>q[0]-p[0]).map(o=>o[1]);
+  const nm=i=>{ const p=G.players[i]; return (p&&p.name)||(G.cfg.names&&G.cfg.names[i])||('P'+(i+1)); };
+  const el=document.createElement('div'); el.className='fx2-slip'+(reduced()?' fx2-fast':''); el.setAttribute('role','status');
+  el.style.setProperty('--ic',`var(--i${r.ind})`);
+  el.innerHTML=`<div class="fx2-hd"><b>🧾 このターンの けっさん</b><small>${(G.turn||0)+1}ターンめ</small></div>
+    ${rows.map((w,j)=>`<div class="fx2-row fx2-${w[3]}" style="--d:${.15+j*.32}s"><span>${w[0]}</span><em>${w[1]}</em><b>${w[2]>0?'+':''}${w[2]}</b></div>`).join('')}
+    <div class="fx2-tot${r.total<0?' fx2-neg':''}" style="--d:${.15+rows.length*.32}s"><span>ごうけい</span><b>${r.total>0?'+':''}${r.total}</b></div>
+    <div class="fx2-rk" style="--d:${.35+rows.length*.32}s">${ra.map(pi=>{ const mv=flat?0:rB[pi]-rA[pi]; return `<span class="${pi===me?'fx2-me':''}"><i>${rA[pi]}</i>${esc(nm(pi))}<u>${G.players[pi].score}</u>${mv>0?'<em class="fx2-up">▲</em>':mv<0?'<em class="fx2-dn">▼</em>':''}</span>`; }).join('')}</div>
+    <small class="fx2-tap">タップで とじる</small>`;
+  el.onclick=fx2Close; document.body.appendChild(el); const fx2iv=setInterval(()=>{ if(!el.isConnected){ clearInterval(fx2iv); return; } if(!G||G.phase!=='reveal'){ clearInterval(fx2iv); fx2Close(); } },300);
+  if(!reduced()){ rows.forEach((w,j)=>setTimeout(()=>{ if(el.isConnected) sfx(w[2]>0?'tick':'click'); },150+j*320)); setTimeout(()=>{ if(el.isConnected){ sfx(r.total>=5?'coin':'press'); haptic(8); } },150+rows.length*320); }
+  clearTimeout(FX2_T); FX2_T=setTimeout(fx2Close, 5500+rows.length*200); }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -13781,6 +13820,7 @@ function revealFx(){
   if(anyMono) setTimeout(()=>sfx('coin'),520);
   rivalFx(prev); pwFx(); yomiFx(); try{ labLive(); }catch(e){} try{ mirLive(); }catch(e){} try{ raceGo(prev); }catch(e){}
   cpuChatter(); speakLive(); try{ sigFx(); }catch(e){}
+  setTimeout(()=>{ try{ if(G&&G.phase==='reveal') fx2Slip(prev); }catch(e){} }, reduced()?0:1600);
   const me=myIndex(), r=me>=0?G.last[me]:null;     // 自分の見せ場はカットインで
   const streak = r ? (()=>{ const u=G.players[me].used; let n=0; for(let k=u.length-1;k>=0&&u[k].k===1;k--) n++; return n; })() : 0;
   if(r && r.k===1 && G.bluffNow) setTimeout(()=>{ const B=G.bluffNow||{}; cutIn('ブラフ成功！',`「${IND[B.said]}」と言って、${IND[r.ind]}で独占 ${sgn(r.total)}`,'mono bluff',r.ind); sfx('fanfare'); haptic([30,40,30,40,60]); },700);
