@@ -6854,6 +6854,35 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .qzs-miss{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.qzs-miss>b{font-size:13px}.qzs-miss button{display:flex;align-items:center;gap:8px;padding:8px 10px;border:0;border-radius:10px;background:rgb(255 255 255 / .06);color:inherit;cursor:pointer;text-align:left}.qzs-miss button span{font-size:20px}.qzs-miss button b{flex:1;font-size:12.5px}.qzs-miss button i{font-style:normal;color:var(--gold)}
 .qzs-perfect{text-align:center;padding:12px;border-radius:14px;background:rgb(255 200 58 / .15);font-weight:900;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.qzs *{animation-duration:.01s!important;animation-delay:0s!important}.qzs-stage .sp{animation:none}}
+/* 🏦 AZAKEI中央銀行 */
+.cbk{display:flex;flex-direction:column;gap:10px}.cbk>*{flex:none}
+.cbk-lead{margin:0;font-size:12.5px;line-height:1.65;font-weight:700}.cbk-lead b{color:var(--gold)}
+.cbk-town{position:relative;height:110px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,#8ad0ff calc(60% + var(--mood) * 40%),#6a7a8a) 0 58%,#b8b0a0 58%)}
+.cbk-town .sk{position:absolute;right:12px;top:6px;font-size:26px}.cbk-town .bl{position:absolute;left:8px;right:8px;top:22px;display:flex;justify-content:space-around;font-size:32px}.cbk-town .bl span{position:relative}.cbk-town .smk{position:absolute;left:4px;top:-18px;font-style:normal;font-size:16px;animation:kwaSmoke 2s ease-out infinite}
+.cbk-town .pp{position:absolute;left:8px;right:8px;bottom:4px;display:flex;justify-content:space-around}.cbk-town .pp i{font-style:normal;font-size:18px;animation:kyoWalk .4s var(--d) both}.cbk-town .pp i.cbk-off{opacity:.15;filter:grayscale(1)}
+.cbk-goal{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.cbk-goal>div{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700}.cbk-goal i{font-style:normal;font-size:18px}.cbk-goal b{color:var(--gold)}
+.cbk-top{display:flex;align-items:center;justify-content:space-between}.cbk-top span{font:900 14px "Courier New",monospace;color:var(--gold)}
+.cbk-news{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#1a2a5a,#2a1a4a);box-shadow:inset 0 0 0 2px #3a5aa8;animation:eggFlip .45s both}.cbk-news small{font-size:10px;font-weight:900;letter-spacing:2px;color:#8ac8ff}.cbk-news>div{display:flex;align-items:center;gap:10px}.cbk-news span{font-size:32px}.cbk-news b{font-size:14px;line-height:1.45}
+.cbk-gs{display:grid;grid-template-columns:1fr 1.4fr;gap:6px}
+.cbk-th,.cbk-jb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;border-radius:14px;background:var(--panel2);text-align:center}.cbk-th small,.cbk-jb small{font-size:10px;font-weight:900;opacity:.8}.cbk-th b,.cbk-jb b{font:900 16px "Courier New",monospace}.cbk-th em,.cbk-jb em{font-style:normal;font-size:10.5px;font-weight:900}
+.cbk-th.ok,.cbk-jb.ok{box-shadow:inset 0 0 0 2px #3ac87a}.cbk-th.ok em,.cbk-jb.ok em{color:#7cf29a}.cbk-th.hot{box-shadow:inset 0 0 0 2px #ff6a4a}.cbk-th.hot em{color:#ff9a7a}.cbk-th.cold{box-shadow:inset 0 0 0 2px #6aa8ff}.cbk-th.cold em{color:#8ac8ff}.cbk-jb.bad{box-shadow:inset 0 0 0 2px #ff6a6a}.cbk-jb.bad em{color:#ff9a9a}
+.cbk-th .tube{position:relative;width:18px;height:62px;border-radius:9px;background:rgb(255 255 255 / .1);overflow:hidden}.cbk-th .band{position:absolute;left:0;right:0;bottom:37.5%;height:25%;background:rgb(58 200 122 / .35)}.cbk-th .cbk-lv{position:absolute;left:3px;right:3px;bottom:0;height:var(--h);border-radius:6px;background:linear-gradient(0deg,#ff6a4a,#ffc83a);transition:height .6s cubic-bezier(.3,1.3,.5,1)}
+.cbk-jb .pp{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;font-size:15px}.cbk-jb .pp i{font-style:normal}.cbk-jb .pp i.nj{animation:jolPop .3s both}
+.cbk-dial{display:flex;align-items:center;gap:14px;padding:12px;border-radius:16px;background:linear-gradient(180deg,#2a2e38,#1a1d24);box-shadow:inset 0 0 0 1.5px #3a4050}
+.cbk-dial .knob{position:relative;flex:none;width:84px;height:84px;border-radius:50%;background:conic-gradient(from 240deg,#3a8ad8,#3ac87a 40%,#ffc83a 70%,#ff6a4a 100%,transparent 0);padding:6px}
+.cbk-dial .knob::after{content:'';position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5a6070,#2a2e38);box-shadow:0 3px 6px rgb(0 0 0 / .5)}
+.cbk-dial .knob i{position:absolute;left:50%;top:50%;z-index:2;width:4px;height:30px;margin:-30px 0 0 -2px;border-radius:2px;background:#fff;transform-origin:50% 100%;transform:rotate(var(--a));transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.cbk-dial .v{flex:1;display:flex;flex-direction:column;gap:4px}.cbk-dial small{font-size:11px;font-weight:900;opacity:.75}.cbk-dial b{font:900 30px "Courier New",monospace;color:var(--gold)}
+.cbk-dial .bt{display:flex;gap:6px}.cbk-dial .bt button{flex:1;padding:9px 4px;border:0;border-radius:10px;background:rgb(255 255 255 / .1);color:inherit;font-size:12px;font-weight:900;cursor:pointer}.cbk-dial .bt button:active{transform:scale(.95)}
+.cbk-hint{margin:0;padding:8px 12px;border-radius:12px;background:rgb(138 200 255 / .1);font-size:11.5px;font-weight:800;line-height:1.5;text-align:center}
+.cbk-cw{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:14px;background:var(--panel2)}
+.cbk-ch{width:100%;height:auto}.cbk-ch .g{stroke:rgb(255 255 255 / .08)}.cbk-ch .ax{fill:currentColor;opacity:.6;font-size:8.5px;font-weight:700}.cbk-ch .bd{fill:rgb(58 200 122 / .18)}
+.cbk-ch .pl{fill:none;stroke:#ffc83a;stroke-width:2.5;stroke-linejoin:round}.cbk-ch .ul{fill:none;stroke:#ff8ac0;stroke-width:2;stroke-dasharray:4 3;stroke-linejoin:round}.cbk-ch .pd{fill:#ffc83a;stroke:var(--panel2,#222);stroke-width:2}.cbk-ch .ud{fill:#ff8ac0;stroke:var(--panel2,#222);stroke-width:2}
+.cbk-lg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:10px;font-weight:800}.cbk-lg i{display:inline-block;width:12px;height:4px;margin-right:3px;vertical-align:middle;border-radius:2px}.cbk-lg i.p{background:#ffc83a}.cbk-lg i.u{background:#ff8ac0}.cbk-lg i.b{height:8px;background:rgb(58 200 122 / .4)}
+.cbk-sc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border-radius:16px;background:linear-gradient(180deg,rgb(42 90 154 / .35),var(--panel2));box-shadow:inset 0 0 0 2px #4a7ad8;animation:fxrPop .5s both}.cbk-sc b{font:900 36px "Courier New",monospace;color:var(--gold)}.cbk-sc b small{font-size:14px}.cbk-sc span{font-weight:900}
+.cbk-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.cbk-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.cbk-why i{font-style:normal;font-size:16px;font-weight:900;color:var(--gold)}.cbk-why span b{color:var(--gold)}
+.cbk-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.cbk-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.cbk-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
+@media (prefers-reduced-motion:reduce){.cbk *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -12265,6 +12294,68 @@ function qzsBody(){ const X=QZX||(QZX=qzsNew(todayKey()*61+7,true)), V=qzsS();
     <p class="note">${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
 AST.push({n:'けいざいクイズ王',ic:'🎤',c:'#c8302a',a:'#fff0ee',h:6,f:()=>qzsOpen(),b:()=>qzsS().day===todayKey()?0:'!'});
 try{ SMAP_G[1].shops.push('けいざいクイズ王'); }catch(e){}
+/* ---- 🏦 AZAKEI中央銀行：あなたは 総裁。2年（8回）、毎回 ニュースを見て「金利」を 上げ下げ → まちの 元気（景気）・物価・しごとが かわる。
+   目標：物価の上がり方を 年2％くらい、しごとが ない人を 少なく。モデル：元気g'=0.6g−0.8(金利−1)+ニュース、物価p'=p+0.35g'+ニュース、しごとがない人u=4−0.6g。
+   日本銀行が「物価安定の目標 2％」を かかげている（2013年から）のは 実際の話。数字・ニュースは ゲーム用 ---- */
+const CBK_E=[{ic:'🎮',t:'新しいゲーム機が 大ブーム！',g:1.4,p:0},{ic:'🌀',t:'台風で 工場が ストップ。物が 足りない',g:-.6,p:.8},{ic:'🌏',t:'外国が 不景気。物が 売れにくい',g:-1.4,p:-.2},{ic:'🛢️',t:'石油の ねだんが 上がった',g:-.4,p:1},
+  {ic:'🎡',t:'まちに 遊園地が できた！',g:1,p:.2},{ic:'😷',t:'かぜが はやって 外出が へった',g:-1.2,p:-.1},{ic:'✈️',t:'外国からの 旅行者が 大ぞうか',g:1.2,p:.3},{ic:'🌾',t:'お米が 大豊作！ 食べ物が 安く',g:.2,p:-.8}];
+let CBKX=null;
+function cbkS(){ const P=S.prof; if(!P.cbk) P.cbk={day:0,n:0,best:0}; return P.cbk; }
+function cbkNew(seed,daily){ const R=mulberry(seed), ev=CBK_E.map((_,i)=>[R(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]); return {q:0, r:1, g:0, p:2, ev, hist:[{q:0,g:0,p:2,u:4,r:1}], ph:'intro', daily}; }
+function cbkOpen(){ CBKX=cbkNew(todayKey()*67+3,true); openSheet('cbk'); sfx('open'); }
+function cbkRate(d){ const X=CBKX; X.r=Math.max(0,Math.min(5,Math.round((X.r+d)*2)/2)); sfx('click'); haptic(4); const e=document.getElementById('cbkR'); if(e) e.textContent=X.r.toFixed(1); const k=document.getElementById('cbkKnob'); if(k) k.style.setProperty('--a',(X.r/5*240-120)+'deg'); const h=document.getElementById('cbkHint'); if(h) h.innerHTML=cbkHint(X.r); }
+function cbkHint(r){ return r>1.5?'⬆ 金利 高め：お金を 借りにくい → 買い物 へる → 物価 おちつく':r<.5?'⬇ 金利 ひくめ：お金を 借りやすい → 買い物 ふえる → まちが 元気に':'➡ 金利 ふつう'; }
+function cbkGo(){ const X=CBKX, E=CBK_E[X.ev[X.q]]; const g=+(0.6*X.g-0.8*(X.r-1)+E.g).toFixed(2), p=+(X.p+0.35*g+E.p-0.1*(X.p-2)).toFixed(2), u=+Math.max(1,4-0.6*g).toFixed(1);
+  X.g=g; X.p=p; X.q++; X.hist.push({q:X.q,g,p,u,r:X.r,ev:E}); X.ph='res'; sfx(Math.abs(p-2)<=1&&u<=4.5?'coin':'slam'); haptic(8); renderSheet(); }
+function cbkNext(){ const X=CBKX; if(X.q<8){ X.ph='turn'; sfx('flip'); renderSheet(); } else cbkFin(); }
+function cbkScore(X){ const H=X.hist.slice(1); return Math.max(0,Math.round(100-H.reduce((a,h)=>a+Math.max(0,Math.abs(h.p-2)-.5)*6+Math.max(0,h.u-4.5)*5,0))); }
+function cbkFin(){ const X=CBKX, V=cbkS(); X.ph='end'; X.sc=cbkScore(X); V.n=(V.n||0)+1; V.best=Math.max(V.best||0,X.sc);
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); const c=10+(X.sc>=85?5:0); S.prof.coin=(S.prof.coin||0)+c; setTimeout(()=>toast('🏦 総裁 おつかれさま！ 🪙+'+c),400); }
+  saveProfile(); sfx('fanfare'); if(X.sc>=85) confetti(); renderSheet(); }
+function cbkTown(g){ const busy=Math.max(0,Math.min(6,Math.round(3+g*1.2))); return `<div class="cbk-town" style="--mood:${Math.max(-1,Math.min(1,g/2.5))}"><div class="sk">${g>1?'☀️':g<-1?'🌧️':'⛅'}</div>
+  <div class="bl">${['🏪','🏬','🏭','🍜','🏠'].map((b,i)=>`<span style="--i:${i}">${b}${i===2&&g>.5?'<i class="smk">💨</i>':''}</span>`).join('')}</div>
+  <div class="pp">${Array.from({length:6},(_,i)=>`<i class="${i<busy?'':'cbk-off'}" style="--d:${i*.12}s">${['🧑','👩','👦','🧓','👧','👨'][i]}${i<busy&&g>.3?'🛍️':''}</i>`).join('')}</div></div>`; }
+function cbkGauge(p,u){ const pc=Math.max(-2,Math.min(6,p)), ok=Math.abs(p-2)<=1; return `<div class="cbk-gs"><div class="cbk-th ${ok?'ok':p>3?'hot':'cold'}"><small>🌡️ 物価の 上がり方</small><div class="tube"><i class="band"></i><i class="cbk-lv" style="--h:${(pc+2)/8*100}%"></i></div><b>${p>=0?'+':''}${p.toFixed(1)}%</b><em>${ok?'ちょうどいい':p>3?'上がりすぎ！':'ひくすぎ'}</em></div>
+  <div class="cbk-jb ${u<=4.5?'ok':'bad'}"><small>👷 しごとが ない人</small><div class="pp">${Array.from({length:8},(_,i)=>`<i class="${i<Math.round(u)?'nj':''}">${i<Math.round(u)?'😟':'🙂'}</i>`).join('')}</div><b>${u.toFixed(1)}%</b><em>${u<=4.5?'少ない':'多い！'}</em></div></div>`; }
+function cbkChart(H){ const W=320,Hh=120,l=26,r=8,t=10,b=18, sx=q=>l+q/8*(W-l-r), sy=v=>t+(1-(v+2)/10)*(Hh-t-b);
+  return `<svg class="cbk-ch" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="物価としごとが ない人の うつりかわり"><rect x="${l}" y="${sy(3)}" width="${W-l-r}" height="${sy(1)-sy(3)}" class="bd"/>
+    ${[-2,0,2,4,6,8].map(v=>`<line x1="${l}" x2="${W-r}" y1="${sy(v)}" y2="${sy(v)}" class="g"/><text x="${l-4}" y="${sy(v)+3}" class="ax" text-anchor="end">${v}</text>`).join('')}
+    ${[0,2,4,6,8].map(q=>`<text x="${sx(q)}" y="${Hh-4}" class="ax" text-anchor="middle">${q?q+'回':'はじめ'}</text>`).join('')}
+    <polyline class="pl" points="${H.map(h=>sx(h.q)+','+sy(h.p)).join(' ')}"/><polyline class="ul" points="${H.map(h=>sx(h.q)+','+sy(h.u)).join(' ')}"/>
+    ${H.map(h=>`<circle cx="${sx(h.q)}" cy="${sy(h.p)}" r="3" class="pd"/><circle cx="${sx(h.q)}" cy="${sy(h.u)}" r="3" class="ud"/>`).join('')}</svg>
+    <div class="cbk-lg"><span><i class="p"></i>物価の 上がり方(%)</span><span><i class="u"></i>しごとが ない人(%)</span><span><i class="b"></i>目標 2%±1</span></div>`; }
+function cbkBody(){ const X=CBKX||(CBKX=cbkNew(todayKey()*67+3,true)), V=cbkS(), L=X.hist[X.hist.length-1];
+  const hd=`<span class="label">🏦 CENTRAL BANK · AZAKEI中央銀行</span>`;
+  if(X.ph==='intro') return `<div class="cbk">${hd}<h3 class="ttl">あなたは 中央銀行の 総裁！</h3>${cbkTown(0)}
+    <p class="cbk-lead">中央銀行は 「<b>金利</b>」（お金を 借りるときの 手数料の 割合）を 決めて、まちの 元気を ちょうせつする。<b>2年（8回）</b>、毎回 ニュースを 見て 金利を きめよう</p>
+    <div class="cbk-goal"><div><i>🌡️</i><span>物価の 上がり方を <b>年2%くらい</b>（1〜3%）に</span></div><div><i>👷</i><span>しごとが ない人を <b>少なく</b>（4.5%以下）</span></div></div>
+    <button class="btn gold big" style="width:100%" onclick="CBKX.ph='turn';sfx('select');renderSheet()">🏦 総裁室へ</button>
+    <p class="note">数字・ニュースは ゲーム用。${V.best?'ベスト '+V.best+'点・':''}${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10（85点以上で +5）'}</p></div>`;
+  if(X.ph==='turn'){ const E=CBK_E[X.ev[X.q]];
+    return `<div class="cbk">${hd}<div class="cbk-top"><h3 class="ttl">${Math.floor(X.q/4)+1}年め ${X.q%4+1}回め</h3><span>${X.q+1}/8</span></div>
+    <div class="cbk-news" key="${X.q}"><small>📺 AZAKEIニュース</small><div><span>${E.ic}</span><b>${E.t}</b></div></div>
+    ${cbkGauge(L.p,L.u)}
+    <div class="cbk-dial"><div class="knob" id="cbkKnob" style="--a:${X.r/5*240-120}deg"><i></i></div><div class="v"><small>金利</small><b><span id="cbkR">${X.r.toFixed(1)}</span>%</b><div class="bt"><button onclick="cbkRate(-.5)">▼ 下げる</button><button onclick="cbkRate(.5)">▲ 上げる</button></div></div></div>
+    <p class="cbk-hint" id="cbkHint">${cbkHint(X.r)}</p>
+    <button class="btn gold big" style="width:100%" onclick="cbkGo()">🔨 この金利で けってい</button></div>`; }
+  if(X.ph==='res') return `<div class="cbk">${hd}<h3 class="ttl">${X.q}回めの けっか</h3>${cbkTown(L.g)}${cbkGauge(L.p,L.u)}
+    <div class="cbk-cw">${cbkChart(X.hist)}</div>
+    <button class="btn gold big" style="width:100%" onclick="cbkNext()">${X.q<8?'つぎの 回へ ›':'2年間の けっか ›'}</button></div>`;
+  const sc=X.sc;
+  return `<div class="cbk">${hd}<h3 class="ttl">2年間の 総裁 せいせき</h3>
+    <div class="cbk-sc"><b>${sc}<small>点</small></b><span>${sc>=92?'🏅 名総裁！':sc>=82?'👍 いい かじとり':sc>=65?'🙂 まずまず':'😵 たいへんな 2年間…'}</span></div>
+    <div class="cbk-cw">${cbkChart(X.hist)}</div>
+    <div class="cbk-why"><div><i>⬆</i><span>金利を <b>上げる</b> → お金を 借りにくい → 買い物や 工場の 設備が へる → 物価が おちつく（でも しごとが へることも）</span></div>
+      <div><i>⬇</i><span>金利を <b>下げる</b> → 借りやすい → 買い物が ふえて まちが 元気に（でも 物価が 上がりすぎることも）</span></div>
+      <div><i>⏳</i><span>金利の えいきょうは すぐには 出ない。だから 少し 先を 考えて 決めるのが むずかしい</span></div></div>
+    <div class="cbk-pin"><small>📜 本物の話</small><p>日本の 中央銀行は <b>日本銀行</b>。お札を 発行したり、金利などを 調整したりして、物価を 安定させるのが 大きな 役目。2013年から「物価の 上がり方を 年2%」を 目標に かかげているよ</p></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> ニュースで「<span class="fk-em">日銀が 金利を 上げた／下げた</span>」と聞いたら、きょうの 総裁ゲームを 思い出してみてね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="CBKX=cbkNew((Math.random()*1e9)|0,false);CBKX.ph='turn';sfx('deal');renderSheet()">🔁 べつの2年</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">モデル・数字は ゲーム用に かんたんにしたもの。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'AZAKEI中央銀行',ic:'🏦',c:'#2a5a9a',a:'#e8f0ff',h:216,f:()=>cbkOpen(),b:()=>cbkS().day===todayKey()?0:'!'});
+try{ SMAP_G[1].shops.push('AZAKEI中央銀行'); }catch(e){}
+try{ const C={id:'rate',ic:'🏦',n:'金利と景気',d:'中央銀行が 金利を上げると 借りにくくなり 物価がおちつく。下げると 借りやすく まちが元気に。日本銀行は 物価の上がり方 年2%を 目標にしている',shop:'AZAKEI中央銀行',fn:'cbkFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+try{ const B=MNB_BR.find(b=>b.k==='gov'); if(B&&!B.ids.includes('rate')) B.ids.push('rate'); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -13565,6 +13656,7 @@ function renderSheet(){
   else if(k==='mtk') body=mtkBody();
   else if(k==='ink') body=inkBody();
   else if(k==='qzs') body=qzsBody();
+  else if(k==='cbk') body=cbkBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
