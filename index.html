@@ -6929,6 +6929,29 @@ html.lite .tur-chip,html.lite .tur-hl{animation:none!important}
 .sbk-cmp{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:rgb(255 255 255 / .05)}.sbk-cmp>div{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;font-weight:800}.sbk-cmp b{font:900 14px "Courier New",monospace;color:#aab4ff;white-space:nowrap}
 .sbk-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.sbk-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.sbk-why i{font-style:normal;font-size:18px}.sbk-why span b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.sbk *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 🏭 付加価値ファクトリー */
+.gdp{display:flex;flex-direction:column;gap:10px}.gdp>*{flex:none}
+.gdp-lead{margin:0;font-size:12.5px;line-height:1.65;font-weight:700}.gdp-lead b{color:var(--gold)}
+.gdp-hero{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:14px 10px;border-radius:16px;background:linear-gradient(135deg,rgb(58 138 184 / .25),var(--panel2))}.gdp-hero>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;animation:jolPop .4s var(--d) both}.gdp-hero span{font-size:34px}.gdp-hero b{font-size:12px}.gdp-hero em{font-style:normal;font:900 13px "Courier New",monospace;color:var(--gold)}.gdp-hero>i{font-style:normal;opacity:.6}
+.gdp-top{display:flex;align-items:center;justify-content:space-between}.gdp-top span{font:900 14px "Courier New",monospace;color:var(--gold)}
+.gdp-line{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 8px 16px;border-radius:16px;background:linear-gradient(180deg,#2a3a4a,#1a2430);box-shadow:inset 0 0 0 2px #3a4a5a}
+.gdp-line .belt{position:absolute;left:8px;right:8px;bottom:6px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#5a5a62 0 10px,#3a3a42 10px 12px);animation:rcyBelt .6s linear infinite reverse}
+.gdp-st{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;border-radius:12px;background:rgb(255 255 255 / .06);text-align:center;animation:jolPop .45s var(--d) both}.gdp-st span{font-size:30px}.gdp-st small{font-size:9.5px;font-weight:900;opacity:.75}.gdp-st b{font-size:12px}.gdp-st em{font-style:normal;font-size:10.5px;font-weight:900;color:var(--gold)}
+.gdp-st:not(:last-of-type)::after{content:'➡';position:absolute;right:-9px;top:30%;font-size:12px;opacity:.7}
+.gdp-q{margin:0;text-align:center;font-size:13px;font-weight:800}.gdp-q b{color:var(--gold)}
+.gdp-ch{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.gdp-ch button{padding:12px 4px;border:0;border-radius:12px;background:var(--panel2);box-shadow:inset 0 0 0 2px var(--line);color:inherit;font:900 16px "Courier New",monospace;cursor:pointer}.gdp-ch button.ok{box-shadow:inset 0 0 0 3px #3ac87a;background:rgb(58 200 122 / .15)}.gdp-ch button.ng{box-shadow:inset 0 0 0 3px #ff6a6a;animation:rcyShake .35s both}.gdp-ch button.dim{opacity:.4}
+.gdp-exp{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;animation:sgIn .3s both}.gdp-exp.ok{background:rgb(124 242 154 / .1)}.gdp-exp.ng{background:rgb(255 106 106 / .1)}.gdp-exp>b{font-size:14px}.gdp-exp>span{font-size:12px;line-height:1.6;font-weight:700}.gdp-exp span b{color:var(--gold)}
+.gdp-bar{display:flex;height:26px;border-radius:8px;overflow:hidden;background:rgb(255 255 255 / .06)}.gdp-bar i{display:grid;place-items:center;width:0;background:var(--c);animation:skdW .6s var(--d) cubic-bezier(.3,.7,.4,1) forwards;overflow:hidden}.gdp-bar i b{font:900 11px "Courier New",monospace;color:#1a1a2a;white-space:nowrap}
+.gdp-bl{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:10.5px;font-weight:800}.gdp-bl i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:-1px}
+.gdp-town{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;padding:12px 8px;border-radius:16px;background:var(--panel2)}.gdp-town>div{display:flex;flex-direction:column;align-items:center;padding:6px 8px;border-radius:12px;background:rgb(255 255 255 / .06);animation:jolPop .4s var(--d) both}.gdp-town>div span{font-size:24px}.gdp-town>div b{font-size:11px}.gdp-town>div em{font-style:normal;font:900 12px "Courier New",monospace;color:var(--gold)}.gdp-town>i{font-style:normal;font-weight:900;opacity:.7}
+.gdp-town .tot{box-shadow:inset 0 0 0 2px var(--gold);background:rgb(255 200 58 / .14)}.gdp-town .tot em{font-size:16px}
+.gdp-def{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:rgb(255 200 58 / .1);box-shadow:inset 3px 0 0 var(--gold);font-size:12px;line-height:1.6}.gdp-def>b{font-size:13px}.gdp-def span b{color:var(--gold)}
+.gdp-qz{padding:18px 14px;border-radius:16px;background:linear-gradient(135deg,rgb(58 138 184 / .25),var(--panel2));animation:eggFlip .4s both}.gdp-qz p{margin:0;font-size:15px;font-weight:900;line-height:1.6;text-align:center}
+.gdp-yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gdp-yn button{padding:14px;border:0;border-radius:14px;color:#fff;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 rgb(0 0 0 / .3)}.gdp-yn .y{background:linear-gradient(180deg,#3ac87a,#2a9a5a)}.gdp-yn .n{background:linear-gradient(180deg,#ff6a6a,#c84a4a)}.gdp-yn .ok{box-shadow:0 0 0 3px #fff,0 0 14px #7cf29a}.gdp-yn .ng{animation:rcyShake .35s both}.gdp-yn .dim{opacity:.4}
+.gdp-sc{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gdp-sc>div{display:flex;flex-direction:column;align-items:center;padding:12px;border-radius:14px;background:var(--panel2);animation:fxrPop .4s both}.gdp-sc small{font-size:10.5px;font-weight:900;opacity:.75}.gdp-sc b{font:900 22px "Courier New",monospace;color:var(--gold)}
+.gdp-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--panel2)}.gdp-why>div{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}.gdp-why i{font-style:normal;font-size:18px}.gdp-why span b{color:var(--gold)}
+.gdp-pin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;color:#2a2418;background:#f6f0e0;box-shadow:0 6px 14px rgb(0 0 0 / .3);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.gdp-pin small{font:900 11px var(--body,sans-serif);letter-spacing:2px;padding-bottom:3px;border-bottom:2px double #6a5a40}.gdp-pin p{margin:0;font-size:12.5px;line-height:1.75;font-weight:600}
+@media (prefers-reduced-motion:reduce){.gdp *{animation-duration:.01s!important;animation-delay:0s!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -12524,6 +12547,69 @@ AST.push({n:'サブスクのなぞ',ic:'📱',c:'#5a6ad8',a:'#eef0ff',h:232,f:()
 try{ SMAP_G[2].shops.push('サブスクのなぞ'); }catch(e){}
 try{ const C={id:'sub',ic:'📱',n:'サブスクと自動更新',d:'使う月が多いとおトク、使わないと損。無料体験のあと自動で有料になることが多い。月額は ×12で 1年の合計を考える',shop:'サブスクのなぞ',fn:'sbkFin'}; MNB.push(C); mnbHook(C); }catch(e){}
 try{ const B=MNB_BR.find(b=>b.k==='money'); if(B&&!B.ids.includes('sub')) B.ids.push('sub'); }catch(e){}
+/* ---- 🏭 付加価値ファクトリー：小麦→小麦粉→パン のように、物が 店から店へ うつるたびに「新しく ふえた ねうち（付加価値）」を 見つける。
+   売上を ぜんぶ 足すと 二重に 数えてしまう → GDP ＝ 付加価値の 合計 ＝ さいごの 品物の ねだん。最後に「GDPに 入る？入らない？」クイズ。
+   日本の 名目GDPは 2024年に 約600兆円（はじめて 600兆円を こえた）。数字（パンなど）は ゲーム用 ---- */
+const GDP_C=[
+  {n:'パン',st:[{ic:'🌾',w:'農家',it:'小麦',p:100},{ic:'🏭',w:'こなひき工場',it:'小麦粉',p:250},{ic:'🥖',w:'パン屋',it:'パン',p:600}]},
+  {n:'ジュース',st:[{ic:'🍊',w:'みかん農家',it:'みかん',p:150},{ic:'🧃',w:'ジュース工場',it:'ジュース',p:300},{ic:'🏪',w:'お店',it:'ジュース（店で）',p:450}]},
+  {n:'つくえ',st:[{ic:'🌲',w:'林業',it:'木',p:1000},{ic:'🪚',w:'製材所',it:'板',p:2500},{ic:'🪑',w:'家具屋',it:'つくえ',p:6000}]}];
+const GDP_Q=[{q:'中古の まんがを フリマで 買った',a:0,e:'中古品は 前に 作られた時に もう 数えてある。今年 新しく 生まれた ねうちでは ないので 入らない（お店の 手数料などは 入る）'},
+  {q:'美容院で かみを 切ってもらった',a:1,e:'物でなくても、サービス（仕事）で 生まれた ねうちは 入る'},
+  {q:'おうちの人が 家で 晩ごはんを 作った',a:0,e:'とても 大事な 仕事だけど、お金で 売り買い していないので ふつうは 数えない（GDPの 弱点の ひとつ）'},
+  {q:'新しい ゲーム機が 工場で 作られて 売れた',a:1,e:'今年 新しく 作られて 売れた物なので 入る'},
+  {q:'おじいちゃんから おこづかいを もらった',a:0,e:'お金が うつっただけで、新しい 物や サービスは 生まれていないので 入らない'}];
+let GDPX=null;
+function gdpS(){ const P=S.prof; if(!P.gdp) P.gdp={day:0,n:0}; return P.gdp; }
+function gdpNew(seed,daily){ const R=mulberry(seed); return {c:0, ans:null, ok:0, qs:GDP_Q.map((_,i)=>[R(),i]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(a=>a[1]), qi:0, qa:null, qok:0, ph:'intro', daily}; }
+function gdpOpen(){ GDPX=gdpNew(todayKey()*79+1,true); openSheet('gdp'); sfx('open'); }
+function gdpChoices(C){ const s=C.st, sum=s.reduce((a,b)=>a+b.p,0), fin=s[2].p; return [fin,sum,s[0].p,s[2].p-s[1].p,s[1].p].filter((v,i,a)=>a.indexOf(v)===i).slice(0,4).sort((a,b)=>a-b); }
+function gdpAns(v){ const X=GDPX; if(X.ans!==null) return; const C=GDP_C[X.c]; X.ans=v; if(v===C.st[2].p){ X.ok++; sfx('fanfare'); haptic(8); } else { sfx('slam'); haptic(20); } renderSheet(); }
+function gdpNext(){ const X=GDPX; X.ans=null; if(X.c<2){ X.c++; X.ph='chain'; } else X.ph='town'; sfx('flip'); renderSheet(); }
+function gdpQA(k){ const X=GDPX; if(X.qa!==null) return; X.qa=k; if(k===GDP_Q[X.qs[X.qi]].a){ X.qok++; sfx('select'); } else sfx('click'); renderSheet(); }
+function gdpQN(){ const X=GDPX; X.qa=null; if(X.qi<2){ X.qi++; sfx('flip'); renderSheet(); } else gdpFin(); }
+function gdpFin(){ const X=GDPX, V=gdpS(); X.ph='end'; V.n=(V.n||0)+1;
+  if(X.daily && V.day!==todayKey()){ V.day=todayKey(); S.prof.coin=(S.prof.coin||0)+10; setTimeout(()=>toast('🏭 GDP はかせ！ 🪙+10'),400); }
+  saveProfile(); sfx('fanfare'); renderSheet(); }
+function gdpBar(C,show){ const s=C.st, fin=s[2].p, segs=s.map((x,i)=>({...x,va:x.p-(i?s[i-1].p:0)})), col=['#ffc83a','#4fa8ff','#ff8a5a'];
+  return `<div class="gdp-bar">${segs.map((g,i)=>`<i style="--w:${g.va/fin*100}%;--c:${col[i]};--d:${.2+i*.35}s"><b>${show?'+'+g.va.toLocaleString():''}</b></i>`).join('')}</div><div class="gdp-bl">${segs.map((g,i)=>`<span><i style="background:${col[i]}"></i>${g.ic} ${g.w}${show?' +'+g.va.toLocaleString():''}</span>`).join('')}</div>`; }
+function gdpBody(){ const X=GDPX||(GDPX=gdpNew(todayKey()*79+1,true)), V=gdpS();
+  const hd=`<span class="label">🏭 VALUE ADDED · 付加価値ファクトリー</span>`;
+  if(X.ph==='intro') return `<div class="gdp">${hd}<h3 class="ttl">付加価値ファクトリー</h3>
+    <div class="gdp-hero">${GDP_C[0].st.map((x,i)=>`<div style="--d:${i*.2}s"><span>${x.ic}</span><b>${x.it}</b><em>${x.p}円</em></div>${i<2?'<i>➡</i>':''}`).join('')}</div>
+    <p class="gdp-lead">小麦が 小麦粉に、小麦粉が パンに。物は お店から お店へ 売られて、そのたびに ねだんが 上がる。そこで なぞ：<b>この国で 生まれた「ねうち」は ぜんぶで いくら？</b></p>
+    <button class="btn gold big" style="width:100%" onclick="GDPX.ph='chain';sfx('select');renderSheet()">🏭 工場ラインへ</button>
+    <p class="note">数字は ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`;
+  if(X.ph==='chain'){ const C=GDP_C[X.c], st=C.st, show=X.ans!==null, ok=X.ans===st[2].p;
+    return `<div class="gdp">${hd}<div class="gdp-top"><h3 class="ttl">${C.st[2].ic} ${C.n}が できるまで</h3><span>${X.c+1}/3</span></div>
+    <div class="gdp-line" key="${X.c}"><i class="belt"></i>${st.map((x,i)=>`<div class="gdp-st" style="--d:${i*.3}s"><span>${x.ic}</span><small>${x.w}</small><b>${x.it}</b><em>${x.p.toLocaleString()}円で 売る</em></div>`).join('')}</div>
+    <p class="gdp-q">この3つの お店で、<b>新しく 生まれた ねうち</b>の 合計は いくら？</p>
+    <div class="gdp-ch">${gdpChoices(C).map(v=>`<button class="${show?(v===st[2].p?'ok':v===X.ans?'ng':'dim'):''}" onclick="gdpAns(${v})" ${show?'disabled':''}>${v.toLocaleString()}円</button>`).join('')}</div>
+    ${show?`<div class="gdp-exp ${ok?'ok':'ng'}"><b>${ok?'⭕ せいかい！':'❌ ざんねん'}</b>${gdpBar(C,true)}<span>${ok?'':`売上を ぜんぶ 足すと ${st.reduce((a,b)=>a+b.p,0).toLocaleString()}円。でも それだと 小麦の ねうちを 何回も 数えてしまう！ `}それぞれの お店が「<b>ふやした分</b>」（付加価値）を 足すと、さいごの ${C.st[2].it}の ねだん <b>${st[2].p.toLocaleString()}円</b> と 同じに なる</span></div>
+      <button class="btn gold big" style="width:100%" onclick="gdpNext()">${X.c<2?'つぎの ライン ›':'まちの 合計へ ›'}</button>`:''}</div>`; }
+  if(X.ph==='town'){ const tot=GDP_C.reduce((a,C)=>a+C.st[2].p,0);
+    return `<div class="gdp">${hd}<h3 class="ttl">まちの 1年の ねうち</h3>
+    <div class="gdp-town">${GDP_C.map((C,i)=>`<div style="--d:${i*.25}s"><span>${C.st[2].ic}</span><b>${C.n}</b><em>${C.st[2].p.toLocaleString()}円</em></div>`).join('<i>＋</i>')}<i>＝</i><div class="tot" style="--d:.9s"><span>🏙️</span><b>まちの GDP</b><em>${tot.toLocaleString()}円</em></div></div>
+    <div class="gdp-def"><b>📏 GDP（国内総生産）とは</b><span>1年間に その国の中で <b>新しく 生み出された 物や サービスの ねうち（付加価値）の 合計</b>。国の 経済の 大きさを はかる ものさし</span></div>
+    <button class="btn gold big" style="width:100%" onclick="GDPX.ph='quiz';sfx('select');renderSheet()">❓ GDPに 入る？ 入らない？ ›</button></div>`; }
+  if(X.ph==='quiz'){ const Q=GDP_Q[X.qs[X.qi]], show=X.qa!==null;
+    return `<div class="gdp">${hd}<h3 class="ttl">入る？ 入らない？ ${X.qi+1}/3</h3>
+    <div class="gdp-qz" key="${X.qi}"><p>${Q.q}</p></div>
+    <div class="gdp-yn"><button class="y${show?(Q.a===1?' ok':X.qa===1?' ng':' dim'):''}" onclick="gdpQA(1)" ${show?'disabled':''}>⭕ 入る</button><button class="n${show?(Q.a===0?' ok':X.qa===0?' ng':' dim'):''}" onclick="gdpQA(0)" ${show?'disabled':''}>✖ 入らない</button></div>
+    ${show?`<div class="gdp-exp ${X.qa===Q.a?'ok':'ng'}"><b>${X.qa===Q.a?'⭕ せいかい':'❌ ざんねん'}</b><span>${Q.e}</span></div><button class="btn gold big" style="width:100%" onclick="gdpQN()">${X.qi<2?'つぎ ›':'まとめ ›'}</button>`:''}</div>`; }
+  return `<div class="gdp">${hd}<h3 class="ttl">GDPの ひみつ</h3>
+    <div class="gdp-sc"><div><small>ライン問題</small><b>${X.ok}/3</b></div><div><small>入る？クイズ</small><b>${X.qok}/3</b></div></div>
+    <div class="gdp-why"><div><i>➕</i><span>売上を ぜんぶ 足すと <b>二重に 数えてしまう</b>。だから 各お店の「ふやした分（付加価値）」を 足す</span></div>
+      <div><i>🎯</i><span>付加価値の 合計は、さいごに 買う人が はらう ねだんと 同じに なる</span></div>
+      <div><i>🏠</i><span>家事や ボランティアなど、お金で 売り買い しない 大事な 仕事は ふつう 入らない。GDPだけでは わからない ことも あるんだ</span></div></div>
+    <div class="gdp-pin"><small>📜 本物の話</small><p>日本の GDP（名目）は 2024年に 約600兆円で、はじめて 600兆円を こえたよ。ニュースで「GDPが ふえた・へった」と 言うのは、国全体で 生まれた ねうちが ふえたか へったか、という ことなんだ</p></div>
+    <div class="gd-talk">${guideAva()}<p class="gd-bub"><b>${GUIDE.n}</b> パン1つにも、農家さん・工場・パン屋さんの「<span class="fk-em">ふやした ねうち</span>」が つまっているんだね</p></div>
+    <div class="row" style="gap:6px"><button class="btn ghost" style="flex:1" onclick="GDPX=gdpNew((Math.random()*1e9)|0,false);GDPX.ph='chain';sfx('deal');renderSheet()">🔁 もう一回</button><button class="btn gold" style="flex:1" onclick="closeSheet()">とじる</button></div>
+    <p class="note">パンなどの ねだんは ゲーム用。${V.day===todayKey()?'きょうのコインは受け取りずみ':'1日1回 🪙10'}</p></div>`; }
+AST.push({n:'付加価値ファクトリー',ic:'🏭',c:'#3a8ab8',a:'#eaf6ff',h:200,f:()=>gdpOpen(),b:()=>gdpS().day===todayKey()?0:'!'});
+try{ SMAP_G[1].shops.push('付加価値ファクトリー'); }catch(e){}
+try{ const C={id:'gdp',ic:'📏',n:'GDPと付加価値',d:'GDPは 1年間に 国の中で 新しく生み出された 付加価値の合計。売上をぜんぶ足すと 二重に数えてしまう。家事など 売り買いしない仕事は ふつう入らない',shop:'付加価値ファクトリー',fn:'gdpFin'}; MNB.push(C); mnbHook(C); }catch(e){}
+try{ const B=MNB_BR.find(b=>b.k==='world'); if(B&&!B.ids.includes('gdp')) B.ids.push('gdp'); }catch(e){}
 /* ---- 🎚️ サウンドミキサー（シート） ---- */
 const MIX_CH=[{k:'sfx',n:'効果音',ic:'🔔',c:'#4fe3ff'},{k:'bgm',n:'BGM',ic:'🎵',c:'#a77bff'},{k:'vo',n:'アナウンス',ic:'📢',c:'#ffc83a'},{k:'mio',n:'ミオ',ic:'💬',c:'#ff8cc8'}];
 function voCdOk(){ const m=S.cdVo||'all'; if(m==='off') return false; if(m==='last') return bgmTense(); return true; }
@@ -13827,6 +13913,7 @@ function renderSheet(){
   else if(k==='cbk') body=cbkBody();
   else if(k==='kbs') body=kbsBody();
   else if(k==='sbk') body=sbkBody();
+  else if(k==='gdp') body=gdpBody();
   else if(k.startsWith('dex:')) body=dexSheetBody(k.slice(4));
   else if(k.startsWith('ind:')) body=indSheetBody(+k.slice(4));
   else if(k==='terms') body=termsBody();
