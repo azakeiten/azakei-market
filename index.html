@@ -7174,6 +7174,20 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .gro-st .gro-new{font-size:30px;animation:groUp .8s .35s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes groRb{0%{opacity:0;transform:translate(-50%,-14px) scale(.92)}10%,85%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px)}}
 @media (prefers-reduced-motion:reduce){.gro-b.gro-up,.gro-b.gro-dn,.gro-rb,.gro-st .gro-new{animation:none}}
+/* 🧾 試合の 決算書 */
+.plb{display:flex;flex-direction:column;gap:6px;margin:8px 0;padding:12px 12px 10px;border-radius:16px;background:linear-gradient(180deg,#fffdf4,#f3ecd8);color:#2a2418;box-shadow:0 10px 24px -12px #000,inset 0 0 0 1px rgb(0 0 0 / .08)}
+.plb-hd{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px dashed rgb(42 36 24 / .25);padding-bottom:4px}.plb-hd b{font-size:14px}.plb-hd small{font-size:10px;font-weight:800;opacity:.6}
+.plb svg{width:100%;height:auto;overflow:visible}
+.plb-g rect{transform-box:fill-box;transform-origin:50% 100%;animation:plbGrow .5s var(--d) cubic-bezier(.3,1.3,.5,1) both}
+.plb-g.up rect{fill:#2fae66}.plb-g.dn rect{fill:#e2544f}.plb-g.dn rect{transform-origin:50% 0}.plb-g.tot rect{fill:#e8a812}
+.plb-v{font:900 11px "Courier New",monospace;fill:#2a2418;text-anchor:middle;animation:plbIn .3s calc(var(--d) + .35s) both}.plb-n{font-size:8.5px;font-weight:900;fill:#5a5040;text-anchor:middle}
+.plb-ln{stroke:#8a7e66;stroke-width:1;stroke-dasharray:2 2}.plb-zero{stroke:#2a2418;stroke-width:1;opacity:.35}
+@keyframes plbGrow{from{transform:scaleY(0)}}@keyframes plbIn{from{opacity:0}}
+.plb-tb{display:flex;flex-direction:column;gap:2px;font-size:11.5px}.plb-tb span{display:flex;justify-content:space-between;align-items:baseline;padding:2px 2px;border-bottom:1px dotted rgb(42 36 24 / .2)}
+.plb-tb em{font-style:normal;font-weight:800}.plb-tb em i{font-style:normal;font-size:9.5px;font-weight:700;opacity:.6;margin-left:5px}.plb-tb b{font:900 13px "Courier New",monospace}.plb-tb b.up{color:#1f8a4e}.plb-tb b.dn{color:#c0342f}
+.plb-tb .plb-sum{border-bottom:0;border-top:2px solid #2a2418;margin-top:2px;padding-top:4px}.plb-tb .plb-sum b{font-size:16px;color:#a87400}
+.plb-tip{font-size:10.5px;font-weight:700;line-height:1.5;opacity:.85}
+@media (prefers-reduced-motion:reduce){.plb-g rect,.plb-v{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -13983,6 +13997,27 @@ function groFx(prev){ const me=myIndex(); let up=null;
   if(up) setTimeout(()=>{ if(!G||G.phase!=='reveal') return; document.querySelectorAll('.gro-rb').forEach(e=>e.remove()); const A=GRO_S[up.a], B=GRO_S[up.b], r=document.createElement('div'); r.className='gro-rb'; r.setAttribute('role','status');
     r.innerHTML=`<b>🏗️ お店が 成長！</b><span class="gro-st"><i>${A.ic}</i><small>${A.n}</small><u>→</u><i class="gro-new">${B.ic}</i><small>${B.n}</small></span><em>${up.b===3?'もうけを つみかさねて、とうとう 本社ビルに！':'もうけを また お店に つかうと（投資）、もっと 大きく なれる'}</em>`;
     document.body.appendChild(r); try{ sfx('coin'); }catch(e){} setTimeout(()=>r.remove(),reduced()?2600:3000); }, reduced()?200:1750); }
+/* ---- 🧾 試合の 決算書：結果画面で、あなたの 点数が どう できたかを 滝グラフ（ウォーターフォール）で 見せる。
+   プラスの NEWS（本業の もうけ）→ マイナスの NEWS（本業の 損）→ 独占・作戦・2倍などの 上のせ → 被りなどで へった 分 →（その他）→ 最終の 点数。
+   棒は 左から 順に のびる。点数の 内訳なので「売上・費用」とは 呼ばず、ことばは 子ども向けに ---- */
+function plbPanel(){ try{ const me=myIndex(); if(me<0||!G) return ''; const p=G.players[me], U=p.used||[]; if(!U.length) return '';
+  let up=0, dn=0, bo=0, cu=0, sum=0; U.forEach(u=>{ const b=+u.base||0, d=(+u.total||0)-b; if(b>0) up+=b; else dn+=b; if(d>0) bo+=d; else cu+=d; sum+=(+u.total||0); });
+  const ot=(p.score||0)-sum;
+  const rows=[{n:'プラスの NEWS',s:'本業の もうけ',v:up,c:'up'},{n:'マイナスの NEWS',s:'本業の 損',v:dn,c:'dn'},{n:'上のせ',s:'独占・作戦・2倍',v:bo,c:'up'},{n:'へった 分',s:'被り など',v:cu,c:'dn'}];
+  if(ot) rows.push({n:"その他",s:"決算・契約 など",v:ot,c:ot>0?"up":"dn"}); for(let i=rows.length-1;i>=2;i--) if(!rows[i].v) rows.splice(i,1);
+  let run=0; const bars=rows.map(r=>{ const a=run; run+=r.v; return {...r,a,b:run}; }); bars.push({n:'最終の 点数',s:'＝ あなたの 利益',v:run,c:'tot',a:0,b:run});
+  const lo=Math.min(0,...bars.map(x=>Math.min(x.a,x.b))), hi=Math.max(1,...bars.map(x=>Math.max(x.a,x.b)));
+  const W=330,H=150,T=16,B=118,n=bars.length,cw=W/n,bw=Math.min(36,cw*.6), y=v=>T+(hi-v)/(hi-lo)*(B-T);
+  const svg=bars.map((x,i)=>{ const cx=cw*i+cw/2, y1=y(Math.max(x.a,x.b)), y2=y(Math.min(x.a,x.b)), hgt=Math.max(2,y2-y1), lab=x.c==='tot'?String(x.v):(x.v>0?'+':'')+x.v;
+    const link=i<n-1?`<line x1="${(cx+bw/2).toFixed(1)}" x2="${(cw*(i+1)+cw/2-bw/2).toFixed(1)}" y1="${y(x.b).toFixed(1)}" y2="${y(x.b).toFixed(1)}" class="plb-ln"/>`:'';
+    return `<g class="plb-g ${x.c}" style="--d:${(i*.28).toFixed(2)}s"><rect x="${(cx-bw/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${hgt.toFixed(1)}" rx="4"/><text x="${cx.toFixed(1)}" y="${(y1-4).toFixed(1)}" class="plb-v">${lab}</text><text x="${cx.toFixed(1)}" y="${B+14}" class="plb-n">${x.n.replace(/ /g,'')}</text></g>${link}`; }).join('');
+  const zero=`<line x1="0" x2="${W}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" class="plb-zero"/>`;
+  const best=rows.filter(r=>r.v!==0).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v))[0];
+  const tip=bo>up?'上のせ（独占や作戦）の 力が、本業の もうけより 大きかった！ 読み合いで かせいだ 試合':dn+cu<=-Math.max(4,up/2)?'へった 分が 大きかった。もうけを 守る ことも 経営の だいじな 力':'NEWSを 読んで 本業で しっかり かせいだ 試合';
+  return `<section class="plb"><div class="plb-hd"><b>🧾 この試合の 決算書</b><small>点数の 内訳</small></div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="点数の内訳：${rows.map(r=>r.n.replace(/ /g,'')+(r.v>0?'+':'')+r.v).join('、')}、最終${run}点">${zero}${svg}</svg>
+    <div class="plb-tb">${rows.map(r=>`<span><em>${r.n}<i>${r.s}</i></em><b class="${r.c}">${r.v>0?'+':''}${r.v}</b></span>`).join('')}<span class="plb-sum"><em>最終の 点数<i>＝ 利益</i></em><b>${run}</b></span></div>
+    <small class="plb-tip">💡 ${tip}。会社も 1年の 終わりに こうやって「どこで もうけて、どこで 損したか」を 決算書に まとめるよ</small></section>`; }catch(e){ return ''; } }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19766,7 +19801,7 @@ function finalView(){
       ${G.kmT?`<button class="dgx-open km-open" onclick="kmOpenLast()"><i>📖</i><span><b>この試合が4コマまんがに！</b><small>ミオの4コマ 第${(S.prof.km||[]).slice(-1)[0]?.no||''}話を読む</small></span></button>`:''}
       <div class="row" style="justify-content:center"><button class="btn big pb-btn" onclick="photoShoot()">📸 記念撮影</button>${myIndex()>=0?'<button class="btn cyan big" onclick="openResultCard()">画像カード</button><button class="btn big" onclick="shareResult()">テキストでシェア</button>':''}${G.online&&!G.host?'<span class="note">ホストの操作を待っています</span><button class="btn big" onclick="leaveRoom()">退出</button>':`<button class="btn gold big pulse" onclick="restartGame()">もう一戦！</button><button class="btn big" onclick="quit()">${G.online?'ロビーへ':'タイトルへ'}</button>`}</div></section>
     ${prdNote()}${pcNewPanel()}${mcStripPanel()}${endTalk()}${mioFinal()}${autoDiffNote()}${bondUpPanel()}${cgUpPanel()}${mailFinPanel()}${townFinPanel()}${recBrokePanel()}${goalPanel()}${labWinPanel()}${G.partyGot?`<section class="trwin" style="--rc:#ff9ad9"><span class="rva">🎉</span><span><span class="label">PARTY</span><b>みんなで遊んだボーナス</b><span class="note">この端末に +${G.partyGot.coin}コイン・+${G.partyGot.xp}XP（みんなで${G.partyGot.n}回目）</span></span></section>`:''}${boardPanel()}${G.reward&&G.reward.wm&&G.reward.wm.cleared.length?`<section class="trwin" style="--rc:#a77bff"><span class="rva">📅</span><span><span class="label">WEEKLY MISSION</span><b>${G.reward.wm.cleared.map(esc).join('・')} 達成！</b><span class="note">週間ミッション +${G.reward.wm.coin}コイン</span></span></section>`:''}${G.reward&&G.reward.luck?`<section class="trwin" style="--rc:var(--i${G.reward.luck.ind})"><span class="rva">🍀</span><span><span class="label">LUCKY</span><b>ラッキー産業で独占！</b><span class="note">今日のラッキー産業「${IND[G.reward.luck.ind]}」で独占して +${G.reward.luck.coin}コイン</span></span></section>`:''}${seasonWin()}${G.reward&&G.reward.trb?`<section class="trwin" style="--rc:${CHARS[G.reward.trk].c}"><span class="rva">${chIc(CHARS[G.reward.trk])}</span><span><span class="label">TODAY'S RIVAL</span><b>${G.reward.trk}を撃破！</b><span class="note">今日のライバルボーナス +${G.reward.trb}コイン</span></span></section>`:''}
-    ${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
+    ${plbPanel()}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
     ${rewardPanel()}
     ${fbPanel()}
     ${finNav()}
