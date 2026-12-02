@@ -7188,6 +7188,20 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .plb-tb .plb-sum{border-bottom:0;border-top:2px solid #2a2418;margin-top:2px;padding-top:4px}.plb-tb .plb-sum b{font-size:16px;color:#a87400}
 .plb-tip{font-size:10.5px;font-weight:700;line-height:1.5;opacity:.85}
 @media (prefers-reduced-motion:reduce){.plb-g rect,.plb-v{animation:none}}
+/* 📈 AZAKEI 株価ボード */
+.stx{margin:6px 0;border-radius:14px;background:#0b1020;box-shadow:inset 0 0 0 1px rgb(120 200 255 / .25);overflow:hidden}
+.stx-h{display:flex;align-items:baseline;gap:6px;width:100%;padding:7px 10px;border:0;background:linear-gradient(90deg,#10203a,#0b1020);color:#cfe8ff;text-align:left;cursor:pointer}.stx-h b{font-size:12px}.stx-h small{font-size:9.5px;opacity:.6;flex:1}.stx-h span{font-size:10px;font-weight:900;opacity:.75}
+.stx-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgb(120 200 255 / .12)}
+.stx-c{position:relative;min-width:0;width:auto;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:0 4px;padding:5px 7px;background:#0b1020;font-family:"Courier New",monospace;animation:stxIn .4s var(--d) both}
+.stx-n{grid-column:1/3;display:flex;align-items:center;gap:4px;font:800 9.5px var(--font,sans-serif);color:#9fb3cc}.stx-n i{width:7px;height:7px;border-radius:2px;background:var(--ic)}
+.stx-c b{font-size:15px;color:#fff}.stx-c em{font-style:normal;font-size:10.5px;font-weight:900;text-align:right}
+.stx-c svg{grid-column:1/3;width:100%;height:14px}.stx-c polyline{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;stroke:#7a8aa0}
+.stx-c.stx-up em{color:#3ee07a}.stx-c.stx-up polyline{stroke:#3ee07a}.stx-c.stx-dn em{color:#ff6a6a}.stx-c.stx-dn polyline{stroke:#ff6a6a}.stx-c.stx-fl em{color:#9fb3cc}
+.stx-c.stx-up{animation:stxIn .4s var(--d) both,stxUp 1s calc(var(--d) + .3s) both}.stx-c.stx-dn{animation:stxIn .4s var(--d) both,stxDn 1s calc(var(--d) + .3s) both}
+.stx-c.stx-mine{box-shadow:inset 0 0 0 1.5px var(--gold-t,#ffc83a)}.stx-c u{position:absolute;top:3px;right:4px;text-decoration:none;font:900 8px var(--font,sans-serif);color:#2a1a0a;background:var(--gold-t,#ffc83a);padding:0 4px;border-radius:99px}
+@keyframes stxIn{from{opacity:0;transform:translateY(4px)}}@keyframes stxUp{0%{background:rgb(62 224 122 / .35)}100%{background:#0b1020}}@keyframes stxDn{0%{background:rgb(255 106 106 / .35)}100%{background:#0b1020}}
+.stx-tip{display:block;padding:5px 10px 7px;font-size:10px;font-weight:700;line-height:1.5;color:#cfe8ff;opacity:.85}
+@media (prefers-reduced-motion:reduce){.stx-c,.stx-c.stx-up,.stx-c.stx-dn{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14018,6 +14032,19 @@ function plbPanel(){ try{ const me=myIndex(); if(me<0||!G) return ''; const p=G.
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="点数の内訳：${rows.map(r=>r.n.replace(/ /g,'')+(r.v>0?'+':'')+r.v).join('、')}、最終${run}点">${zero}${svg}</svg>
     <div class="plb-tb">${rows.map(r=>`<span><em>${r.n}<i>${r.s}</i></em><b class="${r.c}">${r.v>0?'+':''}${r.v}</b></span>`).join('')}<span class="plb-sum"><em>最終の 点数<i>＝ 利益</i></em><b>${run}</b></span></div>
     <small class="plb-tip">💡 ${tip}。会社も 1年の 終わりに こうやって「どこで もうけて、どこで 損したか」を 決算書に まとめるよ</small></section>`; }catch(e){ return ''; } }
+/* ---- 📈 AZAKEI 株価ボード（架空）：OPEN！の あと、6つの 産業の「株価」が NEWSで 動く ようすを 見せる（見た目だけ・点数とは 関係なし）。
+   スタートは 全部 100。毎ターン、その NEWSの 点数 1あたり 4%（+3なら +12%、−2なら −8%）動く。
+   今ターンの 上がり下がり（%）・小さな 折れ線・あなたが 出した 産業に しるし。たたむ ことも できる（S.prof.stxOff で 記憶） ---- */
+function stxSeries(){ const ids=(G.log&&G.log.length?G.log:G.deck.slice(0,G.turn+1)); const tb=G.cfg.table;
+  return IND.map((_,c)=>{ let v=100; const s=[100]; ids.forEach(n=>{ const r=tb[n]; const d=r?(+r[c]||0):0; v=Math.max(5,v*(1+d*.04)); s.push(v); }); return s; }); }
+function stxBoard(){ try{ if(!G||!G.cfg||!G.cfg.table) return ''; const off=!!(S.prof&&S.prof.stxOff); const me=myIndex(), mp=me>=0?G.players[me].pick:null;
+  const S2=stxSeries(); const rows=S2.map((s,c)=>{ const now=s[s.length-1], pr=s[s.length-2]||100, ch=(now/pr-1)*100;
+    const mn=Math.min(...s), mx=Math.max(...s), W=46,H=16, pts=s.map((v,k)=>`${(k/(Math.max(1,s.length-1))*W).toFixed(1)},${(H-(mx===mn?H/2:(v-mn)/(mx-mn)*H)).toFixed(1)}`).join(' ');
+    const cls=ch>0.05?'stx-up':ch<-0.05?'stx-dn':'stx-fl';
+    return `<div class="stx-c ${cls}${c===mp?' stx-mine':''}" style="--d:${(c*.08).toFixed(2)}s;--ic:var(--i${c})"><span class="stx-n"><i></i>${IND[c]}</span><b>${now.toFixed(0)}</b><em>${cls==='stx-up'?'▲':cls==='stx-dn'?'▼':'－'}${Math.abs(ch).toFixed(0)}%</em><svg viewBox="-1 -1 ${W+2} ${H+2}" aria-hidden="true"><polyline points="${pts}"/></svg>${c===mp?'<u>あなた</u>':''}</div>`; }).join('');
+  const best=S2.map((s,c)=>({c,v:s[s.length-1]})).sort((a,b)=>b.v-a.v)[0];
+  return `<section class="stx${off?' off':''}"><button class="stx-h" onclick="stxTog()" aria-expanded="${!off}"><b>📈 AZAKEI 株価ボード</b><small>架空・NEWSで 動く</small><span>${off?'ひらく ▾':'たたむ ▴'}</span></button>${off?'':`<div class="stx-g">${rows}</div><small class="stx-tip">💡 いま 一番 高いのは ${IND[best.c]}（${best.v.toFixed(0)}）。株価は、ニュースで「この会社は もうかりそう」と みんなが 思うと 上がるよ</small>`}</section>`; }catch(e){ return ''; } }
+function stxTog(){ try{ S.prof.stxOff=!S.prof.stxOff; saveProfile(); sfx('click'); render(); }catch(e){} }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19781,7 +19808,7 @@ function revealDock(){
   }).join('');
   const dmin=dockMinOn(), dan=G.dkAnim; G.dkAnim=null; const mp=G.players[myIndex()]; let sum=''; if(dmin&&mp){ try{ sum=dockSum(mp); }catch(e){} }
   return `<div class="dock rv${dmin?' min':''}${dan?' dk-'+dan:''}">${dockGrab(dmin)}${sum}<div class="dk-info">${guideTip()}${stepBar('reveal')}</div>${myResultBar()}<div class="dk-info">${raceBar()}${mioTurn()}</div><div class="row spread"><h3>OPEN！ 市場の結果</h3><span class="note">MVP：<b style="color:var(--gold-t)">${mvp} ${sgn(best)}</b></span></div>
-    ${liveBox()}
+    ${liveBox()}${stxBoard()}
     <div class="board">${lanes}</div><div class="dk-info">${whyBox(G.deck[G.turn], G.cfg.table[G.deck[G.turn]])}${cpuWhy()}</div>${emoteBar()}
     <div class="actions" style="justify-content:flex-end">${G.online&&!G.host?'<span class="note">ホストが次へ進めます…</span>':`<button class="btn gold big pulse" style="flex:1 1 auto;max-width:360px" onclick="nextTurn()">${G.turn===TURNS-1?'最終結果へ':'次のターンへ'}</button>`}</div></div>`;
 }
