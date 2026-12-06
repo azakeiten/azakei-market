@@ -7345,6 +7345,23 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 @keyframes dkxGlow{to{box-shadow:inset 0 0 0 1.5px #ffd84a,0 0 12px rgb(255 216 74 / .55)}}
 @keyframes dkxOpen{from{opacity:0;transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.dkx-gold,.dkx-b{animation:none!important}}
+/* ⏳ タイムスリップ */
+.tsl{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:1px;margin:4px auto 8px;padding:10px 16px 9px;max-width:340px;border-radius:16px;background:radial-gradient(ellipse at 50% 50%,#3a2410,#120a04 75%);color:#ffe9c0;box-shadow:inset 0 0 0 1.5px rgb(255 200 120 / .45),0 10px 26px rgb(0 0 0 / .4)}
+.tsl-fut{background:radial-gradient(ellipse at 50% 50%,#0e2a44,#040a14 75%);color:#c8f4ff;box-shadow:inset 0 0 0 1.5px rgb(120 230 255 / .5),0 10px 26px rgb(0 0 0 / .4)}
+.tsl-tun{position:absolute;inset:-60%;background:repeating-radial-gradient(circle,transparent 0 14px,rgb(255 200 120 / .16) 15px 17px);animation:tslTun 1.2s linear infinite;pointer-events:none}
+.tsl-fut .tsl-tun{background:repeating-radial-gradient(circle,transparent 0 14px,rgb(120 230 255 / .18) 15px 17px)}
+.tsl-end .tsl-tun{animation:none;opacity:.35}
+.tsl>*:not(.tsl-tun){position:relative}
+.tsl-lb{font-size:10.5px;font-weight:900;letter-spacing:.04em;opacity:.85}
+.tsl-yw{display:flex;align-items:baseline;gap:2px}.tsl-y{font:900 46px/1 "Courier New",monospace;font-variant-numeric:tabular-nums;text-shadow:0 0 14px currentColor}.tsl-yw small{font-size:15px;font-weight:900}
+.tsl:not(.tsl-end) .tsl-y{filter:blur(.6px)}
+.tsl-end .tsl-yw{animation:tslStamp .45s cubic-bezier(.3,1.6,.5,1) both}
+.tsl-er{padding:1px 9px;border-radius:99px;background:#c8321e;color:#fff;font-size:12px;font-weight:900;opacity:0;transform:scale(.6)}
+.tsl-end .tsl-er{opacity:1;transform:none;transition:opacity .25s .15s,transform .35s .15s cubic-bezier(.3,1.6,.5,1)}
+.tsl-gap{font-size:11px;font-weight:800;opacity:.85}
+@keyframes tslTun{from{transform:scale(1)}to{transform:scale(1.35)}}
+@keyframes tslStamp{0%{transform:scale(1.35)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.tsl-tun,.tsl-end .tsl-yw{animation:none!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14349,6 +14366,23 @@ function dkxBar(){ try{ if(!G||G.phase!=='choose'||G.online) return ''; const ch
   const body=G.dkx==='kik'?kikGauge():G.dkx==='yrd'?yrdRadar(true):'';
   return `<div class="dkx"><div class="dkx-r">${ch.join('')}<span class="dkx-h">${G.dkx?'タップで とじる':'タップで くわしく'}</span></div>${body?`<div class="dkx-b">${body}</div>`:''}</div>`; }catch(e){ return ''; } }
 function dkxTog(k){ try{ G.dkx=G.dkx===k?null:k; sfx('click'); render(); }catch(e){} }
+/* ---- ⏳ タイムスリップ（歴史モード・未来編の NEWS 演出の 頭）：年の 数字が 前の できごとの 年から ぐるぐる 回って 止まる。
+   1ターンめは「いま」の 年から 出発。和暦（昭和・平成・令和）と「○年後」を そえる。ターンごとに 1回だけ 回す（G.tslK） ---- */
+function tslEra(y){ if(y>new Date().getFullYear()) return ''; return y<1989?`昭和${y-1925}年`:y<2019?`平成${y-1988}年`:`令和${y-2018}年`; }
+function tslHTML(n){ try{ const y=yearOf(n); if(typeof y!=='number') return ''; const now=new Date().getFullYear();
+  const prev=G.turn>0&&G.deck[G.turn-1]!=null?yearOf(G.deck[G.turn-1]):now, d=y-prev, key=G.turn+':'+n, run=G.tslK!==key;
+  const gap=G.turn===0?(d<0?`いまから ${-d}年 まえへ`:d>0?`いまから ${d}年 あとへ`:'いまの 年'):(d>0?`前の できごとから ${d}年後`:'同じ 年の できごと');
+  if(run) setTimeout(()=>tslRun(key,prev,y),60);
+  const era=tslEra(y);
+  return `<div class="tsl${run?'':' tsl-end'}${G.cfg.fut?' tsl-fut':''}" data-k="${key}"><i class="tsl-tun" aria-hidden="true"></i><span class="tsl-lb">⏳ ${d<0?'タイムスリップ（むかしへ）':'タイムスリップ'}</span>
+    <span class="tsl-yw"><b class="tsl-y">${run?prev:y}</b><small>年</small></span>${era?`<span class="tsl-er">${era}</span>`:''}<span class="tsl-gap">${gap}</span></div>`; }catch(e){ return ''; } }
+function tslRun(key,from,to){ const el=document.querySelector(`.tsl[data-k="${key}"]`); if(!el||!G||G.tslK===key) return; G.tslK=key;
+  const yb=el.querySelector('.tsl-y'), D=reduced()?0:Math.min(1400,500+Math.abs(to-from)*14), t0=Date.now(); let last=from;
+  if(!D){ yb.textContent=to; el.classList.add('tsl-end'); return; }
+  const tm=setInterval(()=>{ const k=Math.min(1,(Date.now()-t0)/D), e=1-Math.pow(1-k,3), v=Math.round(from+(to-from)*e);
+    const b=document.querySelector(`.tsl[data-k="${key}"] .tsl-y`); if(!b){ clearInterval(tm); return; }
+    if(v!==last){ b.textContent=v; if(Math.abs(v-last)>=1 && (v%3===0)) { try{ sfx('tick'); }catch(e){} } last=v; }
+    if(k>=1){ clearInterval(tm); const w=document.querySelector(`.tsl[data-k="${key}"]`); if(w) w.classList.add('tsl-end'); try{ sfx('slam'); }catch(e){} } },40); }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19833,7 +19867,7 @@ function newsIntro(n){
   }
   if(G.cfg.hist){  // 歴史モード：号外の新聞が回って飛んでくる
     return `<div class="overlay intro news-paper${quake(n)}" onclick="endIntro()"><div class="np-rays"></div>${newsFx(n)}<div class="box">
-      <div class="np-turn">${turnLabel()}</div>
+      <div class="np-turn">${turnLabel()}</div>${tslHTML(n)}
       <div class="np"><div class="np-mast"><span>AZAKEI 経済新聞</span><span class="gogai">号外</span></div>
         <div class="np-yr">${yearOf(n)}<small>年</small></div><div class="np-h">${nm(n)}</div><div class="np-row"><p class="np-d">${HIST[n].d}</p><figure class="np-ph">${newsArtAuto(HIST[n].n,G.cfg.table[n])}</figure></div></div>
       ${impactChips(n,'ip-paper')}${introMkt()}${skip}</div></div>`;
