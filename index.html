@@ -7266,6 +7266,51 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 @keyframes ocnBob{50%{transform:translateY(-3px) rotate(-6deg)}}
 @keyframes ocnWave{to{transform:translateX(60px)}}
 @media (prefers-reduced-motion:reduce){.ocn-t,.ocn-fs b,.ocn-wv{animation:none!important}}
+/* 📼 試合リプレイ */
+.rpy-btn{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0;padding:10px 12px;border:0;border-radius:16px;background:linear-gradient(120deg,#2a1440,#120a24);color:#fbe9ff;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgb(255 140 220 / .4)}
+.rpy-btn:focus-visible{outline:3px solid #ff8ad8;outline-offset:2px}
+.rpy-reel{flex:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#120a24 0 4px,transparent 5px),radial-gradient(circle at 50% 22%,#120a24 0 4px,transparent 5px),radial-gradient(circle at 78% 62%,#120a24 0 4px,transparent 5px),radial-gradient(circle at 22% 62%,#120a24 0 4px,transparent 5px),#ff8ad8;box-shadow:0 0 0 3px #3a1d55;animation:yrdSpin 4s linear infinite}
+.rpy-bt{flex:1;display:flex;flex-direction:column;gap:1px}.rpy-bt b{font-size:13.5px}.rpy-bt small{font-size:10px;opacity:.7}.rpy-btn>i{font-style:normal;font-weight:900;font-size:18px;color:#ff8ad8}
+.rpy-ov{position:fixed;inset:0;z-index:320;display:flex;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#2a1640,#07040f 70%);color:#f4ecff;animation:rpyFade .3s ease both}
+.rpy-box{position:relative;display:flex;flex-direction:column;gap:8px;width:100%;max-width:520px;height:100%;padding:18px 12px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
+.rpy-box::before,.rpy-box::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgb(255 255 255 / .12) 10px 18px);pointer-events:none}.rpy-box::before{top:4px}.rpy-box::after{bottom:4px}
+.rpy-top{display:flex;align-items:center;gap:8px}.rpy-top b{font:900 15px "Courier New",monospace;letter-spacing:.06em;color:#ff8ad8}.rpy-top span{flex:1;font:900 12px "Courier New",monospace;opacity:.75}
+.rpy-x{width:40px;height:40px;border:0;border-radius:50%;background:rgb(255 255 255 / .1);color:#fff;font-size:16px;cursor:pointer}
+.rpy-nc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 10px;border-radius:14px;background:linear-gradient(180deg,#fff6dc,#f2dfb0);color:#2a1a0a;box-shadow:0 8px 22px rgb(0 0 0 / .45);animation:rpyNews calc(.5s / var(--sp)) cubic-bezier(.3,1.3,.5,1) both}
+.rpy-nc small{font:900 10px "Courier New",monospace;color:#a0461a}.rpy-nc b{font-size:17px;text-align:center;line-height:1.3}
+.rpy-nc.rpy-fn{background:linear-gradient(180deg,#ffe27a,#ffb53a)}
+.rpy-lanes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.rpy-ln{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:186px;padding:6px 2px;border-radius:12px;background:rgb(255 255 255 / .05);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .08);transition:background .4s,box-shadow .4s}
+.rpy-lh{display:flex;flex-direction:column;align-items:center;gap:1px}.rpy-lh i{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--ic);color:#fff}.rpy-lh i svg{width:16px;height:16px}.rpy-lh small{font-size:9px;font-weight:800;opacity:.75}
+.rpy-lh em{font:900 13px "Courier New",monospace;font-style:normal;color:#9fb3cc}.rpy-lh em.p{color:#5cf09a}.rpy-lh em.m{color:#ff7a7a}
+.rpy-tk{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.rpy-tok{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--sc) 55%,#fff),var(--sc));color:#1a1030;font-weight:900;font-size:14px;box-shadow:0 3px 0 rgb(0 0 0 / .35);animation:rpyDrop calc(.55s / var(--sp)) calc(var(--d) / var(--sp)) cubic-bezier(.3,1.5,.5,1) both}
+.rpy-tok.rpy-me{box-shadow:0 0 0 2.5px #ffd84a,0 0 12px #ffd84a}
+.rpy-tok u{position:absolute;right:-9px;bottom:-6px;padding:0 4px;border-radius:99px;background:#1a1030;color:#cfd8e6;text-decoration:none;font:900 10px "Courier New",monospace;animation:rpyPop calc(.4s / var(--sp)) calc((var(--d) + .7s) / var(--sp)) both}.rpy-tok u.p{color:#5cf09a}.rpy-tok u.m{color:#ff7a7a}
+.rpy-lf{min-height:16px;font-size:9.5px;font-weight:900;white-space:nowrap;animation:rpyPop calc(.4s / var(--sp)) calc(1.25s / var(--sp)) both}
+.rpy-mono{animation:rpyGold calc(.6s / var(--sp)) calc(1.2s / var(--sp)) both}.rpy-mono .rpy-lf{color:#ffd84a}
+.rpy-clash{animation:rpyRed calc(.6s / var(--sp)) calc(1.2s / var(--sp)) both}.rpy-clash .rpy-lf{color:#ff8a8a}.rpy-clash .rpy-tok{animation:rpyDrop calc(.55s / var(--sp)) calc(var(--d) / var(--sp)) cubic-bezier(.3,1.5,.5,1) both,rpyShake calc(.45s / var(--sp)) calc(1.25s / var(--sp)) both}
+.rpy-race{position:relative;flex:none}
+.rpy-row{position:absolute;left:0;right:0;height:22px;display:grid;grid-template-columns:62px minmax(0,1fr) 36px;align-items:center;gap:6px;transition:top .5s ease}
+.rpy-rn{font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rpy-row.rpy-me .rpy-rn{color:#ffd84a}
+.rpy-rb{height:14px;border-radius:7px;background:rgb(255 255 255 / .07);overflow:hidden}.rpy-rb i{display:block;height:100%;width:0;border-radius:7px;background:var(--sc);transition:width .8s cubic-bezier(.3,1.2,.5,1)}
+.rpy-row b{font:900 14px "Courier New",monospace;text-align:right}.rpy-row.rpy-lead b::before{content:"👑";font-size:11px;margin-right:2px}
+.rpy-ctl{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:6px}
+.rpy-cb{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:#ff8ad8;color:#2a0f30;font-weight:900;font-size:15px;cursor:pointer}
+.rpy-chips{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.rpy-chips button{flex:none;min-width:44px;height:36px;padding:0 8px;border:0;border-radius:10px;background:rgb(255 255 255 / .09);color:#f4ecff;font:900 12px "Courier New",monospace;cursor:pointer}.rpy-chips button.on{background:#fff;color:#2a0f30}
+.rpy-cm{min-height:42px;margin:0;padding:8px 11px;border-radius:12px;background:rgb(255 255 255 / .06);font-size:12px;font-weight:700;line-height:1.55;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}.rpy-cm.on{opacity:1;transform:none}
+.rpy-fin{display:flex;flex-direction:column;gap:6px;padding:4px 0}
+.rpy-pod{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;background:rgb(255 255 255 / .07);box-shadow:inset 4px 0 0 var(--sc);animation:rpyNews .5s var(--d) cubic-bezier(.3,1.3,.5,1) both}
+.rpy-pod span{font-size:22px;text-align:center;font-weight:900}.rpy-pod b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rpy-pod em{font:900 17px "Courier New",monospace;font-style:normal}.rpy-pod.rpy-me{background:rgb(255 216 74 / .16);box-shadow:inset 4px 0 0 #ffd84a,0 0 0 1.5px #ffd84a}
+.rpy-note{display:block;font-size:10px;opacity:.6;text-align:center}
+@keyframes rpyFade{from{opacity:0}}
+@keyframes rpyNews{from{opacity:0;transform:translateY(-18px) rotate(-3deg) scale(.9)}}
+@keyframes rpyDrop{from{opacity:0;transform:translateY(-70px)}}
+@keyframes rpyPop{from{opacity:0;transform:scale(.4)}}
+@keyframes rpyShake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes rpyGold{to{background:rgb(255 216 74 / .16);box-shadow:inset 0 0 0 2px #ffd84a,0 0 14px rgb(255 216 74 / .35)}}
+@keyframes rpyRed{to{background:rgb(255 90 90 / .14);box-shadow:inset 0 0 0 2px #ff6a6a}}
+@media (prefers-reduced-motion:reduce){.rpy-reel,.rpy-ov,.rpy-nc,.rpy-tok,.rpy-tok u,.rpy-lf,.rpy-pod{animation:none!important}.rpy-mono{background:rgb(255 216 74 / .16)}.rpy-clash{background:rgb(255 90 90 / .14)}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14181,6 +14226,62 @@ function ocnPanel(){ try{ const me=myIndex(); if(me<0||!G||!G.players) return ''
     <div class="ocn-g">${tiles}</div>
     <div class="ocn-st"><span class="ocn-sb"><b>${B.length}</b>回 青い海<small>1回 平均 ${f1(ab)}点</small></span><span class="ocn-sr"><b>${R.length}</b>回 赤い海<small>1回 平均 ${f1(ar)}点</small></span>${rh.length?`<span class="ocn-sy"><b>${hit}/${rh.length}</b>レーダーの 予想<small>🎯 当たり・💨 はずれ</small></span>`:''}</div>
     <p class="ocn-w">${msg}</p><p class="ocn-k">📘 ライバルが 多くて 競争が はげしい 市場を「レッドオーシャン（赤い海）」、ライバルが 少ない 市場を「ブルーオーシャン（青い海）」と よぶ ことが あるよ。</p></section>`; }catch(e){ return ''; } }
+/* ---- 📼 試合リプレイ（結果画面のボタン → 全画面）：ターンごとに NEWS → みんなの コマが 出した 産業へ 落ちる（独占＝金、かぶり＝赤く ゆれる）
+   → 点数の 棒グラフレースが 動く。▶/❚❚・1x/2x・ターンへ ジャンプ・最後は 表彰台。データは 開いた ときに コピー（G が 変わっても だいじょうぶ） ---- */
+let RPY=null;
+function rpyData(){ const ld=logDeck(), me=myIndex();
+  const P=G.players.map((p,i)=>({n:String(p.name).replace(/^CPU\s*/,''), s:(p.seat||0)%6, me:i===me, u:(p.used||[]).slice(), sc:p.score}));
+  const N=Math.max(0,...P.map(p=>p.u.length)), T=[];
+  for(let t=0;t<N;t++){ const n=ld[t]; T.push({n, nm:n!=null?String(nm(n)):'？', y:G.cfg.hist&&n!=null?yearOf(n):null, row:n!=null&&G.cfg.table&&G.cfg.table[n]?G.cfg.table[n].slice():null,
+    picks:P.map(p=>{ const u=p.u.find(x=>x.turn===t); return u?{c:u.ind,v:u.total||0}:null; })}); }
+  const cum=P.map(p=>{ let a=0; return T.map((_,t)=>{ const u=p.u.find(x=>x.turn===t); a+=u?(u.total||0):0; return a; }); });
+  return {P,T,cum,hist:!!G.cfg.hist}; }
+function rpyBtn(){ try{ if(!G||!G.players||!G.players.some(p=>p.used&&p.used.length)) return '';
+  return `<button class="rpy-btn" onclick="rpyOpen()"><span class="rpy-reel" aria-hidden="true"></span><span class="rpy-bt"><b>📼 この 試合を リプレイで 見る</b><small>早送りで ふりかえり・だれが どこで かぶったか</small></span><i aria-hidden="true">▶</i></button>`; }catch(e){ return ''; } }
+function rpyOpen(){ try{ rpyClose(); const d=rpyData(); if(!d.T.length) return; RPY={d,t:0,play:true,sp:1,tm:[]};
+  const {P,T,hist}=d, el=document.createElement('div'); el.className='rpy-ov'; el.id='rpyOv'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','試合リプレイ'); el.style.setProperty('--sp',1);
+  el.innerHTML=`<div class="rpy-box"><div class="rpy-top"><b>📼 REPLAY</b><span id="rpyT"></span><button class="rpy-x" onclick="rpyClose()" aria-label="とじる">✕</button></div>
+    <div class="rpy-news" id="rpyNews"></div><div class="rpy-stage" id="rpyLanes"></div>
+    <div class="rpy-race" id="rpyRace" style="height:${P.length*26}px">${P.map((p,i)=>`<div class="rpy-row${p.me?' rpy-me':''}" id="rpyR${i}" style="--sc:var(--s${p.s});top:${i*26}px"><span class="rpy-rn">${esc(p.n)}</span><span class="rpy-rb"><i></i></span><b>0</b></div>`).join('')}</div><p class="rpy-cm" id="rpyCm" aria-live="polite"></p>
+    <div class="rpy-ctl"><button id="rpyPl" class="rpy-cb" onclick="rpyToggle()" aria-label="再生／一時停止">❚❚</button><div class="rpy-chips">${T.map((x,t)=>`<button id="rpyC${t}" onclick="rpyGo(${t})">${hist&&x.y?x.y:'T'+(t+1)}</button>`).join('')}<button id="rpyC${T.length}" onclick="rpyGo(${T.length})">🏁</button></div><button id="rpySp" class="rpy-cb" onclick="rpySpeed()" aria-label="速さ">1x</button></div></div>`;
+  document.body.appendChild(el); document.addEventListener('keydown',rpyKey); try{ sfx('click'); }catch(e){} rpyStep(0); }catch(e){ console.warn(e); } }
+function rpyKey(e){ if(e.key==='Escape') rpyClose(); else if(e.key===' '){ e.preventDefault(); rpyToggle(); } else if(e.key==='ArrowRight'&&RPY) rpyGo(Math.min(RPY.t+1,RPY.d.T.length)); else if(e.key==='ArrowLeft'&&RPY) rpyGo(Math.max(RPY.t-1,0)); }
+function rpyClear(){ if(RPY){ RPY.tm.forEach(clearTimeout); RPY.tm=[]; } }
+function rpyClose(){ rpyClear(); document.removeEventListener('keydown',rpyKey); const o=document.getElementById('rpyOv'); if(o) o.remove(); RPY=null; }
+function rpyLater(ms,fn){ RPY.tm.push(setTimeout(()=>{ if(RPY) fn(); }, ms/RPY.sp)); }
+function rpyRace(vals){ const {P}=RPY.d, mx=Math.max(1,...vals.map(Math.abs)), ord=vals.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
+  ord.forEach((o,r)=>{ const el=document.getElementById('rpyR'+o.i); if(!el) return; el.style.top=(r*26)+'px'; el.querySelector('i').style.width=(Math.max(0,o.v)/mx*100).toFixed(1)+'%'; el.querySelector('b').textContent=o.v; el.classList.toggle('rpy-lead',r===0&&o.v>0); }); }
+function rpyStep(t){ if(!RPY) return; rpyClear(); RPY.t=t; const {P,T,cum,hist}=RPY.d, N=T.length, fin=t>=N;
+  document.querySelectorAll('.rpy-chips button').forEach((b,k)=>b.classList.toggle('on',k===t));
+  const tt=document.getElementById('rpyT'); if(tt) tt.textContent=fin?'FINAL':`${t+1} / ${N}`;
+  const pl=document.getElementById('rpyPl'); if(pl) pl.textContent=fin?'↺':RPY.play?'❚❚':'▶';
+  const nw=document.getElementById('rpyNews'), ln=document.getElementById('rpyLanes'); if(!nw||!ln) return;
+  if(fin){ const ord=P.map((p,i)=>({p,i})).sort((a,b)=>b.p.sc-a.p.sc);
+    nw.innerHTML=`<div class="rpy-nc rpy-fn"><small>GAME SET</small><b>🏁 さいごの 順位</b></div>`;
+    ln.innerHTML=`<div class="rpy-fin">${ord.map((o,r)=>`<div class="rpy-pod${o.p.me?' rpy-me':''}" style="--d:${(r*.18).toFixed(2)}s;--sc:var(--s${o.p.s})"><span>${['🥇','🥈','🥉'][r]||(r+1)+'位'}</span><b>${esc(o.p.n)}</b><em>${o.p.sc}pt</em></div>`).join('')}</div><small class="rpy-note">最後の 点には、ターンの 点の ほかの ボーナスも 入っています</small>`;
+    rpyRace(P.map(p=>p.sc)); rpyCm(`🎙️ 優勝は ${ord[0].p.n}（${ord[0].p.sc}点）！${(()=>{ const r=ord.findIndex(o=>o.p.me); return r>0?` あなたは ${r+1}位、トップまで ${ord[0].p.sc-ord[r].p.sc}点 だった`:r===0?' おめでとう！':''; })()}`); try{ sfx('fanfare'); }catch(e){} return; }
+  const x=T[t];
+  nw.innerHTML=`<div class="rpy-nc"><small>${hist&&x.y?x.y+'年':'NEWS · T'+(t+1)}</small><b>${esc(x.nm)}</b></div>`;
+  ln.innerHTML=`<div class="rpy-lanes">${IND.map((d,c)=>{ const who=x.picks.map((pk,i)=>pk&&pk.c===c?i:-1).filter(i=>i>=0), k=who.length, v=x.row?x.row[c]:null;
+    return `<div class="rpy-ln${k===1?' rpy-mono':k>=2?' rpy-clash':''}" style="--ic:var(--i${c})"><span class="rpy-lh"><i>${svg(c,2.4)}</i><small>${d.slice(0,2)}</small>${v!=null?`<em class="${v>0?'p':v<0?'m':''}">${sgn(v)}</em>`:''}</span>
+      <span class="rpy-tk">${who.map((i,j)=>{ const p=P[i], pk=x.picks[i]; return `<span class="rpy-tok${p.me?' rpy-me':''}" style="--sc:var(--s${p.s});--d:${(.45+i*.13).toFixed(2)}s" title="${esc(p.n)}">${esc(p.n.slice(0,1))}<u class="${pk.v>0?'p':pk.v<0?'m':''}">${sgn(pk.v)}</u></span>`; }).join('')}</span>
+      <span class="rpy-lf">${k===1?'独占！':k>=2?`かぶり×${k}`:''}</span></div>`; }).join('')}</div>`;
+  try{ sfx('flip'); }catch(e){}
+  const mi=P.findIndex(p=>p.me); if(mi>=0 && x.picks[mi] && x.picks.filter(pk=>pk&&pk.c===x.picks[mi].c).length===1) rpyLater(1250,()=>{ try{ sfx('coin'); }catch(e){} });
+  rpyCm(''); rpyLater(1600,()=>{ rpyRace(cum.map(a=>a[t])); rpyCm(rpyTalk(x)); });
+  if(RPY.play) rpyLater(3600,()=>rpyStep(t+1)); }
+function rpyCm(tx){ const e=document.getElementById('rpyCm'); if(!e) return; e.textContent=tx; e.classList.toggle('on',!!tx); }
+function rpyTalk(x){ const {P}=RPY.d, L=[];
+  IND.forEach((d,c)=>{ const who=x.picks.map((pk,i)=>pk&&pk.c===c?i:-1).filter(i=>i>=0); if(!who.length) return; const v=x.picks[who[0]].v;
+    if(who.length===1) L.push({w:v+5, t:`${P[who[0]].me?'あなた':P[who[0]].n}が ${d}で ひとりじめ（${sgn(v)}）`});
+    else L.push({w:who.length+3, t:`${d}に ${who.length}人が 集まって かぶった`}); });
+  const mine=P.findIndex(p=>p.me), mv=mine>=0&&x.picks[mine]?x.picks[mine].v:null;
+  return '🎙️ '+L.sort((a,b)=>b.w-a.w).slice(0,2).map(o=>o.t).join('。')+(mv!=null&&mv<0?`。あなたは ${sgn(mv)}… がまんの ターン`:'')+'。'; }
+function rpyGo(t){ if(!RPY) return; try{ sfx('click'); }catch(e){} rpyStep(t); }
+function rpyToggle(){ if(!RPY) return; if(RPY.t>=RPY.d.T.length){ RPY.play=true; rpyStep(0); return; }
+  RPY.play=!RPY.play; const pl=document.getElementById('rpyPl'); if(pl) pl.textContent=RPY.play?'❚❚':'▶';
+  if(RPY.play){ rpyClear(); rpyLater(500,()=>rpyStep(RPY.t+1)); } else rpyClear(); }
+function rpySpeed(){ if(!RPY) return; RPY.sp=RPY.sp===1?2:1; const o=document.getElementById('rpyOv'); if(o) o.style.setProperty('--sp',RPY.sp); const b=document.getElementById('rpySp'); if(b) b.textContent=RPY.sp+'x'; }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19965,7 +20066,7 @@ function finalView(){
       ${G.kmT?`<button class="dgx-open km-open" onclick="kmOpenLast()"><i>📖</i><span><b>この試合が4コマまんがに！</b><small>ミオの4コマ 第${(S.prof.km||[]).slice(-1)[0]?.no||''}話を読む</small></span></button>`:''}
       <div class="row" style="justify-content:center"><button class="btn big pb-btn" onclick="photoShoot()">📸 記念撮影</button>${myIndex()>=0?'<button class="btn cyan big" onclick="openResultCard()">画像カード</button><button class="btn big" onclick="shareResult()">テキストでシェア</button>':''}${G.online&&!G.host?'<span class="note">ホストの操作を待っています</span><button class="btn big" onclick="leaveRoom()">退出</button>':`<button class="btn gold big pulse" onclick="restartGame()">もう一戦！</button><button class="btn big" onclick="quit()">${G.online?'ロビーへ':'タイトルへ'}</button>`}</div></section>
     ${prdNote()}${pcNewPanel()}${mcStripPanel()}${endTalk()}${mioFinal()}${autoDiffNote()}${bondUpPanel()}${cgUpPanel()}${mailFinPanel()}${townFinPanel()}${recBrokePanel()}${goalPanel()}${labWinPanel()}${G.partyGot?`<section class="trwin" style="--rc:#ff9ad9"><span class="rva">🎉</span><span><span class="label">PARTY</span><b>みんなで遊んだボーナス</b><span class="note">この端末に +${G.partyGot.coin}コイン・+${G.partyGot.xp}XP（みんなで${G.partyGot.n}回目）</span></span></section>`:''}${boardPanel()}${G.reward&&G.reward.wm&&G.reward.wm.cleared.length?`<section class="trwin" style="--rc:#a77bff"><span class="rva">📅</span><span><span class="label">WEEKLY MISSION</span><b>${G.reward.wm.cleared.map(esc).join('・')} 達成！</b><span class="note">週間ミッション +${G.reward.wm.coin}コイン</span></span></section>`:''}${G.reward&&G.reward.luck?`<section class="trwin" style="--rc:var(--i${G.reward.luck.ind})"><span class="rva">🍀</span><span><span class="label">LUCKY</span><b>ラッキー産業で独占！</b><span class="note">今日のラッキー産業「${IND[G.reward.luck.ind]}」で独占して +${G.reward.luck.coin}コイン</span></span></section>`:''}${seasonWin()}${G.reward&&G.reward.trb?`<section class="trwin" style="--rc:${CHARS[G.reward.trk].c}"><span class="rva">${chIc(CHARS[G.reward.trk])}</span><span><span class="label">TODAY'S RIVAL</span><b>${G.reward.trk}を撃破！</b><span class="note">今日のライバルボーナス +${G.reward.trb}コイン</span></span></section>`:''}
-    ${plbPanel()}${ifvPanel()}${ocnPanel()}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
+    ${rpyBtn()}${plbPanel()}${ifvPanel()}${ocnPanel()}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
     ${rewardPanel()}
     ${fbPanel()}
     ${finNav()}
