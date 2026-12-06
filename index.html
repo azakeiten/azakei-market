@@ -7327,6 +7327,24 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .kik-sp .kik-now{height:100%;width:2px;background:#fff;opacity:.6;animation:kikBlink 1s steps(2) infinite}
 @keyframes kikBlink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.kik-sw,.kik-now{animation:none!important}}
+/* 📲 手札シートの 情報バー */
+.dkx{display:none}
+@media (max-width:640px){.dkx{display:block;margin:2px 0 6px}}
+.dkx-r{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.dkx-c{flex:none;display:flex;align-items:center;gap:4px;height:36px;padding:0 11px;border:0;border-radius:99px;background:rgb(255 255 255 / .08);color:var(--ink,#fff);font-size:12px;cursor:pointer;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .14);transition:transform .15s}
+.dkx-c:active{transform:scale(.95)}.dkx-c:focus-visible{outline:2px solid #ffd84a;outline-offset:2px}
+.dkx-c b{font-weight:900;white-space:nowrap}.dkx-c small{font:800 10px "Courier New",monospace;opacity:.75;white-space:nowrap}
+.dkx-c.on{box-shadow:inset 0 0 0 2px #fff}
+.dkx-c.kik-hot{background:linear-gradient(90deg,#5a1a10,#3a1218);color:#ffd0b8}.dkx-c.kik-mid{background:linear-gradient(90deg,#3a3410,#26220e);color:#ffe9a0}.dkx-c.kik-cool{background:linear-gradient(90deg,#1d2a3c,#141e2c);color:#cfe0f5}.dkx-c.kik-cold{background:linear-gradient(90deg,#0e2a4a,#0a1a30);color:#a8d4ff}.dkx-c.kik-q{background:#2a1d40;color:#e6d8ff}
+.dkx-c em{font-style:normal;font-weight:900;font-size:14px}.dkx-up{color:#ff9a6a}.dkx-dn{color:#7ab8ff}
+.dkx-map{background:#06140e;color:#c8ffe0}
+.dkx-gold{background:linear-gradient(90deg,#5a4210,#2a1f08);color:#ffe27a;animation:dkxGlow 1.2s ease-in-out infinite alternate}
+.dkx-grn{background:#0b3a22;color:#9dffc6}.dkx-red{background:#3a0e12;color:#ffb0b0}
+.dkx-h{flex:none;font-size:9.5px;opacity:.55;white-space:nowrap}
+.dkx-b{margin-top:6px;animation:dkxOpen .25s ease both}.dkx-b .yrd-h{display:none}.dkx-b .yrd,.dkx-b .kik{margin:0}
+@keyframes dkxGlow{to{box-shadow:inset 0 0 0 1.5px #ffd84a,0 0 12px rgb(255 216 74 / .55)}}
+@keyframes dkxOpen{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.dkx-gold,.dkx-b{animation:none!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14189,13 +14207,13 @@ function ifvPanel(){ try{ const me=myIndex(); if(me<0||!G||!G.cfg||!G.cfg.table)
    このNEWSの 点 × 持っている ライバルの 人数 で「独占確定／ねらい目／かぶるかも」を しるす。めくった あと、予想が 当たったかを ポップで ---- */
 function yrdMe(){ const m=myIndex(); return m>=0?m:(G.active||0); }
 function yrdLeft(p){ const r=G.round||0, used=new Set((p.used||[]).filter(u=>Math.floor(u.turn/TURNS)===r).map(u=>u.ind)); return [0,1,2,3,4,5].filter(c=>!used.has(c)); }
-function yrdRadar(){ try{ if(!G||G.phase!=='choose'||G.draft||!G.players||G.players.length<2||!G.cfg||!G.cfg.table) return '';
-  const off=!!(S.prof&&S.prof.yrdOff), me=yrdMe(), mine=yrdLeft(G.players[me]);
+function yrdRadar(force){ try{ if(!G||G.phase!=='choose'||G.draft||!G.players||G.players.length<2||!G.cfg||!G.cfg.table) return '';
+  const off=!force&&!!(S.prof&&S.prof.yrdOff), me=yrdMe(), mine=yrdLeft(G.players[me]);
   const riv=G.players.map((p,i)=>({p,i,L:yrdLeft(p)})).filter(o=>o.i!==me); if(!riv.length) return '';
   const hid=typeof ospPending==='function'&&ospPending(), row=hid?null:G.cfg.table[G.deck[G.turn]];
   const hold=IND.map((_,c)=>riv.filter(o=>o.L.includes(c)).length), top=row?Math.max(...row):0, R=riv.length;
   const tags=IND.map((_,c)=>{ if(!mine.includes(c)) return '';
-    if(hold[c]===0 && (!row||row[c]>=1)) return 'solo';
+    if(hold[c]===0 && (!row||row[c]>=0)) return 'solo';   /* 📡読み合いレーダーの「確定独占」と そろえる（マイナス点の 産業は 出さない） */
     if(!row) return '';
     if(row[c]>=2 && hold[c]<=1 && R>=2) return 'nerai';
     if(row[c]>=2 && row[c]===top && hold[c]>=2 && hold[c]>=R*.6) return 'kabu';
@@ -14316,6 +14334,21 @@ function kikSvg(v,anim){ const a=v==null?0:Math.max(-12,Math.min(12,v))/12*90;
     ${[-90,-45,0,45,90].map(d=>{ const t=(d-90)*Math.PI/180; return `<line x1="${(60+38*Math.cos(t)).toFixed(1)}" y1="${(62+38*Math.sin(t)).toFixed(1)}" x2="${(60+33*Math.cos(t)).toFixed(1)}" y2="${(62+33*Math.sin(t)).toFixed(1)}" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>`; }).join('')}
     <text x="10" y="69" font-size="8" fill="currentColor" opacity=".6">不</text><text x="104" y="69" font-size="8" fill="currentColor" opacity=".6">好</text>
     <g class="kik-nd${anim?' kik-sw':''}" style="--a:${a.toFixed(1)}deg">${v==null?'<text x="60" y="50" font-size="22" text-anchor="middle" fill="currentColor">?</text>':'<path d="M58 62 L60 22 L62 62z" fill="currentColor"/>'}</g><circle cx="60" cy="62" r="5" fill="currentColor"/></svg>`; }
+/* ---- 📲 手札シートの 情報バー（スマホ ≤640px だけ）：シートの 下に かくれる 景気メーター・のこり手札マップを、チップで 要約。
+   タップで シートの 中に 開く（G.dkx）。景気が 前の ターンより 上がった／下がった 矢印、独占確定は 金色に 光る ---- */
+function dkxBar(){ try{ if(!G||G.phase!=='choose'||G.online) return ''; const ch=[];
+  const hid=typeof ospPending==='function'&&ospPending(), n=G.deck[G.turn];
+  if(G.cfg&&G.cfg.table&&n!=null){ if(hid) ch.push(`<button class="dkx-c kik-q${G.dkx==='kik'?' on':''}" onclick="dkxTog('kik')" aria-expanded="${G.dkx==='kik'}">🌡️ <b>？？？</b><small>大引け</small></button>`);
+    else { const v=kikSum(n), L=kikLv(v), pv=G.turn>0?kikSum(G.deck[G.turn-1]):null, ar=pv==null?'':v>pv?'<em class="dkx-up">↗</em>':v<pv?'<em class="dkx-dn">↘</em>':'';
+      ch.push(`<button class="dkx-c ${L[2]}${G.dkx==='kik'?' on':''}" onclick="dkxTog('kik')" aria-expanded="${G.dkx==='kik'}">${L[1]} <b>${L[0]}</b><small>${v>0?'+':''}${v}</small>${ar}</button>`); } }
+  if(!G.draft && G.players.length>=2){ const T=G.yrdT&&G.yrdT.t===G.turn?G.yrdT.tags:[], pk=k=>T.findIndex(x=>x===k);
+    let lab='<b>のこり手札</b><small>マップ</small>', cls='';
+    if(pk('solo')>=0){ lab=`<b>確定★ ${IND[pk('solo')]}</b>`; cls=' dkx-gold'; } else if(pk('nerai')>=0){ lab=`<small>ねらい</small><b>${IND[pk('nerai')]}</b>`; cls=' dkx-grn'; } else if(pk('kabu')>=0){ lab=`<small>かぶる?</small><b>${IND[pk('kabu')]}</b>`; cls=' dkx-red'; }
+    ch.push(`<button class="dkx-c dkx-map${cls}${G.dkx==='yrd'?' on':''}" onclick="dkxTog('yrd')" aria-expanded="${G.dkx==='yrd'}">🗺️ ${lab}</button>`); }
+  if(!ch.length) return '';
+  const body=G.dkx==='kik'?kikGauge():G.dkx==='yrd'?yrdRadar(true):'';
+  return `<div class="dkx"><div class="dkx-r">${ch.join('')}<span class="dkx-h">${G.dkx?'タップで とじる':'タップで くわしく'}</span></div>${body?`<div class="dkx-b">${body}</div>`:''}</div>`; }catch(e){ return ''; } }
+function dkxTog(k){ try{ G.dkx=G.dkx===k?null:k; sfx('click'); render(); }catch(e){} }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -20016,7 +20049,7 @@ function handDock(news){
   return `<div class="dock sheet${p.fut?' futmode':''}${dmin?' min':''}${dan?' dk-'+dan:''}" aria-label="手札">${dockGrab(dmin)}${dmin?dockSum(p):''}<div class="dk-info">${guideTip()}${readTip(RD)}${ordUI()}${raceBar()}
     ${stepBar('choose')}</div>${bnRow()}${sdRow()}${ttStrip()}${declUI()}${mskRow()}
     ${p.fut?'<span class="futbar">FUTURES · 点数は次のNEWS −1</span>':''}
-    <div class="row spread"><h3>${esc(p.name)} の手札</h3><span class="note hide-sm">左上の数字が${p.fut?'先物での':'このターンの'}点数</span>${xcOn()?(x=>`<span class="xc-chip xc-dock" style="--k1:${x.sky[0]};--k2:${x.sky[1]}">${x.t} ${x.ses}</span>`)(xcAt(G.turn,TURNS)):""}</div>
+    ${dkxBar()}<div class="row spread"><h3>${esc(p.name)} の手札</h3><span class="note hide-sm">左上の数字が${p.fut?'先物での':'このターンの'}点数</span>${xcOn()?(x=>`<span class="xc-chip xc-dock" style="--k1:${x.sky[0]};--k2:${x.sky[1]}">${x.t} ${x.ses}</span>`)(xcAt(G.turn,TURNS)):""}</div>
     <div class="fan${deal&&!reduced()?' deal':''}">${cards}</div>${G.sel!==null&&!reduced()?`<div class="flk-tip"><i>👆</i>選んだカードを<b>上へはじいて</b>も出せるよ</div>`:''}${mirRow()}
     ${known?`<div class="peek"><span class="label" style="color:var(--cyan-tx)">${p.fut?'先物取引':'未来予測'} · 次のNEWS（あなただけ）</span><b>${nextLabel}</b></div>`:''}
     ${isLong()&&(p.contract||p.brand!=null)?`<div class="secret">${p.contract?`<span class="ctchip"><i>極秘契約</i>${esc(contractText(p.contract))}<b>+${contractVal(p.contract)}</b></span>`:""}${p.brand!=null?`<span class="brd" style="--c:var(--i${p.brand})"><i>ブランド</i>${IND[p.brand]} +1</span>`:""}</div>`:""}
