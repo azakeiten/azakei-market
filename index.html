@@ -7244,6 +7244,28 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .yrd-pop.miss{box-shadow:0 0 0 2px #ff6a6a,0 10px 26px rgb(0 0 0 / .45);color:#ffd9d9}
 @keyframes yrdPop{0%{opacity:0;transform:translateY(-12px) scale(.85)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.yrd-sw::after,.yrd-d,.yrd-tg,.yrd-pop{animation:none!important}}
+/* 🌊 あなたが 泳いだ 海 */
+.ocn{display:flex;flex-direction:column;gap:8px;margin:8px 0;padding:11px 12px;border-radius:16px;background:linear-gradient(180deg,#0a2240,#06142a);color:#e3f3ff;box-shadow:inset 0 0 0 1.5px rgb(90 190 255 / .35)}
+.ocn-hd{display:flex;flex-direction:column;gap:1px}.ocn-hd b{font-size:13.5px}.ocn-hd small{font-size:9.5px;opacity:.65;line-height:1.4}
+.ocn-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+.ocn-t{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 14px;border-radius:12px;min-width:0;animation:ocnIn .55s var(--d) cubic-bezier(.3,1.3,.5,1) both}
+.ocn-bl{background:linear-gradient(180deg,#1f8fe0,#0b4f9a);box-shadow:inset 0 0 0 1.5px #7fd0ff}
+.ocn-rd{background:linear-gradient(180deg,#e0453a,#8a1a24);box-shadow:inset 0 0 0 1.5px #ff9a8a}
+.ocn-lb{font:900 10px "Courier New",monospace;opacity:.85}
+.ocn-in{display:flex;align-items:center;gap:3px;font-size:9.5px;font-weight:900;white-space:nowrap}.ocn-in i{display:grid;place-items:center;width:16px;height:16px;border-radius:5px;background:var(--ic);color:#fff}.ocn-in i svg{width:11px;height:11px}
+.ocn-fs{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1px;min-height:24px;font-size:18px;line-height:1.2}.ocn-fs b{font-weight:400;display:inline-block;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff);animation:ocnBob 2.2s var(--fd,0s) ease-in-out infinite}.ocn-fs .ocn-me{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 5px #ffe27a)}.ocn-fs small{font-size:10px}
+.ocn-cp{font-size:9px;font-weight:800;opacity:.9}
+.ocn-t em{font:900 15px "Courier New",monospace;font-style:normal;color:#fff}.ocn-t em.p{color:#b6ffcf}.ocn-t em.m{color:#ffd0c8}
+.ocn-r{position:absolute;top:3px;right:4px;text-decoration:none;font-size:11px}
+.ocn-wv{position:absolute;left:-60px;bottom:0;width:calc(100% + 120px);height:12px;fill:rgb(255 255 255 / .22);animation:ocnWave 3s linear infinite}
+.ocn-st{display:flex;flex-wrap:wrap;gap:6px}.ocn-st>span{flex:1 1 90px;display:flex;flex-direction:column;align-items:center;padding:6px 4px;border-radius:10px;font-size:10px;font-weight:800;line-height:1.3}.ocn-st b{font:900 18px "Courier New",monospace}.ocn-st small{font-size:9px;opacity:.75}
+.ocn-sb{background:rgb(31 143 224 / .25);box-shadow:inset 0 0 0 1px rgb(127 208 255 / .5)}.ocn-sr{background:rgb(224 69 58 / .22);box-shadow:inset 0 0 0 1px rgb(255 154 138 / .5)}.ocn-sy{background:rgb(62 255 160 / .12);box-shadow:inset 0 0 0 1px rgb(62 255 160 / .45)}
+.ocn-w{margin:0;font-size:11px;font-weight:700;line-height:1.6}
+.ocn-k{margin:0;padding:7px 9px;border-radius:10px;background:rgb(255 255 255 / .06);font-size:10px;line-height:1.6;opacity:.9}
+@keyframes ocnIn{from{opacity:0;transform:translateY(14px) scale(.9)}}
+@keyframes ocnBob{50%{transform:translateY(-3px) rotate(-6deg)}}
+@keyframes ocnWave{to{transform:translateX(60px)}}
+@media (prefers-reduced-motion:reduce){.ocn-t,.ocn-fs b,.ocn-wv{animation:none!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14141,7 +14163,24 @@ function yrdFx(){ try{ if(!G||G.phase!=='reveal'||!G.yrdT||G.yrdT.t!==G.turn) re
     : t==='kabu'&&k===1 ? ['😎','かぶりそうを 読みきって 独占！','hit'] : t==='kabu' ? ['⚠️','レーダーの 予想どおり かぶった','miss'] : null; if(!m) return;
   document.querySelectorAll('.yrd-pop').forEach(e=>e.remove());
   const el=document.createElement('div'); el.className='yrd-pop '+m[2]; el.innerHTML=`<i class="yrd-sw" aria-hidden="true"></i><span>${m[0]} ${m[1]}</span>`; document.body.appendChild(el);
+  try{ G.yrdH=G.yrdH||{}; G.yrdH[(G.round||0)*TURNS+G.turn]=((t==='kabu')===(k>=2))?'hit':'miss';   /* レーダーの 予想（独占できる／かぶる）が 当たったか */ }catch(e){}
   if(m[2]==='hit'){ try{ sfx('coin'); }catch(e){} } setTimeout(()=>el.remove(),2900); }catch(e){} }
+/* ---- 🌊 あなたが 泳いだ 海（結果画面）：ターンごとに、ひとりじめ（独占）＝青い海、かぶった＝赤い海。
+   魚の数＝その産業を えらんだ 人数。青と赤の 1回あたりの 点を くらべ、ブルーオーシャン／レッドオーシャンを しょうかい ---- */
+function ocnPanel(){ try{ const me=myIndex(); if(me<0||!G||!G.players) return ''; const U=(G.players[me].used||[]).filter(u=>u.k>=1); if(!U.length) return '';
+  const ld=logDeck(), lbl=u=>G.cfg.hist&&ld[u.turn]!=null?`${yearOf(ld[u.turn])}年`:`T${u.turn+1}`, H=G.yrdH||{};
+  const tiles=U.map((u,i)=>{ const blue=u.k===1, n=Math.min(6,u.k), r=H[u.turn];
+    const fish=`<b class="ocn-me">🐠</b>`+Array.from({length:n-1},(_,j)=>`<b style="--fd:${(j*.37).toFixed(2)}s">🐟</b>`).join('')+(u.k>6?'<small>…</small>':'');
+    return `<div class="ocn-t ${blue?'ocn-bl':'ocn-rd'}" style="--d:${(i*.18).toFixed(2)}s;--ic:var(--i${u.ind})"><span class="ocn-lb">${lbl(u)}</span><span class="ocn-in"><i>${svg(u.ind,2.4)}</i>${IND[u.ind]}</span>
+      <span class="ocn-fs">${fish}</span><span class="ocn-cp">${blue?'ひとりじめ':`${u.k}人で 分けた`}</span><em class="${u.total>0?'p':u.total<0?'m':''}">${sgn(u.total)}</em>${r?`<u class="ocn-r ${r}" title="読み合いレーダー">${r==='hit'?'🎯':'💨'}</u>`:''}<svg class="ocn-wv" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q15 0 30 7 T60 7 T90 7 T120 7 V14 H0z"/></svg></div>`; }).join('');
+  const B=U.filter(u=>u.k===1), R=U.filter(u=>u.k>=2), avg=a=>a.length?a.reduce((x,u)=>x+u.total,0)/a.length:null, ab=avg(B), ar=avg(R), f1=v=>v==null?'—':(v>0?'+':'')+v.toFixed(1);
+  const rh=Object.values(H), hit=rh.filter(x=>x==='hit').length;
+  const msg = ab!=null&&ar!=null ? (Math.abs(ab-ar)<.5?`青い海と 赤い海の 1回あたりの 点は ほぼ 同じ（${f1(ab)} と ${f1(ar)}）。独占ボーナスが あっても、もとの 点が 低い 産業だと 差が 小さく なる`:ab>ar?`ライバルの いない 青い海の ほうが、1回あたり ${(ab-ar).toFixed(1)}点 多かった。混んでいない 場所を 見つけると、もうけを ひとりじめ できる`:ab<ar?`今回は 赤い海でも 点が とれた。点の 高い 産業には みんなが 集まるから、赤く なりやすい。それでも 勝てる 強さが あった`:'青い海も 赤い海も、1回あたりの 点は 同じだった')
+    : B.length ? 'ぜんぶ 青い海！ ライバルと かぶらずに 泳ぎきった' : 'ぜんぶ 赤い海…。みんなと 同じ 場所に 集まると、もうけを 分けあう ことに なる';
+  return `<section class="ocn"><div class="ocn-hd"><b>🌊 あなたが 泳いだ 海</b><small>青＝ひとりじめ（独占）・赤＝かぶって 分けあい・🐟＝えらんだ 人数</small></div>
+    <div class="ocn-g">${tiles}</div>
+    <div class="ocn-st"><span class="ocn-sb"><b>${B.length}</b>回 青い海<small>1回 平均 ${f1(ab)}点</small></span><span class="ocn-sr"><b>${R.length}</b>回 赤い海<small>1回 平均 ${f1(ar)}点</small></span>${rh.length?`<span class="ocn-sy"><b>${hit}/${rh.length}</b>レーダーの 予想<small>🎯 当たり・💨 はずれ</small></span>`:''}</div>
+    <p class="ocn-w">${msg}</p><p class="ocn-k">📘 ライバルが 多くて 競争が はげしい 市場を「レッドオーシャン（赤い海）」、ライバルが 少ない 市場を「ブルーオーシャン（青い海）」と よぶ ことが あるよ。</p></section>`; }catch(e){ return ''; } }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19926,7 +19965,7 @@ function finalView(){
       ${G.kmT?`<button class="dgx-open km-open" onclick="kmOpenLast()"><i>📖</i><span><b>この試合が4コマまんがに！</b><small>ミオの4コマ 第${(S.prof.km||[]).slice(-1)[0]?.no||''}話を読む</small></span></button>`:''}
       <div class="row" style="justify-content:center"><button class="btn big pb-btn" onclick="photoShoot()">📸 記念撮影</button>${myIndex()>=0?'<button class="btn cyan big" onclick="openResultCard()">画像カード</button><button class="btn big" onclick="shareResult()">テキストでシェア</button>':''}${G.online&&!G.host?'<span class="note">ホストの操作を待っています</span><button class="btn big" onclick="leaveRoom()">退出</button>':`<button class="btn gold big pulse" onclick="restartGame()">もう一戦！</button><button class="btn big" onclick="quit()">${G.online?'ロビーへ':'タイトルへ'}</button>`}</div></section>
     ${prdNote()}${pcNewPanel()}${mcStripPanel()}${endTalk()}${mioFinal()}${autoDiffNote()}${bondUpPanel()}${cgUpPanel()}${mailFinPanel()}${townFinPanel()}${recBrokePanel()}${goalPanel()}${labWinPanel()}${G.partyGot?`<section class="trwin" style="--rc:#ff9ad9"><span class="rva">🎉</span><span><span class="label">PARTY</span><b>みんなで遊んだボーナス</b><span class="note">この端末に +${G.partyGot.coin}コイン・+${G.partyGot.xp}XP（みんなで${G.partyGot.n}回目）</span></span></section>`:''}${boardPanel()}${G.reward&&G.reward.wm&&G.reward.wm.cleared.length?`<section class="trwin" style="--rc:#a77bff"><span class="rva">📅</span><span><span class="label">WEEKLY MISSION</span><b>${G.reward.wm.cleared.map(esc).join('・')} 達成！</b><span class="note">週間ミッション +${G.reward.wm.coin}コイン</span></span></section>`:''}${G.reward&&G.reward.luck?`<section class="trwin" style="--rc:var(--i${G.reward.luck.ind})"><span class="rva">🍀</span><span><span class="label">LUCKY</span><b>ラッキー産業で独占！</b><span class="note">今日のラッキー産業「${IND[G.reward.luck.ind]}」で独占して +${G.reward.luck.coin}コイン</span></span></section>`:''}${seasonWin()}${G.reward&&G.reward.trb?`<section class="trwin" style="--rc:${CHARS[G.reward.trk].c}"><span class="rva">${chIc(CHARS[G.reward.trk])}</span><span><span class="label">TODAY'S RIVAL</span><b>${G.reward.trk}を撃破！</b><span class="note">今日のライバルボーナス +${G.reward.trb}コイン</span></span></section>`:''}
-    ${plbPanel()}${ifvPanel()}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
+    ${plbPanel()}${ifvPanel()}${ocnPanel()}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
     ${rewardPanel()}
     ${fbPanel()}
     ${finNav()}
