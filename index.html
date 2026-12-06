@@ -7311,6 +7311,22 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 @keyframes rpyGold{to{background:rgb(255 216 74 / .16);box-shadow:inset 0 0 0 2px #ffd84a,0 0 14px rgb(255 216 74 / .35)}}
 @keyframes rpyRed{to{background:rgb(255 90 90 / .14);box-shadow:inset 0 0 0 2px #ff6a6a}}
 @media (prefers-reduced-motion:reduce){.rpy-reel,.rpy-ov,.rpy-nc,.rpy-tok,.rpy-tok u,.rpy-lf,.rpy-pod{animation:none!important}.rpy-mono{background:rgb(255 216 74 / .16)}.rpy-clash{background:rgb(255 90 90 / .14)}}
+/* 🌡️ 景気メーター */
+.kik{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:linear-gradient(120deg,var(--kb1),var(--kb2));color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .15)}
+.kik-hot{--kb1:#5a1a10;--kb2:#2a0e14}.kik-mid{--kb1:#3a3410;--kb2:#1c1a10}.kik-cool{--kb1:#1d2a3c;--kb2:#121a26}.kik-cold{--kb1:#0e2a4a;--kb2:#081426}.kik-q{--kb1:#2a1d40;--kb2:#140e24}
+.kik-g{flex:none;width:104px;color:#fff}.kik-g svg{display:block;width:100%;height:auto}
+.kik-nd{transform-origin:60px 62px;transform:rotate(var(--a));transform-box:view-box}
+.kik-sw{animation:kikSwing 1.4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes kikSwing{0%{transform:rotate(-90deg)}55%{transform:rotate(calc(var(--a) + 10deg))}}
+.kik-tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kik-tx small{font-size:10px;font-weight:800;opacity:.8}.kik-tx small em{font-style:normal;font-weight:600;opacity:.7;margin-left:4px;font-size:9px}
+.kik-tx b{font-size:20px;line-height:1.15}.kik-hot .kik-tx b{color:#ffb08a}.kik-mid .kik-tx b{color:#ffe27a}.kik-cool .kik-tx b{color:#bcd4f0}.kik-cold .kik-tx b{color:#8ac4ff}
+.kik-tx span{font-size:10.5px;font-weight:700;opacity:.9;line-height:1.4}.kik-tx strong{font:900 13px "Courier New",monospace}.kik-tx span u{text-decoration:none;white-space:nowrap;margin-right:6px}
+.kik-sp{display:flex;align-items:flex-end;gap:3px;height:20px;margin-top:3px}.kik-sp small{align-self:center;font-size:9px;font-weight:800;opacity:.7;margin-right:3px}.kik-sp i{width:10px;border-radius:2px 2px 0 0;background:#9fb3cc}
+.kik-sp i.kik-hot{background:#ff7a4a}.kik-sp i.kik-mid{background:#ffd24a}.kik-sp i.kik-cool{background:#9fb3cc}.kik-sp i.kik-cold{background:#5aa8ff}
+.kik-sp .kik-now{height:100%;width:2px;background:#fff;opacity:.6;animation:kikBlink 1s steps(2) infinite}
+@keyframes kikBlink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.kik-sw,.kik-now{animation:none!important}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14200,12 +14216,12 @@ function yrdRadar(){ try{ if(!G||G.phase!=='choose'||G.draft||!G.players||G.play
   else if((c=pick('nerai'))>=0) tip=`${IND[c]}（${sgn(row[c])}）を 持っている ライバルは ${hold[c]}人だけ。ねらい目かも`;
   else if((c=pick('kabu'))>=0) tip=`${IND[c]}（${sgn(row[c])}）は ${R}人中 ${hold[c]}人が まだ 持っている。みんなが ねらうと かぶって 分けあいに…`;
   else tip='点が 高い 産業ほど、ライバルも ねらう。のこり手札を 見て 読もう';
-  return `<section class="yrd${off?' off':''}"><button class="yrd-h" onclick="yrdTog()" aria-expanded="${!off}"><i class="yrd-sw" aria-hidden="true"></i><b>読み合いレーダー</b><small>ライバルの のこり手札</small><span>${off?'ひらく ▾':'たたむ ▴'}</span></button>${off?'':`<div class="yrd-g">${g}</div><small class="yrd-tip">💡 ${tip}</small>`}</section>`; }catch(e){ return ''; } }
+  return `<section class="yrd${off?' off':''}"><button class="yrd-h" onclick="yrdTog()" aria-expanded="${!off}"><i class="yrd-sw" aria-hidden="true"></i><b>のこり手札マップ</b><small>ライバルが まだ 持っている 産業</small><span>${off?'ひらく ▾':'たたむ ▴'}</span></button>${off?'':`<div class="yrd-g">${g}</div><small class="yrd-tip">💡 ${tip}</small>`}</section>`; }catch(e){ return ''; } }
 function yrdTog(){ try{ S.prof.yrdOff=!S.prof.yrdOff; saveProfile(); sfx('click'); render(); }catch(e){} }
 function yrdFx(){ try{ if(!G||G.phase!=='reveal'||!G.yrdT||G.yrdT.t!==G.turn) return; const p=G.players[yrdMe()]; if(!p||p.pick==null) return;
   const t=G.yrdT.tags[p.pick], k=G.cnt?G.cnt[p.pick]||0:0; if(!t) return;
-  const m = t==='solo'&&k===1 ? ['🎯','レーダーどおり 独占！','hit'] : t==='nerai'&&k===1 ? ['🎯','ねらい目 的中！ 独占','hit'] : t==='nerai' ? ['😵','ねらい目… でも かぶった','miss']
-    : t==='kabu'&&k===1 ? ['😎','かぶりそうを 読みきって 独占！','hit'] : t==='kabu' ? ['⚠️','レーダーの 予想どおり かぶった','miss'] : null; if(!m) return;
+  const m = t==='solo'&&k===1 ? ['🎯','マップどおり 独占！','hit'] : t==='nerai'&&k===1 ? ['🎯','ねらい目 的中！ 独占','hit'] : t==='nerai' ? ['😵','ねらい目… でも かぶった','miss']
+    : t==='kabu'&&k===1 ? ['😎','かぶりそうを 読みきって 独占！','hit'] : t==='kabu' ? ['⚠️','マップの 予想どおり かぶった','miss'] : null; if(!m) return;
   document.querySelectorAll('.yrd-pop').forEach(e=>e.remove());
   const el=document.createElement('div'); el.className='yrd-pop '+m[2]; el.innerHTML=`<i class="yrd-sw" aria-hidden="true"></i><span>${m[0]} ${m[1]}</span>`; document.body.appendChild(el);
   try{ G.yrdH=G.yrdH||{}; G.yrdH[(G.round||0)*TURNS+G.turn]=((t==='kabu')===(k>=2))?'hit':'miss';   /* レーダーの 予想（独占できる／かぶる）が 当たったか */ }catch(e){}
@@ -14217,14 +14233,14 @@ function ocnPanel(){ try{ const me=myIndex(); if(me<0||!G||!G.players) return ''
   const tiles=U.map((u,i)=>{ const blue=u.k===1, n=Math.min(6,u.k), r=H[u.turn];
     const fish=`<b class="ocn-me">🐠</b>`+Array.from({length:n-1},(_,j)=>`<b style="--fd:${(j*.37).toFixed(2)}s">🐟</b>`).join('')+(u.k>6?'<small>…</small>':'');
     return `<div class="ocn-t ${blue?'ocn-bl':'ocn-rd'}" style="--d:${(i*.18).toFixed(2)}s;--ic:var(--i${u.ind})"><span class="ocn-lb">${lbl(u)}</span><span class="ocn-in"><i>${svg(u.ind,2.4)}</i>${IND[u.ind]}</span>
-      <span class="ocn-fs">${fish}</span><span class="ocn-cp">${blue?'ひとりじめ':`${u.k}人で 分けた`}</span><em class="${u.total>0?'p':u.total<0?'m':''}">${sgn(u.total)}</em>${r?`<u class="ocn-r ${r}" title="読み合いレーダー">${r==='hit'?'🎯':'💨'}</u>`:''}<svg class="ocn-wv" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q15 0 30 7 T60 7 T90 7 T120 7 V14 H0z"/></svg></div>`; }).join('');
+      <span class="ocn-fs">${fish}</span><span class="ocn-cp">${blue?'ひとりじめ':`${u.k}人で 分けた`}</span><em class="${u.total>0?'p':u.total<0?'m':''}">${sgn(u.total)}</em>${r?`<u class="ocn-r ${r}" title="のこり手札マップの予想">${r==='hit'?'🎯':'💨'}</u>`:''}<svg class="ocn-wv" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q15 0 30 7 T60 7 T90 7 T120 7 V14 H0z"/></svg></div>`; }).join('');
   const B=U.filter(u=>u.k===1), R=U.filter(u=>u.k>=2), avg=a=>a.length?a.reduce((x,u)=>x+u.total,0)/a.length:null, ab=avg(B), ar=avg(R), f1=v=>v==null?'—':(v>0?'+':'')+v.toFixed(1);
   const rh=Object.values(H), hit=rh.filter(x=>x==='hit').length;
   const msg = ab!=null&&ar!=null ? (Math.abs(ab-ar)<.5?`青い海と 赤い海の 1回あたりの 点は ほぼ 同じ（${f1(ab)} と ${f1(ar)}）。独占ボーナスが あっても、もとの 点が 低い 産業だと 差が 小さく なる`:ab>ar?`ライバルの いない 青い海の ほうが、1回あたり ${(ab-ar).toFixed(1)}点 多かった。混んでいない 場所を 見つけると、もうけを ひとりじめ できる`:ab<ar?`今回は 赤い海でも 点が とれた。点の 高い 産業には みんなが 集まるから、赤く なりやすい。それでも 勝てる 強さが あった`:'青い海も 赤い海も、1回あたりの 点は 同じだった')
     : B.length ? 'ぜんぶ 青い海！ ライバルと かぶらずに 泳ぎきった' : 'ぜんぶ 赤い海…。みんなと 同じ 場所に 集まると、もうけを 分けあう ことに なる';
   return `<section class="ocn"><div class="ocn-hd"><b>🌊 あなたが 泳いだ 海</b><small>青＝ひとりじめ（独占）・赤＝かぶって 分けあい・🐟＝えらんだ 人数</small></div>
     <div class="ocn-g">${tiles}</div>
-    <div class="ocn-st"><span class="ocn-sb"><b>${B.length}</b>回 青い海<small>1回 平均 ${f1(ab)}点</small></span><span class="ocn-sr"><b>${R.length}</b>回 赤い海<small>1回 平均 ${f1(ar)}点</small></span>${rh.length?`<span class="ocn-sy"><b>${hit}/${rh.length}</b>レーダーの 予想<small>🎯 当たり・💨 はずれ</small></span>`:''}</div>
+    <div class="ocn-st"><span class="ocn-sb"><b>${B.length}</b>回 青い海<small>1回 平均 ${f1(ab)}点</small></span><span class="ocn-sr"><b>${R.length}</b>回 赤い海<small>1回 平均 ${f1(ar)}点</small></span>${rh.length?`<span class="ocn-sy"><b>${hit}/${rh.length}</b>マップの 予想<small>🎯 当たり・💨 はずれ</small></span>`:''}</div>
     <p class="ocn-w">${msg}</p><p class="ocn-k">📘 ライバルが 多くて 競争が はげしい 市場を「レッドオーシャン（赤い海）」、ライバルが 少ない 市場を「ブルーオーシャン（青い海）」と よぶ ことが あるよ。</p></section>`; }catch(e){ return ''; } }
 /* ---- 📼 試合リプレイ（結果画面のボタン → 全画面）：ターンごとに NEWS → みんなの コマが 出した 産業へ 落ちる（独占＝金、かぶり＝赤く ゆれる）
    → 点数の 棒グラフレースが 動く。▶/❚❚・1x/2x・ターンへ ジャンプ・最後は 表彰台。データは 開いた ときに コピー（G が 変わっても だいじょうぶ） ---- */
@@ -14282,6 +14298,24 @@ function rpyToggle(){ if(!RPY) return; if(RPY.t>=RPY.d.T.length){ RPY.play=true;
   RPY.play=!RPY.play; const pl=document.getElementById('rpyPl'); if(pl) pl.textContent=RPY.play?'❚❚':'▶';
   if(RPY.play){ rpyClear(); rpyLater(500,()=>rpyStep(RPY.t+1)); } else rpyClear(); }
 function rpySpeed(){ if(!RPY) return; RPY.sp=RPY.sp===1?2:1; const o=document.getElementById('rpyOv'); if(o) o.style.setProperty('--sp',RPY.sp); const b=document.getElementById('rpySp'); if(b) b.textContent=RPY.sp+'x'; }
+/* ---- 🌡️ 景気メーター（試合画面の右／下）：NEWS の 6産業の 点を 足した 数で「経済 全体の 元気さ」を スピードメーターに。
+   ゲームの 点で 見た めやす（本物の 景気指標では ない）。針は ターンごとに 1回だけ ふれる。これまでの ターンは 小さな 棒で ---- */
+function kikSum(n){ const r=G.cfg.table[n]; return r?r.reduce((a,v)=>a+v,0):0; }
+function kikLv(v){ return v>=7?['好景気','🔥','kik-hot']:v>=1?['ふつう','🌤️','kik-mid']:v>=-3?['冷えこみ','🌥️','kik-cool']:['不景気','🥶','kik-cold']; }
+function kikGauge(){ try{ if(!G||!G.cfg||!G.cfg.table||!G.deck||G.phase==='final') return '';
+  const hid=typeof ospPending==='function'&&ospPending(), n=G.deck[G.turn], ld=G.deck.slice(0,G.turn);
+  const past=ld.map(kikSum), key=G.turn+':'+(hid?'h':'s'), anim=G.kikK!==key; G.kikK=key;
+  const spark=past.length?`<span class="kik-sp" aria-label="これまでの景気"><small>これまで</small>${past.map((v,i)=>`<i class="${kikLv(v)[2]}" style="height:${Math.max(30,Math.min(100,Math.abs(v)/12*100)).toFixed(0)}%" title="T${i+1} ${v>0?'+':''}${v}"></i>`).join('')}<i class="kik-now"></i></span>`:'';
+  if(hid||n==null) return `<section class="kik kik-q"><div class="kik-g">${kikSvg(null,false)}</div><div class="kik-tx"><small>🌡️ 景気メーター</small><b>？？？</b><span>大引けの NEWS は まだ ひみつ</span>${spark}</div></section>`;
+  const v=kikSum(n), r=G.cfg.table[n], up=r.filter(x=>x>0).length, dn=r.filter(x=>x<0).length, L=kikLv(v);
+  return `<section class="kik ${L[2]}"><div class="kik-g">${kikSvg(v,anim)}</div><div class="kik-tx"><small>🌡️ 景気メーター <em>ゲームの 点の めやす</em></small><b>${L[1]} ${L[0]}</b>
+    <span><u>6産業の 合計 <strong>${v>0?'+':''}${v}</strong></u> <u>▲上がる ${up}</u> <u>▼下がる ${dn}</u></span>${spark}</div></section>`; }catch(e){ return ''; } }
+function kikSvg(v,anim){ const a=v==null?0:Math.max(-12,Math.min(12,v))/12*90;
+  return `<svg viewBox="0 0 120 70" aria-hidden="true"><defs><linearGradient id="kikGr" x1="0" x2="1"><stop offset="0" stop-color="#5aa8ff"/><stop offset=".45" stop-color="#9fb3cc"/><stop offset=".6" stop-color="#ffd24a"/><stop offset="1" stop-color="#ff5a3a"/></linearGradient></defs>
+    <path d="M12 62 A48 48 0 0 1 108 62" fill="none" stroke="url(#kikGr)" stroke-width="11" stroke-linecap="round"/>
+    ${[-90,-45,0,45,90].map(d=>{ const t=(d-90)*Math.PI/180; return `<line x1="${(60+38*Math.cos(t)).toFixed(1)}" y1="${(62+38*Math.sin(t)).toFixed(1)}" x2="${(60+33*Math.cos(t)).toFixed(1)}" y2="${(62+33*Math.sin(t)).toFixed(1)}" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>`; }).join('')}
+    <text x="10" y="69" font-size="8" fill="currentColor" opacity=".6">不</text><text x="104" y="69" font-size="8" fill="currentColor" opacity=".6">好</text>
+    <g class="kik-nd${anim?' kik-sw':''}" style="--a:${a.toFixed(1)}deg">${v==null?'<text x="60" y="50" font-size="22" text-anchor="middle" fill="currentColor">?</text>':'<path d="M58 62 L60 22 L62 62z" fill="currentColor"/>'}</g><circle cx="60" cy="62" r="5" fill="currentColor"/></svg>`; }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19949,7 +19983,7 @@ function sideInfo(){
   const C=G.cfg;
   const remain=ospPending()?G.osp.cand.slice().sort((a,b)=>a-b):Array.isArray(G.remain)?G.remain:G.deck.slice(G.turn+1).slice().sort((a,b)=>a-b);
   const deckInfo = C.hist ? timeline() : `<div class="info"><span class="label">山札に残っているNEWS（順番は秘密）· いちばん高い産業</span><div class="chips nx">${remain.map(n=>{ const r=C.table[n], mx=Math.max(...r); return `<span>${nm(n)}<i class="tops">${r.map((v,c)=>v===mx?`<em style="background:var(--i${c})" title="${IND[c]}">${svg(c,2.6)}</em>`:'').join('')}<b>${sgn(mx)}</b></i></span>`; }).join('')||'<span>なし</span>'}</div></div>`;
-  return `<div class="side">${yrdRadar()}${curMarket()?`<div class="info"><span class="label">${termName(G.round)}の市況</span>${marketCard(G.mkts[G.round],"wide")}</div>`:""}${deckInfo}
+  return `<div class="side">${kikGauge()}${yrdRadar()}${curMarket()?`<div class="info"><span class="label">${termName(G.round)}の市況</span>${marketCard(G.mkts[G.round],"wide")}</div>`:""}${deckInfo}
     ${C.fore==='dividend'&&G.turn>0?`<div class="info"><span class="label">今ターンの配当</span><div class="chips div">${G.divs.length?G.divs.map(d=>`<span>${esc(d.name)} ${IND[d.ind]} +${d.d}</span>`).join(''):'<span style="background:none;color:var(--muted)">なし</span>'}</div></div>`:''}
     <div class="info"><span class="label">ルール</span><span class="note">独占ボーナス <b style="color:var(--gold-t)">${sgn(C.bonus)}</b> · 未来予測は「${FORE[C.fore].name}」</span>
       <button class="btn ghost icon" style="margin-top:6px" onclick="openSheet('table')">📊 全体の点数表を見る</button></div>
