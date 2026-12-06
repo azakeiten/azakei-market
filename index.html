@@ -7384,6 +7384,21 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .chr-w{margin:6px 2px 0;font-size:12px;line-height:1.6;opacity:.9}
 @keyframes chrIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.chr-n{animation:none;opacity:1}}
+/* 🛤️ ターン・トラック */
+.pips i.ptk{position:relative;display:inline-grid;place-items:center;width:34px;height:20px;border-radius:6px;font-style:normal;box-shadow:none}
+.pips i.ptk b{font:900 11px/1 "Courier New",monospace;letter-spacing:-.03em}
+.pips i.ptk-d{background:var(--ic);color:#fff;box-shadow:inset 0 -3px 0 rgb(0 0 0 / .22)}
+.pips i.ptk-d b{text-shadow:0 1px 0 rgb(0 0 0 / .45)}
+.pips i.ptk-mo{box-shadow:inset 0 -3px 0 rgb(0 0 0 / .22),0 0 0 2px #ffd34d,0 0 10px rgb(255 211 77 / .6)}
+.pips i.ptk u{position:absolute;top:-9px;right:-5px;font-size:11px;text-decoration:none;filter:drop-shadow(0 1px 1px rgb(0 0 0 / .5))}
+.pips i.ptk s{position:absolute;top:-6px;right:-5px;min-width:13px;height:13px;padding:0 2px;border-radius:7px;background:#ff5a5a;color:#fff;font:900 9px/13px sans-serif;text-decoration:none;text-align:center}
+.pips i.ptk-now{background:linear-gradient(180deg,#ffe58a,var(--gold));color:#3a2600;animation:ptkNow 1.4s ease-in-out infinite}
+.pips i.ptk-fu{background:repeating-linear-gradient(135deg,rgb(255 255 255 / .07) 0 4px,transparent 4px 8px),var(--rail);box-shadow:inset 0 0 0 1px var(--line)}
+.pips i.ptk-pop{animation:ptkPop .55s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes ptkNow{0%,100%{box-shadow:0 0 0 0 rgb(255 211 77 / .55)}50%{box-shadow:0 0 0 4px rgb(255 211 77 / 0),0 0 12px var(--gold)}}
+@keyframes ptkPop{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@media (max-width:640px){.pips{gap:4px}.pips i.ptk{width:30px;height:18px}.pips i.ptk b{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.pips i.ptk-now,.pips i.ptk-pop{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14429,6 +14444,15 @@ function chrPanel(){ try{ if(!G||!G.cfg||!G.cfg.hist) return ''; const me=myInde
     <div class="chr-lg"><span class="chr-sh">昭和</span><span class="chr-he">平成</span><span class="chr-re">令和</span>${G.cfg.fut?'<span class="chr-fu">みらい</span>':''}<small>線の 長さ＝年の へだたり</small></div>
     <div class="chr-tl">${rows}</div>
     <div class="chr-sc"><b>${hit}/${U.length}</b><span>その年 いちばん 伸びた 産業を 選べた 回数</span></div><p class="chr-w">${msg}</p></section>`; }catch(e){ return ''; } }
+/* ---- 🛤️ ターン・トラック：上の ターン表示（pips）を、終わった ターンは「出した 産業の 色の ミニカード＋点数」に。
+   独占は 金のふち＋👑、かぶりは 人数。いまの ターンは NEWS マークが 光り、これからの ターンは カードの うら。
+   新しく 終わった ターンは 1回だけ ポンと 出る（G.ptkSeen） ---- */
+function ptkPip(i){ try{ if(!G||isLong()) return ''; const me=myIndex(); if(me<0) return ''; const p=G.players[me];
+  const fin=G.phase==='final'||G.phase==='settle', cur=G.turn, U=p.used||[], u=U.find(x=>x.turn===i), shown=u&&(i<cur||fin||(i===cur&&G.phase==='reveal'&&G.ov!=='flip'));
+  if(shown){ G.ptkSeen=G.ptkSeen||{}; const pop=!G.ptkSeen[i]; G.ptkSeen[i]=1;
+    return `<i class="ptk ptk-d${u.k===1?' ptk-mo':''}${pop?' ptk-pop':''}" style="--ic:var(--i${u.ind})" title="T${i+1}：${IND[u.ind]} ${sgn(u.total)}${u.k===1?'（独占）':u.k>1?`（${u.k}人でかぶり）`:''}"><b>${sgn(u.total)}</b>${u.k===1?'<u>👑</u>':u.k>1?`<s>${u.k}</s>`:''}</i>`; }
+  if(i===cur && !fin) return `<i class="ptk ptk-now" title="いまの ターン"><b>T${i+1}</b></i>`;
+  return `<i class="ptk ptk-fu" title="T${i+1}"></i>`; }catch(e){ return ''; } }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19986,7 +20010,7 @@ function hud(){
     <nav class="topnav hide-sm" aria-label="メニュー">${NAV.map(([k,l])=>`<button class="${navOn(k)?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}</nav>
     <div class="row" style="gap:8px">${NET.room?`<span class="codechip" title="ルームコード">${esc(NET.code)}</span>`:''}${profileChip()}${helpB}${snd}${gear}</div></div>`;
   const pip=(r,i)=>{ const g=r*TURNS+i, cur=(G.round||0)*TURNS+G.turn; return `<i class="${g<cur||G.phase==='final'||G.phase==='settle'&&r<=G.round?'done':g===cur?'now':''}"></i>`; };
-  const pips = isLong() ? Array.from({length:G.rounds},(_,r)=>`<span class="term${r===G.round?' cur':''}">${Array.from({length:TURNS},(_,i)=>pip(r,i)).join('')}</span>`).join('') : Array.from({length:TURNS},(_,i)=>pip(0,i)).join('');
+  const pips = isLong() ? Array.from({length:G.rounds},(_,r)=>`<span class="term${r===G.round?' cur':''}">${Array.from({length:TURNS},(_,i)=>pip(r,i)).join('')}</span>`).join('') : Array.from({length:TURNS},(_,i)=>ptkPip(i)||pip(0,i)).join('');
   const left=G.phase==='final'?0:TURNS-1-G.turn;
   return `<div class="hud"><div class="logo"><span class="mk"></span><span class="hide-sm" style="color:inherit">AZAKEI</span> <span>MARKET</span>${G.cfg.fut?'<span class="modechip fut">未来</span>':G.cfg.hist?'<span class="modechip">歴史</span>':''}</div>
     <div class="row" style="gap:8px"><div class="pips" aria-hidden="true">${pips}</div>${G.demo?'<span class="demotag">DEMO · タップで遊ぶ</span>':''}<span class="turnlbl">${G.phase==='final'?'GAME OVER':`${turnLabel()}`}</span>${xcOn()?(x=>`<span class="xc-chip xc-hud" style="--k1:${x.sky[0]};--k2:${x.sky[1]}" title="取引所の時刻">${x.t}</span>`)(xcAt(G.turn,TURNS)):""}${G.boss&&G.phase!=="final"?(b=>`<span class="mktchip" style="--m1:${b.c};--m2:#2a0510">${b.ic} ${b.ab}</span>`)(BOSSES.find(b=>b.id===G.boss)):""}${(curMarket()||(G.evt&&MARKETS[G.evt])||(G.srule&&MARKETS[G.srule]))&&G.phase!=="final"?(()=>{ const m=curMarket()||MARKETS[G.evt||G.srule]; return `<span class="mktchip" style="--m1:${m.c1};--m2:${m.c2}">${m.ic} ${m.n}${G.evt?" WEEK":""}</span>`; })():""}
