@@ -7454,6 +7454,18 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .gch-me p{margin:6px 0 0;font-size:12.5px;line-height:1.6}
 .gch-k{margin:10px 0 0;font-size:12px;line-height:1.6;opacity:.9}
 @media (prefers-reduced-motion:reduce){.gch-p,.gch-cr,.gch-mix i{animation:none}}
+/* 👷 この業界で はたらく人 */
+.jbz{margin-top:10px;padding:11px 12px 10px;border-radius:16px;background:linear-gradient(165deg,color-mix(in srgb,var(--ic) 26%,#fffaf0),#fffaf0 60%);color:#2a2116;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ic) 55%,transparent),0 3px 0 rgb(0 0 0 / .18);animation:jbzIn .5s .2s both}
+@keyframes jbzIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.jbz-hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px}.jbz-hd b{font-size:14.5px}.jbz-hd small{font-size:10.5px;opacity:.7}
+.jbz-ic{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--ic);color:#fff}.jbz-ic svg{width:16px!important;height:16px!important}
+.jbz-j{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:9px 0 2px}
+.jbz-p{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;animation:jbzPop .5s var(--d) cubic-bezier(.3,1.6,.5,1) both}
+.jbz-p i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;font-style:normal;font-size:24px;box-shadow:0 0 0 2.5px var(--ic),0 3px 6px rgb(0 0 0 / .15)}
+.jbz-p small{font-size:10px;font-weight:800;line-height:1.3}
+@keyframes jbzPop{from{opacity:0;transform:translateY(10px) scale(.4)}}
+.jbz-f{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgb(255 255 255 / .75);font-size:12.5px;line-height:1.6;animation:jbzIn .5s .8s both}.jbz-f b{display:block;font-size:11px;color:color-mix(in srgb,var(--ic) 75%,#000)}
+@media (prefers-reduced-motion:reduce){.jbz,.jbz-p,.jbz-f{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14574,6 +14586,25 @@ function gchPanel(){ try{ if(!G||!G.players||!G.players.length) return ''; const
       <div class="gch-mix" aria-label="あなたが 出した 産業の わりあい">${mix}</div><div class="gch-lg">${leg}</div>
       <p>あなたは ${tot}枚のうち ${kinds}種類の 産業を 出した。${ty[2]}</p></div>
     <p class="gch-k">📘 いくつかに 分けて おくことを「分散（ぶんさん）」と いうよ。投資の 世界でも「たまごは 1つの かごに 盛るな（ぜんぶ 落とすと ぜんぶ われる）」と いわれる。どちらが 正解かは、そのときの 景気しだい。</p></section>`; }catch(e){ return ''; } }
+/* ---- 👷 この業界で はたらく人（めくったあと）：あなたが 出した 産業の 仕事4つと、ほんとうの 経済の まめ知識を 1つ ---- */
+const JBZ=[
+  {j:[['⚡','発電所の 運転員'],['🔧','電気工事士'],['⛽','ガソリンスタンドの 店員'],['🌞','太陽光パネルの 技術者']],
+   f:['日本は、石油や ガスの ほとんどを 外国から 船で 輸入している。','電気は たくさん ためておくのが むずかしいので、使う 量に あわせて 発電する 量を 毎日 調整している。','太陽の光や 風のように、使っても なくならない エネルギーを「再生可能（さいせいかのう）エネルギー」という。']},
+  {j:[['🏦','銀行員'],['📈','証券会社の 人'],['🛡️','保険の 仕事'],['💳','カード会社の 人']],
+   f:['銀行は、あずかった お金を 会社や 人に 貸して、その 利息（りそく）で もうけている。','保険は、みんなで 少しずつ お金を 出しあって、こまった 人を たすける しくみ。','株を 買うと、その 会社の 持ち主（株主）の ひとりに なれる。']},
+  {j:[['🏭','工場で はたらく 人'],['🔬','研究・開発の 人'],['🎨','デザイナー'],['🤖','ロボットの 技術者']],
+   f:['自動車 1台は、数万個の 部品から できている。たくさんの 会社が 部品を つくって 組み立て工場に 運ぶ。','工場では、人と ロボットが 力を あわせて モノを つくっている。','つくる 前に「何を つくれば 売れるか」を 考える 企画（きかく）の 仕事も 大事。']},
+  {j:[['🏪','お店の 店員'],['📦','仕入れの 担当（バイヤー）'],['🧾','店長'],['🛒','ネットショップの 運営']],
+   f:['お店は、仕入れた 値段に もうけを 上のせして 売っている。','コンビニの レジでは、何が いつ 売れたかが 記録され、つぎの 仕入れに 使われる。','売れのこりを へらすのも、お店の 大事な 仕事。のこると その分 もうけが へる。']},
+  {j:[['🚚','トラックの 運転手'],['🚆','電車の 運転士'],['✈️','パイロット'],['🚢','船員']],
+   f:['日本の 国内の 荷物は、多くが トラックで 運ばれている。','外国との 貿易の 荷物は、一度に たくさん 運べる 船が 大活躍。','ネット通販が ふえると、宅配の 荷物も ふえる。運ぶ 人が 足りないことも 問題に なっている。']},
+  {j:[['📺','テレビ局の 人'],['📰','新聞記者'],['🎬','動画クリエイター'],['📣','広告の 仕事']],
+   f:['無料で 見られる テレビ番組や ネット動画の 多くは、広告の お金で 作られている。','記者は 取材して、本当の ことかを 確かめてから ニュースに する。','同じ 広告でも、見る 人が 多い 場所ほど 広告料が 高く なりやすい。']}];
+function jbzCard(){ try{ if(!G||!G.last) return ''; const me=myIndex(); if(me<0||!G.last[me]) return ''; const ind=G.last[me].ind; const J=JBZ[ind]; if(!J) return '';
+  const fi=((G.round||0)*TURNS+(G.turn||0))%J.f.length;
+  return `<div class="jbz" style="--ic:var(--i${ind})"><div class="jbz-hd"><span class="jbz-ic">${svg(ind,1.6)}</span><b>👷 ${IND[ind]}で はたらく 人</b><small>あなたが 出した 業界</small></div>
+    <div class="jbz-j">${J.j.map((x,k)=>`<span class="jbz-p" style="--d:${(.15+k*.14).toFixed(2)}s"><i>${x[0]}</i><small>${x[1]}</small></span>`).join('')}</div>
+    <p class="jbz-f"><b>💡 ほんとうの 経済</b>${J.f[fi]}</p></div>`; }catch(e){ return ''; } }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -20339,7 +20370,7 @@ function revealDock(){
   const dmin=dockMinOn(), dan=G.dkAnim; G.dkAnim=null; const mp=G.players[myIndex()]; let sum=''; if(dmin&&mp){ try{ sum=dockSum(mp); }catch(e){} }
   return `<div class="dock rv${dmin?' min':''}${dan?' dk-'+dan:''}">${dockGrab(dmin)}${sum}<div class="dk-info">${guideTip()}${stepBar('reveal')}</div>${myResultBar()}<div class="dk-info">${raceBar()}${mioTurn()}</div><div class="row spread"><h3>OPEN！ 市場の結果</h3><span class="note">MVP：<b style="color:var(--gold-t)">${mvp} ${sgn(best)}</b></span></div>
     ${liveBox()}${stxBoard()}
-    <div class="board">${lanes}</div><div class="dk-info">${whyBox(G.deck[G.turn], G.cfg.table[G.deck[G.turn]])}${cpuWhy()}</div>${emoteBar()}
+    <div class="board">${lanes}</div><div class="dk-info">${whyBox(G.deck[G.turn], G.cfg.table[G.deck[G.turn]])}${cpuWhy()}${jbzCard()}</div>${emoteBar()}
     <div class="actions" style="justify-content:flex-end">${G.online&&!G.host?'<span class="note">ホストが次へ進めます…</span>':`<button class="btn gold big pulse" style="flex:1 1 auto;max-width:360px" onclick="nextTurn()">${G.turn===TURNS-1?'最終結果へ':'次のターンへ'}</button>`}</div></div>`;
 }
 function finalView(){
