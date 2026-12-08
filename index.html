@@ -7555,6 +7555,24 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .kcb-ch .kcb-ok{background:#2fbf71;color:#fff;box-shadow:0 0 0 2px #7dffc0}.kcb-ch .kcb-ng{background:#d9364a;color:#fff}
 .kcb-res{display:flex;flex-direction:column;gap:5px;margin-top:8px;text-align:center}.kcb-res small{font-size:11px;opacity:.8}
 .kcb-st{font-size:18px;font-weight:900;animation:tecPop .4s cubic-bezier(.3,1.8,.5,1) both}.kcb-st.ok{color:#7dffc0}.kcb-st.ng{color:#ff9aa6;font-size:14px}
+/* 🪪 社員証 */
+.kid-w{display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.kid-strap{width:16px;height:30px;background:repeating-linear-gradient(180deg,var(--a) 0 6px,color-mix(in srgb,var(--a) 60%,#fff) 6px 9px);border-radius:0 0 3px 3px;box-shadow:0 0 0 1px rgb(0 0 0 / .25)}
+.kid{position:relative;width:250px;margin-top:-2px;padding:0 0 8px;border-radius:12px;background:#fdfdfb;color:#1d2238;overflow:hidden;box-shadow:0 8px 18px rgb(0 0 0 / .4);transform-origin:50% -30px;animation:kidDrop .8s 2s cubic-bezier(.3,1.5,.5,1) both,kidSw 3.2s 2.8s ease-in-out infinite}
+.kid::before{content:"";position:absolute;top:6px;left:50%;width:30px;height:6px;margin-left:-15px;border-radius:3px;background:#c9ccd6}
+@keyframes kidDrop{from{opacity:0;transform:translateY(-50px) rotate(-14deg)}}@keyframes kidSw{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.kid-hd{display:flex;align-items:center;gap:6px;padding:16px 10px 7px;background:linear-gradient(90deg,var(--a),color-mix(in srgb,var(--a) 55%,#fff));color:#fff}
+.kid-hd .kgs-logo{width:22px;height:22px;flex:none}.kid-hd .kgs-logo svg{width:13px!important;height:13px!important}
+.kid-hd b{font-size:12.5px;font-weight:900;text-shadow:0 1px 2px rgb(0 0 0 / .3)}.kid-hd small{margin-left:auto;font-size:9.5px;font-weight:800;opacity:.9}
+.kid-bd{display:flex;gap:10px;padding:10px 12px 4px}
+.kid-ph{flex:none;width:64px;height:76px;border-radius:6px;background:#e9ecf5;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #c9ccd6}
+.kid-ph .ava{position:relative;overflow:hidden;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;font-size:26px;line-height:1}.kid-ph .ava svg{width:100%;height:100%;display:block}
+.kid-tx{display:flex;flex-direction:column;gap:2px;min-width:0}.kid-tx>small{font-size:9px;letter-spacing:.08em;opacity:.55;font-weight:800}
+.kid-tx em{font-style:normal;font-size:20px;font-weight:900;color:color-mix(in srgb,var(--a) 70%,#000)}.kid-tx em small{font-size:10px;opacity:.7}
+.kid-tx b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kid-tx span{font:700 10.5px "Courier New",monospace;opacity:.7}
+.kid-bc{display:flex;gap:1.5px;height:16px;margin:4px 12px 0}.kid-bc i{background:#1d2238}
+.kid-k{margin:10px 0 0;font-size:12px;line-height:1.55;text-align:center;opacity:.92}
+@media (prefers-reduced-motion:reduce){.kid{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14733,6 +14751,7 @@ function kgsPanel(){ try{ if(!G||!G.players) return ''; const me=myIndex(); if(m
     <div class="kgs-st"><div class="kgs-sky" aria-hidden="true"></div>
       <div class="kgs-bd">${rank===1?'<span class="kgs-flag" aria-hidden="true">🚩</span>':''}<div class="kgs-sign"><span class="kgs-logo">${svg(a,1.2)}</span><b>${name}</b><small>${suf}</small></div>${fl}<div class="kgs-door"></div></div>
       <div class="kgs-staff" aria-label="社員">${staff}</div></div>
+    ${kidCard(p,rank,name,suf,a)}
     <div class="kgs-g">${st.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>
     <p class="kgs-k">📘 <b>株式会社（かぶしきがいしゃ）</b>は、株を 買って もらって 集めた お金で 仕事を する 会社。もうかったら、株を 持つ 人（株主）に 配当（はいとう）を 分けることも ある。${hold?'<br>🏢 <b>ホールディングス</b>は、いくつもの 会社を まとめる 親会社の 名前に よく つく ことばだよ。':''}</p></section>`; }catch(e){ return ''; } }
 /* ---- 📊 順位が 動いた！（ターンの あいだ）：だれかの 順位が 入れかわった ときだけ、次の NEWS の 前に 1.8秒の アイキャッチ。
@@ -14807,6 +14826,16 @@ function kcbAns(b,w){ if(!KCBQ||KCBQ.done) return; KCBQ.done=true; KCBQ.n++; con
   box.querySelectorAll('.kcb-ch .btn').forEach(x=>{ if(x.textContent===KCBQ.ans) x.classList.add('kcb-ok'); else if(x===b) x.classList.add('kcb-ng'); });
   if(ok){ KCBQ.ok++; KCBQ.st++; const P=S.prof; if(KCBQ.st>(P.kcbBest||0)){ P.kcbBest=KCBQ.st; try{ saveProfile(); }catch(e){} } sfx('coin'); haptic&&haptic(10); } else { KCBQ.st=0; sfx('buzz'); }
   box.querySelector('.kcb-res').innerHTML=`<div class="kcb-st ${ok?'ok':'ng'}">${ok?'⭕ せいかい！':'❌ ざんねん… こたえは「'+KCBQ.ans+'」'}</div><small>これまで ${KCBQ.ok} / ${KCBQ.n} 問 正解 ・ さいこう れんぞく ${S.prof.kcbBest||0}</small><button class="btn gold" onclick="kcbQuiz()">つぎの 問題 ›</button>`; }
+/* ---- 🪪 社員証（あなたの会社の 中）：順位で 役職が きまる。ストラップで ぶらさがって ゆれる カード ---- */
+const KID_R=[['社長','しゃちょう','会社の いちばん 上に 立ち、大事な ことを 決めて 責任を とる 人。'],['副社長','ふくしゃちょう','社長を ささえ、社長の かわりも つとめる 人。'],['部長','ぶちょう','「部」という チームを まとめる リーダー。'],['課長','かちょう','部の 中の 小さな チーム「課」を まとめる 人。'],['係長','かかりちょう','現場で みんなと いっしょに はたらきながら まとめる 人。'],['新人','しんじん','はいったばかりの 社員。ここから 経験を つんでいく！']];
+function kidCard(p,rank,name,suf,a){ try{ const r=KID_R[Math.max(0,Math.min(5,(rank|0)-1))], d=new Date(), no=`${String(d.getFullYear()).slice(2)}${String(d.getMonth()+1).padStart(2,'0')}-${String((p.score|0)*37%1000).padStart(3,'0')}`;
+  const bars=Array.from({length:26},(_,k)=>`<i style="width:${1+((k*7+(p.score|0))%3)}px"></i>`).join('');
+  return `<div class="kid-w"><div class="kid-strap" aria-hidden="true"></div><div class="kid" style="--a:var(--i${a})">
+      <div class="kid-hd"><span class="kgs-logo">${svg(a,1)}</span><b>${name}</b><small>${suf}</small></div>
+      <div class="kid-bd"><span class="kid-ph"><span class="ava" style="--s:var(--s${p.seat%6});grid-row:auto">${avHTML(p)}</span></span>
+        <div class="kid-tx"><small>社員証 ・ ID CARD</small><em>${r[0]}<small>（${r[1]}）</small></em><b>${esc(String(p.name||'あなた'))}</b><span>社員番号 ${no}</span></div></div>
+      <div class="kid-bc">${bars}</div></div>
+    <p class="kid-k">🪪 <b>${r[0]}</b>：${r[2]}</p></div>`; }catch(e){ return ''; } }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19527,7 +19556,7 @@ const hsec = (ic,t,sub) => `<div class="hsec" id="hs-${HSEC_N[t]||''}"><span cla
 /* ---- 結果画面の整理：まとまりごとに見出しをつけ、上にジャンプボタン（中身が空のまとまりは出さない） ---- */
 const fsec = (id,ic,t,body) => body && body.trim() ? `<div class="hsec" id="${id}"><span class="hsec-ic">${ic}</span><span class="hsec-tx"><b>${t}</b></span><i class="hsec-line"></i></div>${body}` : '';
 function finNav(){
-  const items=[['fin-aw','🏅','賞・能力'],['fin-iv','🎙️','号外'],['fin-an','📊','ふりかえり'],['fin-ch','📈','グラフ']];
+  const items=[['fin-aw','🏅','賞・能力'],['fin-iv','🎙️','号外'],['fin-an','📊','ふりかえり'],['fin-co','🏢','会社'],['fin-ch','📈','グラフ']];
   return `<nav class="finnav" aria-label="結果画面の中を移動">${items.map(([id,i,n])=>`<button onclick="finJump('${id}')"><i>${i}</i>${n}</button>`).join('')}</nav>`;
 }
 function finJump(id){ const el=document.getElementById(id); if(!el){ toast('この試合にはありません'); return; } sfx('click'); el.scrollIntoView({block:'start',behavior:reduced()?'auto':'smooth'}); }
@@ -20600,7 +20629,7 @@ function finalView(){
       ${G.kmT?`<button class="dgx-open km-open" onclick="kmOpenLast()"><i>📖</i><span><b>この試合が4コマまんがに！</b><small>ミオの4コマ 第${(S.prof.km||[]).slice(-1)[0]?.no||''}話を読む</small></span></button>`:''}
       <div class="row" style="justify-content:center"><button class="btn big pb-btn" onclick="photoShoot()">📸 記念撮影</button>${myIndex()>=0?'<button class="btn cyan big" onclick="openResultCard()">画像カード</button><button class="btn big" onclick="shareResult()">テキストでシェア</button>':''}${G.online&&!G.host?'<span class="note">ホストの操作を待っています</span><button class="btn big" onclick="leaveRoom()">退出</button>':`<button class="btn gold big pulse" onclick="restartGame()">もう一戦！</button><button class="btn big" onclick="quit()">${G.online?'ロビーへ':'タイトルへ'}</button>`}</div></section>
     ${prdNote()}${pcNewPanel()}${mcStripPanel()}${endTalk()}${mioFinal()}${autoDiffNote()}${bondUpPanel()}${cgUpPanel()}${mailFinPanel()}${townFinPanel()}${recBrokePanel()}${goalPanel()}${labWinPanel()}${G.partyGot?`<section class="trwin" style="--rc:#ff9ad9"><span class="rva">🎉</span><span><span class="label">PARTY</span><b>みんなで遊んだボーナス</b><span class="note">この端末に +${G.partyGot.coin}コイン・+${G.partyGot.xp}XP（みんなで${G.partyGot.n}回目）</span></span></section>`:''}${boardPanel()}${G.reward&&G.reward.wm&&G.reward.wm.cleared.length?`<section class="trwin" style="--rc:#a77bff"><span class="rva">📅</span><span><span class="label">WEEKLY MISSION</span><b>${G.reward.wm.cleared.map(esc).join('・')} 達成！</b><span class="note">週間ミッション +${G.reward.wm.coin}コイン</span></span></section>`:''}${G.reward&&G.reward.luck?`<section class="trwin" style="--rc:var(--i${G.reward.luck.ind})"><span class="rva">🍀</span><span><span class="label">LUCKY</span><b>ラッキー産業で独占！</b><span class="note">今日のラッキー産業「${IND[G.reward.luck.ind]}」で独占して +${G.reward.luck.coin}コイン</span></span></section>`:''}${seasonWin()}${G.reward&&G.reward.trb?`<section class="trwin" style="--rc:${CHARS[G.reward.trk].c}"><span class="rva">${chIc(CHARS[G.reward.trk])}</span><span><span class="label">TODAY'S RIVAL</span><b>${G.reward.trk}を撃破！</b><span class="note">今日のライバルボーナス +${G.reward.trb}コイン</span></span></section>`:''}
-    ${rpyBtn()}${plbPanel()}${ifvPanel()}${ocnPanel()}${chrPanel()}${kzuPanel()}${gchPanel()}${kgsPanel()}${ktbPanel()}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
+    ${rpyBtn()}${plbPanel()}${ifvPanel()}${ocnPanel()}${chrPanel()}${kzuPanel()}${fsec('fin-co','🏢','会社と ことば',gchPanel()+kgsPanel()+ktbPanel())}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
     ${rewardPanel()}
     ${fbPanel()}
     ${finNav()}
