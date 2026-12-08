@@ -7573,6 +7573,21 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .kid-bc{display:flex;gap:1.5px;height:16px;margin:4px 12px 0}.kid-bc i{background:#1d2238}
 .kid-k{margin:10px 0 0;font-size:12px;line-height:1.55;text-align:center;opacity:.92}
 @media (prefers-reduced-motion:reduce){.kid{animation:none}}
+/* 🌆 わたしの会社の街 */
+.kgh-nth{margin-left:auto;padding:2px 9px;border-radius:10px;background:rgb(255 255 255 / .12);font-size:11.5px;font-weight:900}
+.kgh-city{position:relative;display:flex;align-items:flex-end;gap:4px;height:170px;margin-top:10px;padding:0 8px 14px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 85% 20%,#ffe9a8 0 10px,rgb(255 233 168 / .2) 11px 22px,transparent 23px),linear-gradient(180deg,#1b2350,#3b3470 70%,#5a4a7a)}
+.kgh-b{position:relative;flex:1 1 0;max-width:34px;height:var(--h);padding:0;border:0;border-radius:4px 4px 0 0;cursor:pointer;background:color-mix(in srgb,var(--ic) 55%,#22273d);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ic) 80%,#000);transform-origin:bottom;animation:kgsUp .6s var(--d) cubic-bezier(.3,1.3,.5,1) both}
+.kgh-b i{position:absolute;inset:6px 4px 4px;background:repeating-linear-gradient(180deg,#ffe08a 0 5px,transparent 5px 10px),transparent;-webkit-mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 8px);mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 8px);opacity:.85}
+.kgh-b em{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-style:normal;font-size:14px}
+.kgh-top{box-shadow:inset 0 0 0 1.5px #ffd23a,0 0 10px rgb(255 210 58 / .45)}
+.kgh-road{position:absolute;left:0;right:0;bottom:0;height:14px;background:#3a3a46;border-top:2px solid #55556a}
+.kgh-road::after{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:repeating-linear-gradient(90deg,#ffd23a 0 10px,transparent 10px 20px);opacity:.6}
+.kgh-empty{margin:auto;padding:0 10px 20px;font-size:12px;line-height:1.6;text-align:center;color:#eef1ff;opacity:.8}
+.kgh-bs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.kgh-bd{display:flex;flex-direction:column;gap:1px;padding:8px 9px;border-radius:12px;background:rgb(255 255 255 / .04);box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .1);opacity:.6}
+.kgh-bd span{font-size:20px}.kgh-bd b{font-size:13px}.kgh-bd small{font-size:10.5px;opacity:.75}.kgh-bd i{margin-top:3px;font-style:normal;font-size:10px;line-height:1.45;color:#ffe08a}
+.kgh-bd.on{opacity:1;background:linear-gradient(160deg,rgb(255 210 58 / .16),rgb(255 255 255 / .04));box-shadow:inset 0 0 0 1.5px rgb(255 210 58 / .55)}
+@media (prefers-reduced-motion:reduce){.kgh-b{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14743,11 +14758,12 @@ function kgsPanel(){ try{ if(!G||!G.players) return ''; const me=myIndex(); if(m
   const ord=[0,1,2,3,4,5].filter(i=>cnt[i]).sort((x,y)=>cnt[y]-cnt[x]||pts[y]-pts[x]||x-y), a=ord[0], b=ord.length>1&&cnt[ord[1]]>=2?ord[1]:-1;
   const hold=b>=0, name=hold?`アザケイ${KGS_W[a]}＆${KGS_W[b]}`:`アザケイ${KGS_W[a]}`, suf=hold?'ホールディングス':'株式会社';
   let rank=1; try{ const rk=ranking(G.players,G.cfg); rank=(rk.find(x=>x.i===me)||{}).rank||1; }catch(e){}
+  const nth=kghRec(a,b,rank,p.score|0,name,suf);
   const floors=Math.max(2,Math.min(6,7-rank-(G.players.length>4&&rank>2?1:0))), mono=U.filter(u=>u.k===1).length;
   let w=0; const fl=Array.from({length:floors},(_,r)=>`<div class="kgs-f">${[0,1,2,3].map(()=>`<i style="--d:${(.5+(w++)*.07).toFixed(2)}s"></i>`).join('')}</div>`).join('');
   const staff=[...JBZ[a].j, ...(hold?JBZ[b].j.slice(0,2):[])].map((x,k)=>`<span style="--d:${(1.6+k*.12).toFixed(2)}s" title="${x[1]}">${x[0]}</span>`).join('');
   const st=[['本業',`<i class="kgs-c" style="--ic:var(--i${a})">${svg(a,1)}</i>${IND[a]}`],['出した 業界',`${ord.length}種類`],['独占',`${mono}回`],['けっか',`${rank}位・${sgn(p.score||0).replace(/^\+/,'')}点`]];
-  return `<section class="kgs" style="--a:var(--i${a});--b:var(--i${hold?b:a})"><div class="kgs-hd"><b>🏢 あなたの 会社</b><small>この 試合の 出し方から つくったよ（ゲームの 中の 会社）</small></div>
+  return `<section class="kgs" style="--a:var(--i${a});--b:var(--i${hold?b:a})"><div class="kgs-hd"><b>🏢 あなたの 会社</b>${nth?`<span class="kgh-nth">🌆 ${nth}社目</span>`:''}<small>この 試合の 出し方から つくったよ（ゲームの 中の 会社）</small></div>
     <div class="kgs-st"><div class="kgs-sky" aria-hidden="true"></div>
       <div class="kgs-bd">${rank===1?'<span class="kgs-flag" aria-hidden="true">🚩</span>':''}<div class="kgs-sign"><span class="kgs-logo">${svg(a,1.2)}</span><b>${name}</b><small>${suf}</small></div>${fl}<div class="kgs-door"></div></div>
       <div class="kgs-staff" aria-label="社員">${staff}</div></div>
@@ -14836,6 +14852,28 @@ function kidCard(p,rank,name,suf,a){ try{ const r=KID_R[Math.max(0,Math.min(5,(r
         <div class="kid-tx"><small>社員証 ・ ID CARD</small><em>${r[0]}<small>（${r[1]}）</small></em><b>${esc(String(p.name||'あなた'))}</b><span>社員番号 ${no}</span></div></div>
       <div class="kid-bc">${bars}</div></div>
     <p class="kid-k">🪪 <b>${r[0]}</b>：${r[2]}</p></div>`; }catch(e){ return ''; } }
+/* ---- 🌆 わたしの 会社の 街（マイページ）：試合ごとに つくった 会社を 記録して、ビルが 立ちならぶ 街に。
+   高さ＝点数、色＝本業。社長（1位）の ビルには 王冠。つくった 数などで 実績バッジ（起業・上場…の ことばも） ---- */
+function kghRec(a,b,rank,sc,name,suf){ try{ if(!G||G.phase!=='final'||G.demo) return 0; if(G.kghN) return G.kghN;
+  const P=S.prof; if(!Array.isArray(P.kgh)) P.kgh=[]; P.kghC=(P.kghC||0)+1;
+  P.kgh.push({a,b,r:rank,s:sc,n:name,u:suf,d:todayKey()}); if(P.kgh.length>40) P.kgh=P.kgh.slice(-40);
+  G.kghN=P.kghC; try{ saveProfile(); }catch(e){} return G.kghN; }catch(e){ return 0; } }
+const KGH_B=[
+  ['🚀','起業家','はじめて 会社を つくった',P=>P.c>=1,'起業（きぎょう）＝新しく 事業を はじめること'],
+  ['🏬','連続起業家','会社を 5社 つくった',P=>P.c>=5,'いくつもの 会社を つぎつぎ 立ち上げる 人も いる'],
+  ['👔','名社長','社長（1位）に 3回 なった',P=>P.top>=3,'社長は 会社の 大事な ことを 決める 人'],
+  ['🏢','ホールディングス','ホールディングスを 3回 つくった',P=>P.hold>=3,'いくつもの 会社を まとめる 親会社'],
+  ['📈','上場','会社を 10社 つくった',P=>P.c>=10,'上場（じょうじょう）＝株を 証券取引所で だれでも 売り買い できるように すること'],
+  ['🌈','コングロマリット','6つの 業界 ぜんぶを 本業に した',P=>P.kinds>=6,'いろいろな 業界の 会社を まとめた 大きな グループ']];
+function kghPanel(){ try{ const Pf=S.prof, L=Pf.kgh||[], c=Pf.kghC||L.length;
+  const st={c,top:L.filter(x=>x.r===1).length,hold:L.filter(x=>x.b>=0).length,kinds:new Set(L.map(x=>x.a)).size};
+  const show=L.slice(-16), mx=Math.max(8,...show.map(x=>x.s));
+  const bld=show.map((x,k)=>{ const h=Math.round(34+Math.max(0,x.s)/mx*96); return `<button class="kgh-b${x.r===1?' kgh-top':''}" style="--ic:var(--i${x.a});--h:${h}px;--d:${(.1+k*.06).toFixed(2)}s" onclick="toast('${esc(x.n).replace(/'/g,'')} ${x.u}：${x.r}位・${x.s}点')" aria-label="${esc(x.n)} ${x.r}位">${x.r===1?'<em>👑</em>':''}<i></i></button>`; }).join('');
+  const badges=KGH_B.map(b=>{ const ok=b[3](st); return `<div class="kgh-bd${ok?' on':''}"><span>${ok?b[0]:'🔒'}</span><b>${b[1]}</b><small>${b[2]}</small>${ok?`<i>${b[4]}</i>`:''}</div>`; }).join('');
+  return `<section class="panel kgh"><div class="row spread"><h3>🌆 わたしの 会社の 街</h3><span class="note">${c}社 つくった</span></div>
+    <div class="kgh-city">${L.length?bld:'<p class="kgh-empty">試合を さいごまで 遊ぶと、ここに あなたの 会社の ビルが 建つよ</p>'}<div class="kgh-road"></div></div>
+    ${L.length?`<p class="note">ビルの 高さ＝その 試合の 点数、色＝本業。👑は 社長（1位）。タップで 会社名。さいきんの ${show.length}社を 表示。</p>`:''}
+    <div class="kgh-bs">${badges}</div></section>`; }catch(e){ return ''; } }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -21776,7 +21814,7 @@ function meView(){
     ${tab==="col"?`${trophyRoom()}${signPanel()}${rsPanel()}${cupsPanel()}
     ${pwDexPanel()}
     ${pcAlbum()}
-    ${dexPanel()}${jbzDexPanel()}${kcbPanel()}
+    ${dexPanel()}${jbzDexPanel()}${kcbPanel()}${kghPanel()}
     ${skinsPanel()}
     ${achPanel()}
     `:""}
