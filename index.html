@@ -7479,6 +7479,28 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .jbd-t.lock{cursor:default;opacity:.45;box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .15);background:rgb(255 255 255 / .04)}.jbd-t.lock i{font-size:18px;opacity:.6}
 .jbd-all .jbd-t{box-shadow:inset 0 0 0 1.5px #ffd23a}
 @media (prefers-reduced-motion:reduce){.jbz-new i,.jbz-p em,.jbz-reg{animation:none}}
+/* 🏢 あなたの会社 */
+.kgs{margin:14px 0;padding:14px 12px 12px;border-radius:18px;background:#121a2e;color:#eef3ff;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--a) 55%,transparent)}
+.kgs-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.kgs-hd b{font-size:16px}.kgs-hd small{font-size:11px;opacity:.75}
+.kgs-st{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:10px;padding:34px 0 0;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#22305a,#3b3a6e 55%,#5a4a7a)}
+.kgs-sky{position:absolute;inset:0;background:radial-gradient(circle at 82% 18%,#ffe9a8 0 12px,rgb(255 233 168 / .25) 13px 26px,transparent 27px),radial-gradient(1.5px 1.5px at 15% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 35% 10%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 28%,#fff,transparent)}
+.kgs-bd{position:relative;z-index:1;width:190px;padding:0 12px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,color-mix(in srgb,var(--a) 45%,#2a2f45),color-mix(in srgb,var(--a) 25%,#1c2033));box-shadow:inset 0 0 0 2px rgb(0 0 0 / .25);transform-origin:bottom;animation:kgsUp .7s .1s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes kgsUp{from{transform:scaleY(0)}}
+.kgs-flag{position:absolute;top:-36px;right:-4px;z-index:2;font-size:22px;animation:kgsWave 1.4s 1.2s ease-in-out infinite}@keyframes kgsWave{50%{transform:rotate(-8deg)}}
+.kgs-sign{display:flex;flex-direction:column;align-items:center;gap:1px;margin:-12px -6px 8px;padding:7px 6px 6px;border-radius:10px;background:#fffdf5;color:#1d2238;box-shadow:0 3px 0 rgb(0 0 0 / .3);text-align:center;animation:kgsSign .6s .8s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes kgsSign{from{opacity:0;transform:translateY(-40px) rotate(-6deg)}}
+.kgs-sign b{font-size:14px;font-weight:900;line-height:1.25}.kgs-sign small{font-size:10.5px;font-weight:800;opacity:.7}
+.kgs-logo{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--a) 0 50%,var(--b) 0);color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--a)}.kgs-logo svg{width:17px!important;height:17px!important}
+.kgs-f{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}.kgs-f i{height:16px;border-radius:2px;background:#2a2f45;animation:kgsLit .35s var(--d) both}
+@keyframes kgsLit{to{background:#ffe08a;box-shadow:0 0 8px rgb(255 214 110 / .8)}}
+.kgs-door{width:34px;height:26px;margin:0 auto;border-radius:6px 6px 0 0;background:#141826;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--a) 60%,#000)}
+.kgs-staff{position:relative;z-index:1;display:flex;justify-content:center;gap:4px;width:100%;padding:6px 0 7px;background:#3a3a46;border-top:3px solid #55556a}
+.kgs-staff span{font-size:21px;animation:kgsWalk .5s var(--d) cubic-bezier(.3,1.6,.5,1) both}@keyframes kgsWalk{from{opacity:0;transform:translateX(-30px) scale(.5)}}
+.kgs-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}.kgs-g div{padding:7px 9px;border-radius:10px;background:rgb(255 255 255 / .06)}
+.kgs-g small{display:block;font-size:10.5px;opacity:.7}.kgs-g b{display:flex;align-items:center;gap:4px;font-size:14px}
+.kgs-c{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:5px;background:var(--ic);color:#fff}.kgs-c svg{width:12px!important;height:12px!important}
+.kgs-k{margin:10px 0 0;font-size:12px;line-height:1.65;opacity:.92}
+@media (prefers-reduced-motion:reduce){.kgs-bd,.kgs-sign,.kgs-staff span,.kgs-flag{animation:none}.kgs-f i{animation-duration:0s;animation-delay:0s}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14639,6 +14661,24 @@ function jbzDexPanel(){ try{ const L=jbzGot(), n=L.length;
   return `<section class="panel jbd"><div class="row spread"><h3>👷 しごと図鑑</h3><span class="note">${n} / 24 発見</span></div>
     <span class="dexbar"><i style="width:${Math.round(n/24*100)}%"></i></span>${rows}
     <p class="note">カードを めくると、出した 業界の しごとを 1つ 発見できます。タップで 説明が 出ます。</p></section>`; }catch(e){ return ''; } }
+/* ---- 🏢 あなたの 会社（結果画面）：この試合の 出し方から 会社を つくる。いちばん 多く 出した 業界が 本業、
+   2つめが あれば「ホールディングス」。ビルの 窓が つぎつぎ 光り、看板が おりてきて、社員（しごと図鑑の 仕事）が 出社する ---- */
+const KGS_W=['パワー','バンク','ワークス','マート','ロジ','メディア'];
+function kgsPanel(){ try{ if(!G||!G.players) return ''; const me=myIndex(); if(me<0) return ''; const p=G.players[me], U=(p.used||[]).filter(u=>u.ind>=0&&u.ind<=5); if(U.length<2) return '';
+  const cnt=[0,0,0,0,0,0], pts=[0,0,0,0,0,0]; U.forEach(u=>{ cnt[u.ind]++; pts[u.ind]+=(+u.total||0); });
+  const ord=[0,1,2,3,4,5].filter(i=>cnt[i]).sort((x,y)=>cnt[y]-cnt[x]||pts[y]-pts[x]||x-y), a=ord[0], b=ord.length>1&&cnt[ord[1]]>=2?ord[1]:-1;
+  const hold=b>=0, name=hold?`アザケイ${KGS_W[a]}＆${KGS_W[b]}`:`アザケイ${KGS_W[a]}`, suf=hold?'ホールディングス':'株式会社';
+  let rank=1; try{ const rk=ranking(G.players,G.cfg); rank=(rk.find(x=>x.i===me)||{}).rank||1; }catch(e){}
+  const floors=Math.max(2,Math.min(6,7-rank-(G.players.length>4&&rank>2?1:0))), mono=U.filter(u=>u.k===1).length;
+  let w=0; const fl=Array.from({length:floors},(_,r)=>`<div class="kgs-f">${[0,1,2,3].map(()=>`<i style="--d:${(.5+(w++)*.07).toFixed(2)}s"></i>`).join('')}</div>`).join('');
+  const staff=[...JBZ[a].j, ...(hold?JBZ[b].j.slice(0,2):[])].map((x,k)=>`<span style="--d:${(1.6+k*.12).toFixed(2)}s" title="${x[1]}">${x[0]}</span>`).join('');
+  const st=[['本業',`<i class="kgs-c" style="--ic:var(--i${a})">${svg(a,1)}</i>${IND[a]}`],['出した 業界',`${ord.length}種類`],['独占',`${mono}回`],['けっか',`${rank}位・${sgn(p.score||0).replace(/^\+/,'')}点`]];
+  return `<section class="kgs" style="--a:var(--i${a});--b:var(--i${hold?b:a})"><div class="kgs-hd"><b>🏢 あなたの 会社</b><small>この 試合の 出し方から つくったよ（ゲームの 中の 会社）</small></div>
+    <div class="kgs-st"><div class="kgs-sky" aria-hidden="true"></div>
+      <div class="kgs-bd">${rank===1?'<span class="kgs-flag" aria-hidden="true">🚩</span>':''}<div class="kgs-sign"><span class="kgs-logo">${svg(a,1.2)}</span><b>${name}</b><small>${suf}</small></div>${fl}<div class="kgs-door"></div></div>
+      <div class="kgs-staff" aria-label="社員">${staff}</div></div>
+    <div class="kgs-g">${st.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>
+    <p class="kgs-k">📘 <b>株式会社（かぶしきがいしゃ）</b>は、株を 買って もらって 集めた お金で 仕事を する 会社。もうかったら、株を 持つ 人（株主）に 配当（はいとう）を 分けることも ある。${hold?'<br>🏢 <b>ホールディングス</b>は、いくつもの 会社を まとめる 親会社の 名前に よく つく ことばだよ。':''}</p></section>`; }catch(e){ return ''; } }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -20423,7 +20463,7 @@ function finalView(){
       ${G.kmT?`<button class="dgx-open km-open" onclick="kmOpenLast()"><i>📖</i><span><b>この試合が4コマまんがに！</b><small>ミオの4コマ 第${(S.prof.km||[]).slice(-1)[0]?.no||''}話を読む</small></span></button>`:''}
       <div class="row" style="justify-content:center"><button class="btn big pb-btn" onclick="photoShoot()">📸 記念撮影</button>${myIndex()>=0?'<button class="btn cyan big" onclick="openResultCard()">画像カード</button><button class="btn big" onclick="shareResult()">テキストでシェア</button>':''}${G.online&&!G.host?'<span class="note">ホストの操作を待っています</span><button class="btn big" onclick="leaveRoom()">退出</button>':`<button class="btn gold big pulse" onclick="restartGame()">もう一戦！</button><button class="btn big" onclick="quit()">${G.online?'ロビーへ':'タイトルへ'}</button>`}</div></section>
     ${prdNote()}${pcNewPanel()}${mcStripPanel()}${endTalk()}${mioFinal()}${autoDiffNote()}${bondUpPanel()}${cgUpPanel()}${mailFinPanel()}${townFinPanel()}${recBrokePanel()}${goalPanel()}${labWinPanel()}${G.partyGot?`<section class="trwin" style="--rc:#ff9ad9"><span class="rva">🎉</span><span><span class="label">PARTY</span><b>みんなで遊んだボーナス</b><span class="note">この端末に +${G.partyGot.coin}コイン・+${G.partyGot.xp}XP（みんなで${G.partyGot.n}回目）</span></span></section>`:''}${boardPanel()}${G.reward&&G.reward.wm&&G.reward.wm.cleared.length?`<section class="trwin" style="--rc:#a77bff"><span class="rva">📅</span><span><span class="label">WEEKLY MISSION</span><b>${G.reward.wm.cleared.map(esc).join('・')} 達成！</b><span class="note">週間ミッション +${G.reward.wm.coin}コイン</span></span></section>`:''}${G.reward&&G.reward.luck?`<section class="trwin" style="--rc:var(--i${G.reward.luck.ind})"><span class="rva">🍀</span><span><span class="label">LUCKY</span><b>ラッキー産業で独占！</b><span class="note">今日のラッキー産業「${IND[G.reward.luck.ind]}」で独占して +${G.reward.luck.coin}コイン</span></span></section>`:''}${seasonWin()}${G.reward&&G.reward.trb?`<section class="trwin" style="--rc:${CHARS[G.reward.trk].c}"><span class="rva">${chIc(CHARS[G.reward.trk])}</span><span><span class="label">TODAY'S RIVAL</span><b>${G.reward.trk}を撃破！</b><span class="note">今日のライバルボーナス +${G.reward.trb}コイン</span></span></section>`:''}
-    ${rpyBtn()}${plbPanel()}${ifvPanel()}${ocnPanel()}${chrPanel()}${kzuPanel()}${gchPanel()}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
+    ${rpyBtn()}${plbPanel()}${ifvPanel()}${ocnPanel()}${chrPanel()}${kzuPanel()}${gchPanel()}${kgsPanel()}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
     ${rewardPanel()}
     ${fbPanel()}
     ${finNav()}
