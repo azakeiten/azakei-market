@@ -7501,6 +7501,9 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .kgs-c{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:5px;background:var(--ic);color:#fff}.kgs-c svg{width:12px!important;height:12px!important}
 .kgs-k{margin:10px 0 0;font-size:12px;line-height:1.65;opacity:.92}
 @media (prefers-reduced-motion:reduce){.kgs-bd,.kgs-sign,.kgs-staff span,.kgs-flag{animation:none}.kgs-f i{animation-duration:0s;animation-delay:0s}}
+.tv-top:has(.tv-new)>span{white-space:nowrap}.tv-new{flex:none;margin:0 4px;padding:2px 7px;border-radius:7px;background:#ff2d55;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;white-space:nowrap;animation:tvNew .9s ease-in-out infinite alternate}
+@keyframes tvNew{to{transform:scale(1.08);box-shadow:0 0 12px #ff2d55}}
+@media (prefers-reduced-motion:reduce){.tv-new{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -8083,9 +8086,11 @@ const B2 = [[3,-1,-2,-1,-3,0],[0,3,2,1,0,1],[2,1,3,0,2,-1],[0,2,1,3,1,2],[1,0,-1
 const T2 = [[3,3,-2,-1,-3,0],[0,3,1,1,0,3],[3,0,2,0,3,-1],[0,1,3,3,2,1],[1,0,-1,3,3,1],[-1,0,3,1,0,3]];
 // クラシックEXで足すNEWS。もとの6種と同じく、どの産業も +3 がちょうど2回ずつ
 const EXT_NEWS = ['資源株ブーム','円安ラッシュ','推し活ブーム','脱炭素投資','フィンテック革命','ネット大セール',
-  'AIブーム','記録的な猛暑','円高','インバウンド','EVブーム','投資ブーム'];   /* 後半6つは「時事パック」 */
+  'AIブーム','記録的な猛暑','円高','インバウンド','EVブーム','投資ブーム',
+  '物価高','半導体ラッシュ','人手不足','万博開催','新作ゲーム機','貿易ブーム'];   /* 7〜12番目は「時事パック」、13〜18番目は「時事パック2」（どちらも +3 は各産業2回ずつ） */
 const EXT_T = [[3,3,-1,-1,-2,0],[-2,1,3,0,3,0],[0,0,1,3,1,3],[3,1,3,-1,0,-1],[-1,3,0,1,-1,3],[0,-1,1,3,3,0],
-  [2,1,3,-1,-1,3],[3,0,-1,3,-2,1],[1,1,-2,3,3,0],[0,3,1,2,3,1],[3,1,3,0,1,0],[0,3,1,-1,0,3]];
+  [2,1,3,-1,-1,3],[3,0,-1,3,-2,1],[1,1,-2,3,3,0],[0,3,1,2,3,1],[3,1,3,0,1,0],[0,3,1,-1,0,3],
+  [3,3,0,-1,-1,0],[3,1,3,0,1,-1],[0,1,3,-1,-2,3],[1,0,0,3,3,2],[-1,0,2,3,-1,3],[0,3,1,0,3,-1]];
 const ALL_NEWS = NEWS.concat(EXT_NEWS);
 // 歴史モード：実際の出来事。r = 各産業の基本POINT（エネルギー, 金融, 製造, 小売, 運輸, メディア）
 const HIST = [
@@ -8264,7 +8269,7 @@ function unseen(cfg,deck,t){
 }
 function buildDeck(cfg,rnd){
   if(cfg.deckPick) return shuffle(cfg.deckPick.slice(),rnd).slice(0,TURNS);
-  if(cfg.ex) return shuffle([...Array(cfg.table.length).keys()],rnd).slice(0,6);   // EX：18種から毎回ちがう6種
+  if(cfg.ex) return shuffle([...Array(cfg.table.length).keys()],rnd).slice(0,6);   // EX：24種から毎回ちがう6種
   if(cfg.my) return shuffle([...Array(cfg.table.length).keys()],rnd);   // マイNEWS：自分で作った4〜6枚
   if(cfg.hist) return shuffle(cfg.pool.slice(),rnd).slice(0,TURNS).sort((a,b)=>yearOf(a)-yearOf(b));
   return shuffle([0,1,2,3,4,5],rnd);
@@ -15557,7 +15562,7 @@ const MODES=()=>[   // 関数にして、表示するときにキャラなどを
     ['📜','歴史モード','5分','本当の出来事が年代順に起きる',"closeSheet();pickMode('history')"],
     ['✦','未来編','5分','2027→2060の未来シナリオ',"closeSheet();pickFuture()"],
     ['📅','今月のNEWS','5分',`${monthPack().mon}は「${monthPack().theme}」。毎月6枚が入れかわる`,"closeSheet();pickMode('month')"],
-    ['🃏','クラシックEX','5分','NEWSが18種に。毎回ちがう6種で山札ができる',"closeSheet();pickMode('ex')"],
+    ['🃏','クラシックEX','5分','NEWSが24種に。毎回ちがう6種で山札ができる',"closeSheet();pickMode('ex')"],
     ['📈','値動き予想','1分','上がる？下がる？ 連続正解に挑戦',"closeSheet();startUd()"],
     ['?','経済クイズ','1分','5問のミニゲーム。コインがもらえる',"closeSheet();startQuiz()"],
     ['🃏','紙のカードで遊ぶ','10分','体験版を印刷して。進行と点数はアプリにおまかせ',"closeSheet();gmOpen('player')"],
@@ -16298,7 +16303,13 @@ const WHY=[
   {s:'円の価値が上がって、外国のものが「安く」なった！', u:{3:'輸入した商品を安く売れて、お店がにぎわう',4:'海外旅行が安くなって、飛行機が満席に'}, d:{2:'海外で日本製品が高く感じられ、輸出がへる'}},
   {s:'外国からの観光客が、どっと日本にやってきた！', u:{4:'飛行機や新幹線、バスが観光客でいっぱい',1:'両替やキャッシュレス決済で、お金の会社がにぎわう'}, d:{0:'観光ブームは、電気や石油にはあまりつながらない'}},
   {s:'電気自動車（EV）が一気に広がりはじめた！', u:{0:'充電する電気と、電池の材料が必要になる',2:'電気自動車や電池の工場がフル回転'}, d:{5:'車の広告よりも、工場づくりにお金が回る'}},
-  {s:'みんなが「投資」を始める投資ブームが来た！', u:{1:'株を買う人がふえて、証券会社や銀行がにぎわう',5:'お金の勉強の動画やアプリが人気に'}, d:{3:'買い物より投資にお金を回す人がふえる'}}
+  {s:'みんなが「投資」を始める投資ブームが来た！', u:{1:'株を買う人がふえて、証券会社や銀行がにぎわう',5:'お金の勉強の動画やアプリが人気に'}, d:{3:'買い物より投資にお金を回す人がふえる'}},
+  {s:'食べ物も電気も、モノの値段がどんどん上がっている！', u:{0:'燃料や電気の値段が上がり、売上がふえる',1:'物価を落ちつかせるために金利が上がり、銀行は貸したお金の利息がふえやすい'}, d:{3:'値上がりで、お客さんが買う量をへらしてしまう',4:'燃料代が上がり、運ぶコストがかさむ'}},
+  {s:'あちこちで、半導体の工場がつぎつぎ建っている！', u:{0:'工場は電気を大量に使うので、電気がたくさん売れる',2:'半導体や、それをつくる機械の注文が殺到'}, d:{5:'工場づくりにお金が回り、広告は後回しになりがち'}},
+  {s:'どこの会社も「はたらく人が足りない！」', u:{2:'人のかわりに働くロボットや機械が売れる',5:'求人サイトや求人広告が大にぎわい'}, d:{4:'運転手が足りず、運べる荷物がへってしまう',3:'店員が足りず、営業時間を短くするお店も出る'}},
+  {s:'世界中の国が集まる「万博（ばんぱく）」が開かれた！', u:{3:'おみやげやグッズ、飲食店が大にぎわい',4:'会場へ向かう電車・バス・飛行機が満員に'}, d:{}},
+  {s:'大人気ゲーム機の新作が発売された！', u:{3:'お店に行列ができ、ゲーム機とソフトが売れまくる',5:'ゲーム実況や攻略動画が大人気に'}, d:{0:'ゲーム機の電気代は少しなので、エネルギーにはあまり関係ない',4:'ソフトはダウンロードも多く、運ぶ荷物はそれほどふえない'}},
+  {s:'外国との売り買い（貿易）が、さかんになった！', u:{1:'外国のお金との交換や、代金の支払いで銀行がいそがしい',4:'船や飛行機で運ぶ荷物がどっとふえる'}, d:{5:'荷物はふえても、広告にはあまりお金が回らない'}},
 ];
 function whyBox(n, row, dex){
   if(!dex && (!G || G.cfg.hist || G.cfg.fut || G.cfg.my)) return '';      /* 歴史モード・未来編は、それぞれの解説がある */
@@ -20105,6 +20116,9 @@ const NEWS_FX={
   n12:{e:['🤖','💡','🧠'],m:'pop',t:'#a77bff',s:'digi'},   n13:{e:['☀️','🌡️','🍧'],m:'rise',t:'#ff7a3d',s:'coin'},
   n14:{e:['💴','✈️','🛍️'],m:'fly',t:'#5f86ff',s:'jet'},   n15:{e:['🧳','🗼','📸'],m:'fly',t:'#20c6d1',s:'jet'},
   n16:{e:['🚗','🔋','⚡'],m:'rise',t:'#3fe08f',s:'bubble'}, n17:{e:['📈','💹','📱'],m:'rise',t:'#ffc83a',s:'coin'},
+  n18:{e:['🏷️','📈','🧺'],m:'rise',t:'#ff5a1f',s:'coin'},  n19:{e:['🔬','🏭','💾'],m:'fall',t:'#5f86ff',s:'build'},
+  n20:{e:['🙋','🤖','📢'],m:'pop',t:'#ff8a3d',s:'coin'},   n21:{e:['🎡','🌏','🎫'],m:'fly',t:'#20c6d1',s:'jet'},
+  n22:{e:['🎮','🕹️','✨'],m:'pop',t:'#a77bff',s:'digi'},   n23:{e:['🚢','📦','🌐'],m:'fly',t:'#3fe08f',s:'jet'},
   h0:{e:['🏅','🚄','📺'],m:'rise',t:'#ffc83a',s:'coin'},    h1:{e:['🛢️','⛽','🧻'],m:'fall',t:'#ff5a1f',s:'crash'},
   h2:{e:['💴','💵','✈️'],m:'fly',t:'#3fe08f',s:'jet'},     h3:{e:['🫧','🍾','💰'],m:'rise',t:'#ffc83a',s:'bubble'},
   h4:{e:['💥','📉','🫧'],m:'fall',t:'#ff3b3b',s:'crash',quake:true}, h5:{e:['💻','🌐','📧'],m:'pop',t:'#5f86ff',s:'digi'},
@@ -20171,7 +20185,7 @@ function newsIntro(n){
   // クラシック：テレビの臨時ニュース
   const tick=NEWS.map(x=>`<span>${x}</span>`).join('');
   return `<div class="overlay intro news-tv${quake(n)}" onclick="endIntro()"><div class="tv-flash"></div>${newsFx(n)}<div class="box">
-    <div class="tv-top"><span class="tv-live">● LIVE</span><span class="tv-ch">AZAKEI NEWS</span><span class="tv-turn">${turnLabel()}</span></div>
+    <div class="tv-top"><span class="tv-live">● LIVE</span><span class="tv-ch">AZAKEI NEWS</span>${!G.cfg.my&&n>=18&&n<24?'<span class="tv-new" title="時事パック2">NEW</span>':''}<span class="tv-turn">${turnLabel()}</span></div>
     <div class="tv-pic"><div class="tv-cam">${artFor(G.cfg,n,nm(n),G.cfg.table[n])}</div><span class="tv-rec">● 現場から</span></div>
     <div class="tv-band"><span class="tv-tag">速報</span><span class="tv-head">${nm(n)}！</span></div>
     ${impactChips(n,'ip-tv')}${introMkt()}${xcBell()}${skip}</div>
@@ -20588,7 +20602,7 @@ function playView(){
         <button class="mode${S.mode==='classic'?' on':''}" onclick="S.mode='classic';sfx('click');render()"><b>クラシック</b><span class="note">6つのNEWSがランダムな順番で</span></button>
         <button class="mode hist${S.mode==='history'?' on':''}" onclick="S.mode='history';sfx('click');render()"><b style="font-family:var(--serif)">歴史モード</b><span class="note">実際の出来事が年代順に起きる</span></button>
         <button class="mode fut${S.mode==='future'?' on':''}" onclick="S.mode='future';sfx('click');render()"><b class="futb">未来編</b><span class="note">2027→2060 の未来シナリオ</span></button>
-        <button class="mode ex${S.mode==='ex'?' on':''}" onclick="S.mode='ex';sfx('click');render()"><b>クラシックEX</b><span class="note">18種のNEWSから毎回ちがう6種</span></button>
+        <button class="mode ex${S.mode==='ex'?' on':''}" onclick="S.mode='ex';sfx('click');render()"><b>クラシックEX</b><span class="note">24種のNEWSから毎回ちがう6種</span></button>
         <button class="mode month${S.mode==='month'?' on':''}" onclick="S.mode='month';sfx('click');render()"><span class="newtag">${monthPack().mon}</span><b>今月のNEWS</b><span class="note">${monthPack().theme}の6枚。毎月入れかわる</span></button>
         <button class="mode my${S.mode==='my'?' on':''}" onclick="pickMyNews()"><span class="newtag">NEW</span><b>マイNEWS ✏️</b><span class="note">${myNewsN()>=TURNS?`自分で作った${myNewsN()}つのNEWSで遊ぶ`:'自分でNEWSを作って遊ぶ'}</span></button>
       </div>${S.mode==='my'?`<button class="btn ghost" onclick="openSheet('mynews')">✏️ マイNEWSを編集する（${myNewsN()}/6）</button>`:''}${S.len==='long'&&S.mode==='history'?'':eraSel}
@@ -22936,7 +22950,7 @@ function rulesView(){
       <section class="panel"><span class="label">WINNER</span><h3>4ターンで合計が多い人の勝ち</h3><p class="note">${CFG.tiebreak?'同点は独占回数が多い人が上位。それも同じなら同順位。':'同点は同順位。'}</p></section>
     </div>`;
   if(tab==='table') body=`<section class="panel"><div class="row spread"><h3>クラシックの得点表</h3><span class="note">金色が各NEWSの最高点</span></div>${scoreTable(false)}<p class="note">数値を変えたいときは「ルール設定」から。</p></section>
-    <section class="panel"><div class="row spread"><h3>クラシックEXで加わるNEWS</h3><span class="note">18種から毎回6種</span></div>${exTable()}<p class="note">EXでは、もとの6種とこの12種の合わせて18種から、毎回6種で山札ができます。後半の6つは新しい「時事パック」です。</p></section>`;
+    <section class="panel"><div class="row spread"><h3>クラシックEXで加わるNEWS</h3><span class="note">24種から毎回6種</span></div>${exTable()}<p class="note">EXでは、もとの6種とこの12種の合わせて18種から、毎回6種で山札ができます。後半の6つは新しい「時事パック」です。</p></section>`;
   if(tab==='hist') body=`<section class="panel"><div class="row spread"><h3 style="font-family:var(--serif);font-size:20px">歴史モードの出来事</h3><span class="note">年代順に起きる18の出来事</span></div>${histTable()}<p class="note">点数は、実際の出来事でその産業が追い風か向かい風かをもとに、ゲーム用に決めたものです。</p></section>
     <section class="panel"><h3>解説</h3><div class="recap">${HIST.filter(h=>!h.f).sort((a,b)=>a.y-b.y).map(h=>`<div><b>${h.y}</b><p><b style="font-family:var(--body);font-size:14px;color:var(--ink)">${h.n}</b><br>${gloss(h.d)}</p></div>`).join('')}</div></section>`;
   if(tab==='set') body=`<section class="panel"><h3>プリセット</h3>
