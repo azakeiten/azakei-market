@@ -7542,6 +7542,19 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .ktb-b b{font-size:13px;color:hsl(var(--h) 55% 35%)}.ktb-b span{font-size:11.5px;line-height:1.5}
 .ktb-ft{margin:10px 0 0;text-align:center;font-size:12.5px}.ktb-ft b{color:#7dffc0;font-size:15px}
 @media (prefers-reduced-motion:reduce){.ktb-c{animation:none}.ktb-in{transition:none}.ktb-f em{animation:none}}
+/* 📒 ことば帳 */
+.kcb-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;perspective:700px}
+.kcb-t{position:relative;height:78px;animation:none}.kcb-t .ktb-f b{font-size:14.5px}.kcb-t .ktb-f::before{height:6px}
+.kcb-t .ktb-b{padding:6px 7px;overflow:auto}.kcb-t .ktb-b span{font-size:10px;line-height:1.4}
+.kcb-lock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px;border-radius:14px;background:rgb(255 255 255 / .04);box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .12);text-align:center}
+.kcb-lock b{font-size:13px;opacity:.5}.kcb-lock small{font-size:9px;line-height:1.35;opacity:.6}
+.kcb-q{margin-top:10px}.kcb-qb{padding:12px;border-radius:14px;background:linear-gradient(170deg,#163a2e,#0c1f19);color:#eafff4;box-shadow:inset 0 0 0 1.5px rgb(90 230 160 / .4);animation:ktbIn .4s both}
+.kcb-qh{display:flex;justify-content:space-between;align-items:baseline}.kcb-qh small{font-size:11px;opacity:.75}
+.kcb-qq{margin:8px 0 2px;padding:9px 10px;border-radius:10px;background:#fffdf3;color:#2a2116;font-size:13px;line-height:1.6}.kcb-qs{margin:4px 0;font-size:12px;opacity:.85}
+.kcb-ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kcb-ch .btn{padding:10px 4px;font-size:13px;white-space:normal}
+.kcb-ch .kcb-ok{background:#2fbf71;color:#fff;box-shadow:0 0 0 2px #7dffc0}.kcb-ch .kcb-ng{background:#d9364a;color:#fff}
+.kcb-res{display:flex;flex-direction:column;gap:5px;margin-top:8px;text-align:center}.kcb-res small{font-size:11px;opacity:.8}
+.kcb-st{font-size:18px;font-weight:900;animation:tecPop .4s cubic-bezier(.3,1.8,.5,1) both}.kcb-st.ok{color:#7dffc0}.kcb-st.ng{color:#ff9aa6;font-size:14px}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14770,6 +14783,30 @@ function ktbPanel(){ try{ if(!G||!G.players||myIndex()<0) return '';
   return `<section class="ktb"><div class="ktb-hd"><b>🎓 きょうの 経済ことば</b><small>この 試合に 出てきた ことば。カードを タップして めくろう</small></div>
     <div class="ktb-g">${cards}</div>
     <p class="ktb-ft">${nNew?`🆕 あたらしい ことばを <b>${nNew}こ</b> おぼえた！ `:''}<span style="white-space:nowrap">📒 ことば帳：<b>${tot}</b> 語</span></p></section>`; }catch(e){ return ''; } }
+/* ---- 📒 ことば帳（マイページ）：試合の あとに おぼえた 経済ことば（ぜんぶで 28）を 一覧に。
+   まだの ことばは どうすれば 出会えるかの ヒント。3語 以上で「ことばクイズ」（いみ → ことば を 3択で） ---- */
+const KCB_P={'独占':'だれとも 被らずに 出す','競合':'ほかの 人と 同じ 業界で 被る','先物':'先物（さきもの）を 使う','分散':'1試合で 4種類 いじょうの 業界を 出す','利益':'試合を さいごまで 遊ぶ'};
+function kcbAll(){ const L=[]; KTB_N.forEach((w,i)=>{ if(!L.some(x=>x.w===w)) L.push({w,h:`NEWS「${ALL_NEWS[i]}」`}); }); Object.keys(KCB_P).forEach(w=>L.push({w,h:KCB_P[w]})); return L.filter(x=>ktbDef(x.w)); }
+function kcbPanel(){ try{ const A=kcbAll(), got=(S.prof.wd||[]).filter(w=>A.some(x=>x.w===w)), n=got.length;
+  const tiles=A.map((x,k)=>{ const ok=got.includes(x.w); return ok?`<button class="ktb-c kcb-t" style="--d:0s;--h:${(k*47+200)%360}" onclick="this.classList.toggle('on');sfx('select')"><span class="ktb-in"><span class="ktb-f"><b>${x.w}</b></span><span class="ktb-b"><span>${esc(ktbDef(x.w))}</span></span></span></button>`
+    :`<span class="kcb-t kcb-lock"><b>？？？</b><small>ヒント：${esc(x.h)}</small></span>`; }).join('');
+  return `<section class="panel kcb"><div class="row spread"><h3>📒 ことば帳</h3><span class="note">${n} / ${A.length} 語</span></div>
+    <span class="dexbar"><i style="width:${Math.round(n/A.length*100)}%"></i></span>
+    <div id="kcbq" class="kcb-q">${n>=3?`<button class="btn gold" style="width:100%" onclick="kcbQuiz()">🧠 ことばクイズに ちょうせん（おぼえた ${n}語から）</button>`:`<p class="note">あと ${3-n}語 おぼえると「ことばクイズ」で 遊べるよ</p>`}</div>
+    <div class="kcb-g">${tiles}</div>
+    <p class="note">試合の あとに 出る「きょうの 経済ことば」で おぼえた ことばが のります。タップで いみ。</p></section>`; }catch(e){ return ''; } }
+let KCBQ=null;
+function kcbQuiz(){ const el=document.getElementById('kcbq'); if(!el) return; const A=kcbAll(), got=(S.prof.wd||[]).filter(w=>A.some(x=>x.w===w)); if(got.length<3) return;
+  if(!KCBQ) KCBQ={n:0,ok:0,st:0};
+  const ans=got[Math.floor(Math.random()*got.length)], pool=A.map(x=>x.w).filter(w=>w!==ans).sort(()=>Math.random()-.5).slice(0,2), ch=[ans,...pool].sort(()=>Math.random()-.5);
+  KCBQ.ans=ans; KCBQ.done=false; sfx('open');
+  el.innerHTML=`<div class="kcb-qb"><div class="kcb-qh"><b>🧠 ことばクイズ</b><small>${KCBQ.n+1}問目 ・ れんぞく正解 ${KCBQ.st}</small></div>
+    <p class="kcb-qq">「${esc(ktbDef(ans)).split(ans).join("〇〇")}」</p><p class="kcb-qs">この いみの ことばは どれ？</p>
+    <div class="kcb-ch">${ch.map(w=>`<button class="btn" onclick="kcbAns(this,'${w}')">${w}</button>`).join('')}</div><div class="kcb-res"></div></div>`; }
+function kcbAns(b,w){ if(!KCBQ||KCBQ.done) return; KCBQ.done=true; KCBQ.n++; const ok=w===KCBQ.ans; const box=b.closest('.kcb-qb');
+  box.querySelectorAll('.kcb-ch .btn').forEach(x=>{ if(x.textContent===KCBQ.ans) x.classList.add('kcb-ok'); else if(x===b) x.classList.add('kcb-ng'); });
+  if(ok){ KCBQ.ok++; KCBQ.st++; const P=S.prof; if(KCBQ.st>(P.kcbBest||0)){ P.kcbBest=KCBQ.st; try{ saveProfile(); }catch(e){} } sfx('coin'); haptic&&haptic(10); } else { KCBQ.st=0; sfx('buzz'); }
+  box.querySelector('.kcb-res').innerHTML=`<div class="kcb-st ${ok?'ok':'ng'}">${ok?'⭕ せいかい！':'❌ ざんねん… こたえは「'+KCBQ.ans+'」'}</div><small>これまで ${KCBQ.ok} / ${KCBQ.n} 問 正解 ・ さいこう れんぞく ${S.prof.kcbBest||0}</small><button class="btn gold" onclick="kcbQuiz()">つぎの 問題 ›</button>`; }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -21710,7 +21747,7 @@ function meView(){
     ${tab==="col"?`${trophyRoom()}${signPanel()}${rsPanel()}${cupsPanel()}
     ${pwDexPanel()}
     ${pcAlbum()}
-    ${dexPanel()}${jbzDexPanel()}
+    ${dexPanel()}${jbzDexPanel()}${kcbPanel()}
     ${skinsPanel()}
     ${achPanel()}
     `:""}
