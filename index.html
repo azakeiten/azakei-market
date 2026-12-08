@@ -7466,6 +7466,19 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 @keyframes jbzPop{from{opacity:0;transform:translateY(10px) scale(.4)}}
 .jbz-f{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgb(255 255 255 / .75);font-size:12.5px;line-height:1.6;animation:jbzIn .5s .8s both}.jbz-f b{display:block;font-size:11px;color:color-mix(in srgb,var(--ic) 75%,#000)}
 @media (prefers-reduced-motion:reduce){.jbz,.jbz-p,.jbz-f{animation:none}}
+/* 👷 しごと図鑑 */
+.jbz-p{position:relative}.jbz-p em{position:absolute;top:-6px;right:2px;font-style:normal;font-size:14px;animation:jbzPop .5s calc(var(--d) + .5s) cubic-bezier(.3,1.8,.5,1) both}
+.jbz-new i{background:radial-gradient(circle,#fff 55%,#fff3c4);box-shadow:0 0 0 3px #ffbf1f,0 0 16px rgb(255 190 30 / .8);animation:jbzGlow 1.6s 1s ease-in-out infinite}
+@keyframes jbzGlow{50%{box-shadow:0 0 0 3px #ffbf1f,0 0 26px rgb(255 190 30 / 1)}}
+.jbz-reg{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding:8px 10px;border-radius:10px;background:linear-gradient(90deg,#fff1b8,#fff8dc);box-shadow:inset 0 0 0 1.5px #f1c24a;font-size:12.5px;line-height:1.55;animation:jbzIn .5s 1.1s both}
+.jbz-reg b{color:#a86a00;font-size:12px}.jbz-reg u{text-decoration:none;font-weight:900}.jbz-reg small{font-size:10.5px;opacity:.7}.jbz-reg.done{background:rgb(255 255 255 / .6);box-shadow:none}
+.jbd-r{display:grid;grid-template-columns:62px repeat(4,minmax(0,1fr));gap:5px;align-items:stretch;margin-top:8px}
+.jbd-h{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;background:var(--ic);color:#fff;font-size:11px}.jbd-h svg{width:16px!important;height:16px!important}.jbd-h em{font-style:normal;font-size:12px}
+.jbd-t{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;border:0;border-radius:10px;background:color-mix(in srgb,var(--ic) 16%,var(--panel2,#222));color:inherit;font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ic) 50%,transparent)}
+.jbd-t i{font-style:normal;font-size:22px;line-height:1.1}.jbd-t small{font-size:9.5px;font-weight:800;line-height:1.25;text-align:center}
+.jbd-t.lock{cursor:default;opacity:.45;box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .15);background:rgb(255 255 255 / .04)}.jbd-t.lock i{font-size:18px;opacity:.6}
+.jbd-all .jbd-t{box-shadow:inset 0 0 0 1.5px #ffd23a}
+@media (prefers-reduced-motion:reduce){.jbz-new i,.jbz-p em,.jbz-reg{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14601,10 +14614,31 @@ const JBZ=[
   {j:[['📺','テレビ局の 人'],['📰','新聞記者'],['🎬','動画クリエイター'],['📣','広告の 仕事']],
    f:['無料で 見られる テレビ番組や ネット動画の 多くは、広告の お金で 作られている。','記者は 取材して、本当の ことかを 確かめてから ニュースに する。','同じ 広告でも、見る 人が 多い 場所ほど 広告料が 高く なりやすい。']}];
 function jbzCard(){ try{ if(!G||!G.last) return ''; const me=myIndex(); if(me<0||!G.last[me]) return ''; const ind=G.last[me].ind; const J=JBZ[ind]; if(!J) return '';
-  const fi=((G.round||0)*TURNS+(G.turn||0))%J.f.length;
+  const fi=((G.round||0)*TURNS+(G.turn||0))%J.f.length, nk=jbzReg(ind), got=jbzGot().length;
   return `<div class="jbz" style="--ic:var(--i${ind})"><div class="jbz-hd"><span class="jbz-ic">${svg(ind,1.6)}</span><b>👷 ${IND[ind]}で はたらく 人</b><small>あなたが 出した 業界</small></div>
-    <div class="jbz-j">${J.j.map((x,k)=>`<span class="jbz-p" style="--d:${(.15+k*.14).toFixed(2)}s"><i>${x[0]}</i><small>${x[1]}</small></span>`).join('')}</div>
+    <div class="jbz-j">${J.j.map((x,k)=>`<span class="jbz-p${k===nk?' jbz-new':''}" style="--d:${(.15+k*.14).toFixed(2)}s"><i>${x[0]}</i><small>${x[1]}</small>${k===nk?'<em>🆕</em>':''}</span>`).join('')}</div>
+    ${nk>=0?`<div class="jbz-reg"><b>✨ しごと図鑑に 登録！</b><span>${J.j[nk][0]} <u>${J.j[nk][1]}</u>：${JBZ_D[ind][nk]}</span><small>しごと図鑑 ${got} / 24</small></div>`:`<div class="jbz-reg done"><small>👑 ${IND[ind]}の しごとは ぜんぶ 発見ずみ ・ しごと図鑑 ${got} / 24</small></div>`}
     <p class="jbz-f"><b>💡 ほんとうの 経済</b>${J.f[fi]}</p></div>`; }catch(e){ return ''; } }
+/* ---- 👷 しごと図鑑：めくるたびに、出した 業界の しごとを 1つずつ 発見して 登録（ぜんぶで 24）。マイページで 一覧 ---- */
+const JBZ_D=[
+  ['発電所の 機械を 昼も 夜も 見まもり、電気を 止めないように 運転する。','家や ビルに 電気の 配線を つなぐ。資格が ないと できない 仕事。','車に 燃料を 入れたり、タイヤや オイルを 点検したりする。','屋根や 広い 土地に 太陽光パネルを 取りつけ、点検する。'],
+  ['お金を あずかったり、会社に お金を 貸してよいか 調べたりする。','株を 買いたい 人と 売りたい 人の 取引を 手伝う。','病気や 事故に そなえる 保険を 案内し、こまった ときに お金を しはらう。','カードや スマホの 支払いの しくみを 動かし、あやしい 使われ方を 見はる。'],
+  ['部品を 組み立てたり、できた 製品に まちがいが ないか 確かめたりする。','新しい 材料や 技術を ためして、新しい 製品の もとを 生み出す。','使いやすくて ほしくなる 形や 色を 考える。','工場の ロボットを 設計したり、動き方を 教えたりする。'],
+  ['商品を ならべ、レジで お客さんに 売る。','どの 商品を どれだけ 仕入れるかを 決める。','売上や はたらく 人の シフトを 考えて、お店 全体を まとめる。','商品の 写真や 説明を のせ、注文から 発送までを 動かす。'],
+  ['工場から お店へ、毎日 たくさんの 荷物を 運ぶ。','時刻表 どおりに、安全に 乗客を 運ぶ。','飛行機を 操縦して、人や 荷物を 遠くまで 運ぶ。','大きな 船を 動かし、海を こえて 荷物を 運ぶ。'],
+  ['番組を 企画して、撮影や 編集を して 放送する。','現場で 取材し、確かめた 事実を 記事に する。','動画を 作って ネットに 公開し、広告などで 収入を 得る。','商品の よさが 伝わる CMや ポスターを 考える。']];
+function jbzGot(){ const P=S.prof; if(!Array.isArray(P.jbz)) P.jbz=[]; return P.jbz; }
+function jbzReg(ind){ try{ const key=((G.round||0)*TURNS+(G.turn||0))+'-'+ind; if(G.jbzK===key) return G.jbzN;
+  const L=jbzGot(), k=[0,1,2,3].find(k=>!L.includes(ind+'-'+k)); G.jbzK=key; G.jbzN=k==null?-1:k;
+  if(k!=null){ L.push(ind+'-'+k); try{ saveProfile(); }catch(e){} setTimeout(()=>{ try{ sfx('coin'); }catch(e){} },900); }
+  return G.jbzN; }catch(e){ return -1; } }
+function jbzDexPanel(){ try{ const L=jbzGot(), n=L.length;
+  const rows=JBZ.map((J,i)=>{ const all=J.j.every((_,k)=>L.includes(i+'-'+k));
+    return `<div class="jbd-r${all?' jbd-all':''}" style="--ic:var(--i${i})"><span class="jbd-h">${svg(i,1.3)}<b>${IND[i]}</b>${all?'<em>👑</em>':''}</span>
+      ${J.j.map((x,k)=>{ const ok=L.includes(i+'-'+k); return ok?`<button class="jbd-t" onclick="toast('${x[0]} ${x[1].replace(/\s/g,'')}：${JBZ_D[i][k].replace(/\s/g,'')}')"><i>${x[0]}</i><small>${x[1]}</small></button>`:`<span class="jbd-t lock"><i>？</i><small>？？？</small></span>`; }).join('')}</div>`; }).join('');
+  return `<section class="panel jbd"><div class="row spread"><h3>👷 しごと図鑑</h3><span class="note">${n} / 24 発見</span></div>
+    <span class="dexbar"><i style="width:${Math.round(n/24*100)}%"></i></span>${rows}
+    <p class="note">カードを めくると、出した 業界の しごとを 1つ 発見できます。タップで 説明が 出ます。</p></section>`; }catch(e){ return ''; } }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -21536,7 +21570,7 @@ function meView(){
     ${tab==="col"?`${trophyRoom()}${signPanel()}${rsPanel()}${cupsPanel()}
     ${pwDexPanel()}
     ${pcAlbum()}
-    ${dexPanel()}
+    ${dexPanel()}${jbzDexPanel()}
     ${skinsPanel()}
     ${achPanel()}
     `:""}
