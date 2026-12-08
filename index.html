@@ -7504,6 +7504,27 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .tv-top:has(.tv-new)>span{white-space:nowrap}.tv-new{flex:none;margin:0 4px;padding:2px 7px;border-radius:7px;background:#ff2d55;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;white-space:nowrap;animation:tvNew .9s ease-in-out infinite alternate}
 @keyframes tvNew{to{transform:scale(1.08);box-shadow:0 0 12px #ff2d55}}
 @media (prefers-reduced-motion:reduce){.tv-new{animation:none}}
+/* 📊 順位が動いた */
+.tec{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;background:rgb(8 10 24 / .78);backdrop-filter:blur(3px);animation:tecIn .25s both}
+.tec.out{animation:tecOut .3s both}@keyframes tecIn{from{opacity:0}}@keyframes tecOut{to{opacity:0}}
+.tec-in{width:min(340px,100%);padding:14px 14px 10px;border-radius:20px;background:linear-gradient(170deg,#1d2350,#121630);color:#eef1ff;box-shadow:0 0 0 2px rgb(255 210 58 / .5),0 18px 40px rgb(0 0 0 / .5);animation:tecPop .4s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes tecPop{from{transform:scale(.8) rotate(-2deg)}}
+.tec-hd{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:10px;text-align:center}.tec-hd small{font-size:11px;opacity:.7;letter-spacing:.05em}.tec-hd b{font-size:20px;font-weight:900}
+.tec-hd em{margin-top:3px;padding:2px 10px;border-radius:10px;background:#ffd23a;color:#3a2600;font-style:normal;font-size:12.5px;font-weight:900;animation:tecPop .45s .7s cubic-bezier(.3,1.8,.5,1) both}
+.tec-l{position:relative}
+.tec-r{position:absolute;left:0;right:0;display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:10px;background:rgb(255 255 255 / .07);animation:tecMv .6s var(--dl) cubic-bezier(.5,0,.2,1.2) both}
+.tec-r:nth-child(1){top:0}.tec-r:nth-child(2){top:38px}.tec-r:nth-child(3){top:76px}.tec-r:nth-child(4){top:114px}.tec-r:nth-child(5){top:152px}.tec-r:nth-child(6){top:190px}
+@keyframes tecMv{from{transform:translateY(var(--from))}}
+.tec-me{background:rgb(255 210 58 / .18);box-shadow:inset 0 0 0 1.5px #ffd23a}
+.tec-k{width:18px;font:900 16px "Courier New",monospace;text-align:center}
+.tec-r .ava{position:relative;overflow:hidden;flex:none;width:24px;height:24px;border-radius:50%}.tec-r .ava svg{width:100%;height:100%;display:block}
+.tec-nm{flex:1;min-width:0;overflow:hidden;font-size:13px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.tec-ar{font-size:11.5px;font-weight:900;opacity:.5}.tec-up .tec-ar{color:#4ef09a;opacity:1}.tec-dn .tec-ar{color:#ff6b7a;opacity:1}
+.tec-up{animation-name:tecMv,tecGl}.tec-up{animation-duration:.6s,.9s;animation-delay:var(--dl),calc(var(--dl) + .6s)}
+@keyframes tecGl{50%{box-shadow:inset 0 0 0 1.5px #4ef09a,0 0 14px rgb(78 240 154 / .5)}}
+.tec-s{font:900 14px "Courier New",monospace}.tec-s small{font-size:10px;margin-left:1px}
+.tec-tap{display:block;margin-top:9px;text-align:center;font-size:10.5px;opacity:.55}
+@media (prefers-reduced-motion:reduce){.tec,.tec-in,.tec-r,.tec-hd em{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14684,6 +14705,22 @@ function kgsPanel(){ try{ if(!G||!G.players) return ''; const me=myIndex(); if(m
       <div class="kgs-staff" aria-label="社員">${staff}</div></div>
     <div class="kgs-g">${st.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>
     <p class="kgs-k">📘 <b>株式会社（かぶしきがいしゃ）</b>は、株を 買って もらって 集めた お金で 仕事を する 会社。もうかったら、株を 持つ 人（株主）に 配当（はいとう）を 分けることも ある。${hold?'<br>🏢 <b>ホールディングス</b>は、いくつもの 会社を まとめる 親会社の 名前に よく つく ことばだよ。':''}</p></section>`; }catch(e){ return ''; } }
+/* ---- 📊 順位が 動いた！（ターンの あいだ）：だれかの 順位が 入れかわった ときだけ、次の NEWS の 前に 1.8秒の アイキャッチ。
+   前の 順位から 今の 順位へ、行が すべって 入れかわる。タップで とばせる ---- */
+function tecShow(cb){ try{ if(!G||G.online||G.practice||!G.players||G.players.length<2||!G.last) return false;
+  const P=G.players, me=myIndex(), H=38;
+  const now=P.map((p,i)=>({i,s:+p.score||0,b:(+p.score||0)-(+((G.last[i]||{}).total)||0)}));
+  const after=[...now].sort((a,b)=>b.s-a.s||a.i-b.i), before=[...now].sort((a,b)=>b.b-a.b||a.i-b.i);
+  const rkA=x=>after.findIndex(y=>y.s===x.s), rkB=x=>before.findIndex(y=>y.b===x.b);   /* 同点は 同じ 順位 */
+  const moved=now.filter(x=>rkA(x)!==rkB(x)); if(!moved.length) return false;
+  const top=after[0], newTop=rkB(top)>0;
+  const rows=after.map((x,k)=>{ const bk=before.findIndex(y=>y.i===x.i), d=rkB(x)-rkA(x), p=P[x.i];
+    return `<div class="tec-r${x.i===me?' tec-me':''}${d>0?' tec-up':d<0?' tec-dn':''}" style="--from:${(bk-k)*H}px;--dl:${(.35+k*.05).toFixed(2)}s"><b class="tec-k">${rkA(x)+1}</b><span class="ava" style="--s:var(--s${p.seat%6});grid-row:auto">${avHTML(p)}</span><span class="tec-nm">${x.i===me?'あなた':esc(String(p.name).replace(/^CPU\s*/,''))}</span><span class="tec-ar">${d>0?'▲'+d:d<0?'▼'+(-d):'―'}</span><span class="tec-s">${x.s}<small>点</small></span></div>`; }).join('');
+  const el=document.createElement('div'); el.className='tec'; el.setAttribute('role','status');
+  el.innerHTML=`<div class="tec-in"><div class="tec-hd"><small>${esc(turnLabel())} の まえに</small><b>📊 順位が 動いた！</b>${newTop?`<em>👑 トップ交代：${top.i===me?'あなた':esc(String(P[top.i].name).replace(/^CPU\s*/,''))}</em>`:''}</div><div class="tec-l" style="height:${after.length*H}px">${rows}</div><small class="tec-tap">タップで とばす</small></div>`;
+  let done=false; G.tecWait=true; const g0=G; const go=()=>{ if(done) return; done=true; g0.tecWait=false; el.classList.add('out'); setTimeout(()=>el.remove(),300); try{ if(G===g0&&cb) cb(); }catch(e){} };
+  el.onclick=go; document.body.appendChild(el); try{ sfx('select'); }catch(e){}
+  setTimeout(()=>{ try{ sfx(newTop?'coin':'tick'); }catch(e){} },650); setTimeout(go, reduced()?1300:2000); return true; }catch(e){ return false; } }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -14719,14 +14756,14 @@ function revealFx(){
   }
 }
 function nextTurn(){
-  if(!G || G.phase!=='reveal') return;   // 連打で2ターン進まないように
+  if(!G || G.phase!=='reveal' || G.tecWait) return;   // 連打で2ターン進まないように（順位アイキャッチ中も）
   if(G.online && !G.host) return;
   sfx('click'); G.turn++;
   if(G.sd){ try{ if(G.turn>=TURNS) sdApply(G.sd.mod.map(()=>0)); else sdShift(); }catch(e){} }
   if(G.bn){ G.bn.cur=null; if(G.turn<TURNS){ try{ bnRoll(); }catch(e){} } }
   if(G.turn>=TURNS && isLong()){ settleRound(); return; }   // ロング版は最後の期も決算してから最終結果へ
   if(G.turn>=TURNS){ finishGame(); return; }
-  scrollTo(0,0); beginTurn();
+  scrollTo(0,0); if(tecShow(beginTurn)) return; beginTurn();
 }
 /* ---- long game: 6ターン×数期。期が変わると手札と未来予測が戻り、期末に決算ボーナス ---- */
 const LONG_PER=6, LONG_ROUNDS=3, SETTLE_BONUS=3;
