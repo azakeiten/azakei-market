@@ -7687,6 +7687,21 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .kso-sum{margin:9px 0 0;padding:8px 10px;border-radius:10px;background:rgb(255 224 138 / .15);font-size:12.5px;font-weight:800;line-height:1.5}
 .kso-ls p,.kso-k{margin:6px 0 0;font-size:11.5px;line-height:1.55;opacity:.88}
 @media (prefers-reduced-motion:reduce){.kso-mic,.kso-clap i,.kso-rx p{animation:none}}
+/* 🛡️ 社章 */
+.ksh{margin:8px 0 4px;padding:11px 12px;border-radius:14px;background:linear-gradient(170deg,#f4f6ff,#dfe5fb);color:#1d2238;box-shadow:inset 0 0 0 1.5px rgb(80 100 180 / .3)}
+.ksh-hd{display:flex;align-items:center;gap:10px}.ksh-hd b{display:block;font-size:14.5px}.ksh-hd small{font-size:11px;opacity:.7}.ksh-pv0{animation:kshBob 2.6s ease-in-out infinite}
+@keyframes kshBob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.ksh-stage{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;border-radius:12px;background:radial-gradient(circle at 35% 50%,#fff,#e6eafb 70%)}
+.ksh-big{display:block;filter:drop-shadow(0 4px 6px rgb(0 0 0 / .25));animation:kshIn .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes kshIn{from{transform:scale(.6) rotate(-25deg)}}
+.ksh-nm b{display:block;font-size:17px}.ksh-nm small{font-size:11px;opacity:.7}
+.ksh-row{display:flex;align-items:center;gap:8px;margin-top:8px}.ksh-row>span{flex:none;width:44px;font-size:11.5px;font-weight:800;opacity:.75}.ksh-row>div{display:flex;flex-wrap:wrap;gap:5px}
+.ksh-ch{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:10px;background:#fff;font-size:17px;font-weight:900;color:#1d2238;box-shadow:inset 0 0 0 1.5px #c9d0ee;cursor:pointer}
+.ksh-ch.on{box-shadow:inset 0 0 0 3px #ffbf1f,0 2px 0 #c98f00}.ksh-ch i{width:20px;height:20px;border-radius:50%}
+.ksh-off{background:#fff;color:#1d2238;font-size:12px;padding:6px 10px}
+.ksh-k{margin:7px 0 0;font-size:11.5px;line-height:1.55;opacity:.8}
+.ksh-slot{display:grid;place-items:center;flex:none;filter:drop-shadow(0 1px 1px rgb(0 0 0 / .3))}
+@media (prefers-reduced-motion:reduce){.ksh-pv0,.ksh-big{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14868,7 +14883,7 @@ function kgsPanel(){ try{ if(!G||!G.players) return ''; const me=myIndex(); if(m
   const st=[['本業',`<i class="kgs-c" style="--ic:var(--i${a})">${svg(a,1)}</i>${IND[a]}`],['出した 業界',`${ord.length}種類`],['独占',`${mono}回`],['けっか',`${rank}位・${sgn(p.score||0).replace(/^\+/,'')}点`]];
   return `<section class="kgs" style="--a:var(--i${a});--b:var(--i${hold?b:a})"><div class="kgs-hd"><b>🏢 あなたの 会社</b>${nth?`<span class="kgh-nth">🌆 ${nth}社目</span>`:''}<small>この 試合の 出し方から つくったよ（ゲームの 中の 会社）</small></div>
     <div class="kgs-st"><div class="kgs-sky" aria-hidden="true"></div>
-      <div class="kgs-bd">${rank===1?'<span class="kgs-flag" aria-hidden="true">🚩</span>':''}<div class="kgs-sign"><span class="kgs-logo">${svg(a,1.2)}</span><b>${name}</b><small>${suf}</small></div>${fl}<div class="kgs-door"></div></div>
+      <div class="kgs-bd">${rank===1?'<span class="kgs-flag" aria-hidden="true">🚩</span>':''}<div class="kgs-sign">${kshSlot(30,`<span class="kgs-logo">${svg(a,1.2)}</span>`)}<b>${name}</b><small>${suf}</small></div>${fl}<div class="kgs-door"></div></div>
       <div class="kgs-staff" aria-label="社員">${staff}</div></div>
     ${kidCard(p,rank,name,suf,a)}
     <div class="kgs-g">${st.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>
@@ -14950,7 +14965,7 @@ const KID_R=[['社長','しゃちょう','会社の いちばん 上に 立ち�
 function kidCard(p,rank,name,suf,a){ try{ const r=KID_R[Math.max(0,Math.min(5,(rank|0)-1))], d=new Date(), no=`${String(d.getFullYear()).slice(2)}${String(d.getMonth()+1).padStart(2,'0')}-${String((p.score|0)*37%1000).padStart(3,'0')}`;
   const bars=Array.from({length:26},(_,k)=>`<i style="width:${1+((k*7+(p.score|0))%3)}px"></i>`).join('');
   return `<div class="kid-w"><div class="kid-strap" aria-hidden="true"></div><div class="kid" style="--a:var(--i${a})">
-      <div class="kid-hd"><span class="kgs-logo">${svg(a,1)}</span><b>${name}</b><small>${suf}</small></div>
+      <div class="kid-hd">${kshSlot(24,`<span class="kgs-logo">${svg(a,1)}</span>`)}<b>${name}</b><small>${suf}</small></div>
       <div class="kid-bd"><span class="kid-ph"><span class="ava" style="--s:var(--s${p.seat%6});grid-row:auto">${avHTML(p)}</span></span>
         <div class="kid-tx"><small>社員証 ・ ID CARD</small><em>${r[0]}<small>（${r[1]}）</small></em><b>${esc(String(p.name||'あなた'))}</b><span>社員番号 ${no}</span></div></div>
       <div class="kid-bc">${bars}</div></div>
@@ -14973,7 +14988,7 @@ function kghPanel(){ try{ const Pf=S.prof, L=Pf.kgh||[], c=Pf.kghC||L.length;
   const show=L.slice(-16), mx=Math.max(8,...show.map(x=>x.s));
   const bld=show.map((x,k)=>{ const h=Math.round(34+Math.max(0,x.s)/mx*96); return `<button class="kgh-b${x.r===1?' kgh-top':''}" style="--ic:var(--i${x.a});--h:${h}px;--d:${(.1+k*.06).toFixed(2)}s" onclick="toast('${esc(x.n).replace(/'/g,'')} ${x.u}：${x.r}位・${x.s}点')" aria-label="${esc(x.n)} ${x.r}位">${x.r===1?'<em>👑</em>':''}${x.m?'<u class="kgh-m">🤝</u>':''}<i></i></button>`; }).join('');
   const badges=KGH_B.map(b=>{ const ok=b[3](st); return `<div class="kgh-bd${ok?' on':''}"><span>${ok?b[0]:'🔒'}</span><b>${b[1]}</b><small>${b[2]}</small>${ok?`<i>${b[4]}</i>`:''}</div>`; }).join('');
-  return `<section class="panel kgh"><div class="row spread"><h3>🌆 わたしの 会社の 街</h3><span class="note">${c}社 つくった</span></div>${kcoForm()}
+  return `<section class="panel kgh"><div class="row spread"><h3>🌆 わたしの 会社の 街</h3><span class="note">${c}社 つくった</span></div>${kcoForm()}<div id="kshBox">${kshForm()}</div>
     <div class="kgh-city">${L.length?bld:'<p class="kgh-empty">試合を さいごまで 遊ぶと、ここに あなたの 会社の ビルが 建つよ</p>'}<div class="kgh-road"></div></div>
     ${L.length?`<p class="note">ビルの 高さ＝その 試合の 点数、色＝本業。👑は 社長（1位）。タップで 会社名。さいきんの ${show.length}社を 表示。</p>`:''}
     <div class="kgh-bs">${badges}</div></section>`; }catch(e){ return ''; } }
@@ -15097,6 +15112,24 @@ function ksoRe(){ const b=document.getElementById('ksoBox'); if(b) b.innerHTML=k
 function ksoAdd(i){ const X=ksoS(); if(!X||X.done||X.c.reduce((a,b)=>a+b,0)>=3) return; X.c[i]++; sfx('coin'); try{ haptic(10); }catch(e){} ksoRe(); }
 function ksoReset(){ const X=ksoS(); if(!X||X.done) return; X.c=[0,0,0]; sfx('tick'); ksoRe(); }
 function ksoGo(){ const X=ksoS(); if(!X||X.done||X.c.reduce((a,b)=>a+b,0)<3) return; X.done=1; sfx('fanfare'); try{ haptic(25); }catch(e){} ksoRe(); }
+/* ---- 🛡️ 社章デザイン（マイページ「わたしの 会社の 街」）：形・色・マークを えらんで 会社の しるしを つくる。
+   結果画面の 会社の 看板と 社員証に つかわれる。ロゴと 商標の 話つき ---- */
+const KSH_S=['まる','たて','ひし','ろっかく','ほし'], KSH_C=['#e8364a','#ff8c1a','#2fb36a','#2f7be8','#8f5bf0','#1d2238'], KSH_M=['字','⭐','⚡','🌱','🚀','🍙'];
+function kshPath(i){ return ['<circle cx="20" cy="20" r="18"/>','<path d="M20 2 L36 7 V19 C36 29 29 35 20 38 C11 35 4 29 4 19 V7Z"/>','<path d="M20 1 L39 20 L20 39 L1 20Z"/>','<path d="M20 2 L36 11 V29 L20 38 L4 29 V11Z"/>','<path d="M20 1.5 L25 13.5 L38 14.5 L28 23 L31 36.5 L20 29.5 L9 36.5 L12 23 L2 14.5 L15 13.5Z"/>'][i]||''; }
+function kshSvg(k,px){ k=k||{s:0,c:0,m:0}; const col=KSH_C[k.c]||KSH_C[0], m=KSH_M[k.m]||'字', ch=m==='字'?esc(String(coPre()).slice(0,1)):m, star=k.s===4;
+  return `<svg class="ksh-svg" viewBox="0 0 40 40" width="${px}" height="${px}" aria-hidden="true"><g fill="${col}" stroke="#fff" stroke-width="2" stroke-linejoin="round">${kshPath(k.s)}</g><g fill="none" stroke="#ffffff88" stroke-width="1">${star?'':kshPath(k.s).replace(/r="18"/,'r="14"').replace(/d="[^"]*"/,m0=>m0)}</g><text x="20" y="${star?24.5:26}" text-anchor="middle" font-size="${star?11:15}" font-weight="900" fill="#fff" font-family="sans-serif">${ch}</text></svg>`; }
+function kshSlot(px,def){ try{ const k=S.prof&&S.prof.ksh; return k?`<span class="ksh-slot">${kshSvg(k,px)}</span>`:def; }catch(e){ return def; } }
+function kshForm(){ const k=S.prof.ksh;
+  if(!k) return `<div class="ksh"><div class="ksh-hd"><span class="ksh-pv0">${kshSvg({s:1,c:3,m:0},44)}</span><div><b>🛡️ 社章を デザインしよう</b><small>会社の しるし。看板や 社員証に つくよ</small></div></div><button class="btn gold" style="width:100%;margin-top:8px" onclick="kshSet('s',1)">社章を つくる</button></div>`;
+  const row=(t,key,arr,f)=>`<div class="ksh-row"><span>${t}</span><div>${arr.map((x,i)=>`<button class="ksh-ch${k[key]===i?' on':''}" onclick="kshSet('${key}',${i})" aria-label="${t} ${i+1}">${f(x,i)}</button>`).join('')}</div></div>`;
+  return `<div class="ksh"><div class="ksh-stage"><span class="ksh-big" key="${k.s}${k.c}${k.m}">${kshSvg(k,92)}</span><div class="ksh-nm"><b>${esc(coPre())}</b><small>の 社章</small></div></div>
+    ${row('形','s',KSH_S,(x,i)=>kshSvg({s:i,c:k.c,m:-1},26).replace(/<text[^]*?<\/text>/,''))}
+    ${row('色','c',KSH_C,x=>`<i style="background:${x}"></i>`)}
+    ${row('マーク','m',KSH_M,x=>x==='字'?esc(String(coPre()).slice(0,1)):x)}
+    <div class="row" style="justify-content:flex-end;margin-top:4px"><button class="btn ghost ksh-off" onclick="kshOff()">社章を はずす</button></div>
+    <p class="ksh-k">📘 会社の マーク（ロゴ）は、ひと目で「あの 会社だ」と わかる ための しるし。ほんとうの 会社は、まねされない ように 国（特許庁）に「商標（しょうひょう）」として 登録する ことが あるよ。</p></div>`; }
+function kshSet(key,i){ const P=S.prof; P.ksh=Object.assign({s:1,c:3,m:0},P.ksh||{}); P.ksh[key]=i; try{ saveProfile(); }catch(e){} sfx('tick'); try{ haptic(8); }catch(e){} const b=document.getElementById('kshBox'); if(b) b.innerHTML=kshForm(); }
+function kshOff(){ delete S.prof.ksh; try{ saveProfile(); }catch(e){} sfx('tick'); const b=document.getElementById('kshBox'); if(b) b.innerHTML=kshForm(); }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
