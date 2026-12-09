@@ -7667,6 +7667,26 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .kcl-today{background:linear-gradient(170deg,#fff6d8,#ffe08a);box-shadow:0 0 0 2px #ffbf1f,0 0 18px rgb(255 191 31 / .45)}
 .kcl-today .kcl-h{animation:ktbIn .45s .35s both,khmGl 2s 1s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.kcl-pg,.kcl-h{animation:none}}
+/* 🎤 株主総会 */
+.kso{margin:12px 0;padding:12px;border-radius:18px;background:linear-gradient(175deg,#2b1f4a,#1b1533);color:#fff;box-shadow:inset 0 0 0 1.5px rgb(255 210 120 / .3)}
+.kso-hall{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0,#6a3d1e,#2a1810 70%);padding:12px 10px 6px}
+.kso-hall:before{content:"";position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(90deg,#b8253a 0 18px,#8e1a2c 18px 36px);border-radius:0 0 50% 50%/0 0 100% 100%}
+.kso-st{position:relative;text-align:center;margin-top:8px}.kso-mic{display:inline-block;font-size:28px;animation:ksoMic 2.4s ease-in-out infinite}
+@keyframes ksoMic{50%{transform:rotate(-12deg) translateY(-2px)}}
+.kso-st b{display:block;font-size:16px;letter-spacing:.04em;color:#ffe08a}.kso-st small{font-size:11.5px;opacity:.85}.kso-st u{text-decoration:none;font:900 18px "Courier New",monospace;color:#ffd23a}
+.kso-seat{display:flex;justify-content:center;gap:4px;margin-top:8px;font-size:20px}.kso-seat i{font-style:normal}
+.kso-clap i{animation:ksoClap .5s var(--d) ease-in-out 4 alternate}
+@keyframes ksoClap{to{transform:translateY(-6px) scale(1.12)}}
+.kso-q{margin:10px 0 6px;font-size:13px;font-weight:800}.kso-left{float:right;font-size:12px;opacity:.85}
+.kso-bxs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.kso-bx{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;border:0;border-radius:12px;background:#fff;color:#2a2116;box-shadow:0 3px 0 var(--c),inset 0 0 0 2px var(--c);font:inherit;cursor:pointer;transition:transform .12s}
+.kso-bx:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--c),inset 0 0 0 2px var(--c)}.kso-bx:disabled{cursor:default}
+.kso-ic{font-size:24px}.kso-bx b{font-size:14px}.kso-bx small{font-size:10px;opacity:.7}.kso-cn{min-height:20px;font-size:15px;letter-spacing:-2px}.kso-cn em{font-style:normal;opacity:.3;letter-spacing:0}
+.kso-rs{background:#fff;color:#2a2116}
+.kso-rx p{margin:8px 0 0;padding:7px 10px;border-radius:10px;background:#fff;color:#2a2116;font-size:12.5px;font-weight:700;box-shadow:inset 4px 0 0 var(--c);animation:ktbIn .4s var(--d) both}.kso-rx span{margin-right:4px}
+.kso-sum{margin:9px 0 0;padding:8px 10px;border-radius:10px;background:rgb(255 224 138 / .15);font-size:12.5px;font-weight:800;line-height:1.5}
+.kso-ls p,.kso-k{margin:6px 0 0;font-size:11.5px;line-height:1.55;opacity:.88}
+@media (prefers-reduced-motion:reduce){.kso-mic,.kso-clap i,.kso-rx p{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -15054,6 +15074,29 @@ function kclCard(){ try{ const L=kclNext(); if(!L.length) return ''; const today
   return `<section class="kcl${today.length?' kcl-today':''}"><div class="kcl-top"><span class="kcl-pg" aria-hidden="true"><i>${new Date().getMonth()+1}月</i><b>${new Date().getDate()}</b></span>
       <div><small>📅 経済カレンダー</small><b>${today.length?'きょうは この 日！':`つぎの 記念日まで あと <u>${L[0].left}</u>日`}</b></div></div>
     ${big}<div class="kcl-r">${rest.map(x=>`<span>${x.e[3]} ${x.e[0]}/${x.e[1]} ${x.e[4]} <small>あと${x.left}日</small></span>`).join('')}</div></section>`; }catch(e){ return ''; } }
+/* ---- 🎤 株主総会（結果画面・会社）：もうけ（🪙3まい）を 配当・投資・給料に わける → 発表 → 株主の 反応と 説明。1試合 1回 ---- */
+const KSO_B=[
+  {k:'div',ic:'💌',n:'配当',s:'株主に お礼',c:'#f27ab6',r:'株主「お礼が とどいた！ これからも 応援するよ」',l:'配当（はいとう）は、会社の 株を 持っている 人（株主）に、もうけの 一部を わたす こと。'},
+  {k:'inv',ic:'🏗️',n:'投資',s:'未来の 工場',c:'#5fa8f0',r:'工場長「新しい 機械で、来年は もっと つくれるぞ！」',l:'投資は、未来の もうけの ために いま お金を 使う こと。すぐには もどらないし、うまく いかない ことも ある。'},
+  {k:'pay',ic:'😄',n:'給料',s:'社員に ボーナス',c:'#2fb36a',r:'社員「やる気 出てきた！ 友だちも この 会社に 入りたいって」',l:'はたらく 人の 給料を 上げると、やる気が 出たり、人が 集まりやすく なったり する。'}];
+function ksoS(){ if(!G) return null; if(!G.kso) G.kso={c:[0,0,0],done:0}; return G.kso; }
+function ksoPanel(){ try{ if(!G||!G.players) return ''; const me=myIndex(); if(me<0) return ''; const p=G.players[me], X=ksoS(), sc=p.score|0, left=3-X.c.reduce((a,b)=>a+b,0);
+  const seats=['👴','👩','🧑','👵','👨','👧','🧔','👩‍🦱'].map((e,i)=>`<i style="--d:${(i*0.17).toFixed(2)}s">${e}</i>`).join('');
+  const hd=`<div class="kso-hall"><div class="kso-st"><span class="kso-mic">🎤</span><b>${esc(coPre())} 株主総会</b><small>ことしの もうけ <u>${Math.max(0,sc)}</u> アザ</small></div><div class="kso-seat${X.done?' kso-clap':''}">${seats}</div></div>`;
+  if(sc<=0) return `<section class="kso">${hd}<p class="kso-k">ことしは もうけが 出なかった…。赤字（あかじ）の ときは、配当を へらしたり お休みしたり する 会社も あるよ。</p></section>`;
+  const boxes=KSO_B.map((B,i)=>`<button class="kso-bx" style="--c:${B.c}" ${X.done||left<=0?'disabled':''} onclick="ksoAdd(${i})"><span class="kso-ic">${B.ic}</span><b>${B.n}</b><small>${B.s}</small><span class="kso-cn">${'🪙'.repeat(X.c[i])||'<em>－</em>'}</span></button>`).join('');
+  if(!X.done) return `<section class="kso">${hd}<p class="kso-q">もうけを どう つかう？ 🪙を 3まい わけよう <span class="kso-left">のこり ${'🪙'.repeat(left)||'0'}</span></p><div class="kso-bxs">${boxes}</div>
+    <div class="row" style="gap:8px;margin-top:9px"><button class="btn ghost kso-rs" onclick="ksoReset()" ${left===3?'disabled':''}>やりなおす</button><button class="btn gold" style="flex:1" onclick="ksoGo()" ${left?'disabled':''}>📣 発表する</button></div></section>`;
+  const used=KSO_B.filter((B,i)=>X.c[i]), mx=Math.max(...X.c);
+  const kind=mx===3?`ぜんぶ「${KSO_B[X.c.indexOf(3)].n}」に 集中！ わかりやすいけど、ほかの 人は ちょっと さみしいかも。`:used.length===3?'3つに バランスよく わけたね。ほんとうの 会社も、株主・未来・社員の バランスを 考えて 決めて いるよ。':'2つに わけたね。何を 大事に するかで、会社の 色が 出るよ。';
+  return `<section class="kso kso-done">${hd}<div class="kso-bxs">${boxes}</div>
+    <div class="kso-rx">${used.map((B,j)=>`<p style="--c:${B.c};--d:${(0.25+j*0.35).toFixed(2)}s"><span>${B.ic}</span>${B.r}</p>`).join('')}</div>
+    <p class="kso-sum">🗳️ ${kind}</p>
+    <div class="kso-ls">${used.map(B=>`<p>📘 ${B.l}</p>`).join('')}<p>📘 株主総会（かぶぬしそうかい）は、会社が 株主に 1年の 成績や 使いみちを 説明して、大事な ことを 決める 集まり。</p></div></section>`; }catch(e){ return ''; } }
+function ksoRe(){ const b=document.getElementById('ksoBox'); if(b) b.innerHTML=ksoPanel(); }
+function ksoAdd(i){ const X=ksoS(); if(!X||X.done||X.c.reduce((a,b)=>a+b,0)>=3) return; X.c[i]++; sfx('coin'); try{ haptic(10); }catch(e){} ksoRe(); }
+function ksoReset(){ const X=ksoS(); if(!X||X.done) return; X.c=[0,0,0]; sfx('tick'); ksoRe(); }
+function ksoGo(){ const X=ksoS(); if(!X||X.done||X.c.reduce((a,b)=>a+b,0)<3) return; X.done=1; sfx('fanfare'); try{ haptic(25); }catch(e){} ksoRe(); }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -20847,7 +20890,7 @@ function finalView(){
       ${G.kmT?`<button class="dgx-open km-open" onclick="kmOpenLast()"><i>📖</i><span><b>この試合が4コマまんがに！</b><small>ミオの4コマ 第${(S.prof.km||[]).slice(-1)[0]?.no||''}話を読む</small></span></button>`:''}
       <div class="row" style="justify-content:center"><button class="btn big pb-btn" onclick="photoShoot()">📸 記念撮影</button>${myIndex()>=0?'<button class="btn cyan big" onclick="openResultCard()">画像カード</button><button class="btn big" onclick="shareResult()">テキストでシェア</button>':''}${G.online&&!G.host?'<span class="note">ホストの操作を待っています</span><button class="btn big" onclick="leaveRoom()">退出</button>':`<button class="btn gold big pulse" onclick="restartGame()">もう一戦！</button><button class="btn big" onclick="quit()">${G.online?'ロビーへ':'タイトルへ'}</button>`}</div></section>
     ${prdNote()}${pcNewPanel()}${mcStripPanel()}${endTalk()}${mioFinal()}${autoDiffNote()}${bondUpPanel()}${cgUpPanel()}${mailFinPanel()}${townFinPanel()}${recBrokePanel()}${goalPanel()}${labWinPanel()}${G.partyGot?`<section class="trwin" style="--rc:#ff9ad9"><span class="rva">🎉</span><span><span class="label">PARTY</span><b>みんなで遊んだボーナス</b><span class="note">この端末に +${G.partyGot.coin}コイン・+${G.partyGot.xp}XP（みんなで${G.partyGot.n}回目）</span></span></section>`:''}${boardPanel()}${G.reward&&G.reward.wm&&G.reward.wm.cleared.length?`<section class="trwin" style="--rc:#a77bff"><span class="rva">📅</span><span><span class="label">WEEKLY MISSION</span><b>${G.reward.wm.cleared.map(esc).join('・')} 達成！</b><span class="note">週間ミッション +${G.reward.wm.coin}コイン</span></span></section>`:''}${G.reward&&G.reward.luck?`<section class="trwin" style="--rc:var(--i${G.reward.luck.ind})"><span class="rva">🍀</span><span><span class="label">LUCKY</span><b>ラッキー産業で独占！</b><span class="note">今日のラッキー産業「${IND[G.reward.luck.ind]}」で独占して +${G.reward.luck.coin}コイン</span></span></section>`:''}${seasonWin()}${G.reward&&G.reward.trb?`<section class="trwin" style="--rc:${CHARS[G.reward.trk].c}"><span class="rva">${chIc(CHARS[G.reward.trk])}</span><span><span class="label">TODAY'S RIVAL</span><b>${G.reward.trk}を撃破！</b><span class="note">今日のライバルボーナス +${G.reward.trb}コイン</span></span></section>`:''}
-    ${rpyBtn()}${plbPanel()}${ifvPanel()}${ocnPanel()}${chrPanel()}${kzuPanel()}${fsec('fin-co','🏢','会社と ことば',gchPanel()+kgsPanel()+shrPanel()+'<div id="mnaBox">'+mnaPanel()+'</div>'+ktbPanel())}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
+    ${rpyBtn()}${plbPanel()}${ifvPanel()}${ocnPanel()}${chrPanel()}${kzuPanel()}${fsec('fin-co','🏢','会社と ことば',gchPanel()+kgsPanel()+shrPanel()+'<div id="mnaBox">'+mnaPanel()+'</div>'+ktbPanel()+'<div id="ksoBox">'+ksoPanel()+'</div>')}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
     ${rewardPanel()}
     ${fbPanel()}
     ${finNav()}
