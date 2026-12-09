@@ -7631,6 +7631,23 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .khm-tx span{font-size:11px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.khm-tx em{margin-top:2px;font-style:normal;font-size:11.5px;font-weight:800;color:#ffd75a}
 .khm-go{justify-self:start;padding:7px 14px;font-size:13px}
 @media (prefers-reduced-motion:reduce){.khm-b,.khm-next{animation:none}}
+/* 🤝 合併の提案 */
+.mna{margin:14px 0;padding:14px 12px 12px;border-radius:18px;background:linear-gradient(170deg,#fff8e8,#f3e4c4);color:#2a2116;box-shadow:0 3px 0 rgb(0 0 0 / .2),inset 0 0 0 1.5px rgb(150 110 50 / .35)}
+.mna-hd{display:flex;align-items:center;gap:10px}.mna-hd small{display:block;font-size:11px;opacity:.7}.mna-hd b{font-size:16px}
+.mna-env{font-size:30px;animation:mnaEnv 1s .2s cubic-bezier(.3,1.6,.5,1) both}@keyframes mnaEnv{from{opacity:0;transform:translateY(-20px) rotate(-25deg) scale(.6)}}
+.mna-q{margin:8px 0;padding:9px 11px;border-radius:12px;background:#fff;font-size:13px;line-height:1.55;box-shadow:inset 0 0 0 1px rgb(150 110 50 / .2)}
+.mna-bar{position:relative;display:flex;gap:30px;height:26px;margin:6px 0 10px;transition:gap .6s cubic-bezier(.3,1.5,.5,1)}
+.mna-bar i{position:relative;display:grid;place-items:center;width:var(--w);min-width:78px;border-radius:8px;box-shadow:inset 0 0 0 1.5px rgb(0 0 0 / .15)}
+.mna-bar span{font:900 12px "Courier New",monospace;color:#fff;text-shadow:0 1px 2px rgb(0 0 0 / .6)}
+.mna-bar.join{gap:0;margin-top:26px}.mna-bar.join i.a{border-radius:8px 0 0 8px}.mna-bar.join i.b{border-radius:0 8px 8px 0}
+.mna-bar em{position:absolute;left:0;top:-4px;padding:1px 7px;border-radius:8px;background:#ffd23a;color:#3a2600;font-style:normal;font-size:12px;font-weight:900;transform:translateY(-100%);animation:tecPop .45s .5s cubic-bezier(.3,1.8,.5,1) both}
+.mna-ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mna-ch .btn.ghost{background:#fff;color:#2a2116;box-shadow:inset 0 0 0 1.5px rgb(150 110 50 / .4),0 3px 0 rgb(0 0 0 / .15)}
+.mna-res{padding:10px 11px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px rgb(150 110 50 / .25);animation:ktbIn .45s both}.mna-res.ok{box-shadow:inset 0 0 0 2px #ffbf1f}
+.mna-res b{font-size:15px}.mna-res span{display:block;margin-top:2px;font-size:12.5px}.mna-res u{text-decoration:none;font-weight:900}
+.mna-res p{margin:6px 0 0;font-size:12px;line-height:1.65}
+.mna-k{margin:10px 0 0;font-size:12px;line-height:1.6;opacity:.85}
+.kgh-m{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:1;text-decoration:none;font-size:11px}
+@media (prefers-reduced-motion:reduce){.mna-env,.mna-res,.mna-bar em{animation:none}.mna-bar{transition:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14911,7 +14928,7 @@ const KGH_B=[
 function kghPanel(){ try{ const Pf=S.prof, L=Pf.kgh||[], c=Pf.kghC||L.length;
   const st={c,top:L.filter(x=>x.r===1).length,hold:L.filter(x=>x.b>=0).length,kinds:new Set(L.map(x=>x.a)).size};
   const show=L.slice(-16), mx=Math.max(8,...show.map(x=>x.s));
-  const bld=show.map((x,k)=>{ const h=Math.round(34+Math.max(0,x.s)/mx*96); return `<button class="kgh-b${x.r===1?' kgh-top':''}" style="--ic:var(--i${x.a});--h:${h}px;--d:${(.1+k*.06).toFixed(2)}s" onclick="toast('${esc(x.n).replace(/'/g,'')} ${x.u}：${x.r}位・${x.s}点')" aria-label="${esc(x.n)} ${x.r}位">${x.r===1?'<em>👑</em>':''}<i></i></button>`; }).join('');
+  const bld=show.map((x,k)=>{ const h=Math.round(34+Math.max(0,x.s)/mx*96); return `<button class="kgh-b${x.r===1?' kgh-top':''}" style="--ic:var(--i${x.a});--h:${h}px;--d:${(.1+k*.06).toFixed(2)}s" onclick="toast('${esc(x.n).replace(/'/g,'')} ${x.u}：${x.r}位・${x.s}点')" aria-label="${esc(x.n)} ${x.r}位">${x.r===1?'<em>👑</em>':''}${x.m?'<u class="kgh-m">🤝</u>':''}<i></i></button>`; }).join('');
   const badges=KGH_B.map(b=>{ const ok=b[3](st); return `<div class="kgh-bd${ok?' on':''}"><span>${ok?b[0]:'🔒'}</span><b>${b[1]}</b><small>${b[2]}</small>${ok?`<i>${b[4]}</i>`:''}</div>`; }).join('');
   return `<section class="panel kgh"><div class="row spread"><h3>🌆 わたしの 会社の 街</h3><span class="note">${c}社 つくった</span></div>
     <div class="kgh-city">${L.length?bld:'<p class="kgh-empty">試合を さいごまで 遊ぶと、ここに あなたの 会社の ビルが 建つよ</p>'}<div class="kgh-road"></div></div>
@@ -14954,6 +14971,28 @@ function khmStrip(){ try{ const L=(S.prof&&S.prof.kgh)||[]; if(!L.length) return
     <div class="khm-city">${bld}<i class="khm-next" style="--d:${(.1+show.length*.07).toFixed(2)}s">？</i></div>
     <div class="khm-tx"><small>🌆 あなたの 会社の 街 ・ ${c}社</small><b>つぎは ${c+1}社目。どの 業界で 起業する？</b><span>さいきん：${esc(last.n)} ${esc(last.u)}（${last.r}位）</span><em>${goal}</em></div>
     <button class="btn gold khm-go" onclick="event.stopPropagation();go('play','cpu')">起業する ›</button></section>`; }catch(e){ return ''; } }
+/* ---- 🤝 合併の 提案（結果画面）：1位なら 小さな 会社が「いっしょに なりたい」、そうでなければ 1位の 会社が「うちに 入らない？」。
+   えらぶと、2社の シェアが 1本に まとまる 演出と、合併・買収（M&A）・独占禁止法の 審査の 話 ---- */
+function mnaData(){ const me=myIndex(), P=G.players; const co=P.map((p,i)=>{ const c=[0,0,0,0,0,0]; (p.used||[]).forEach(u=>{ if(u.ind>=0&&u.ind<=5) c[u.ind]++; }); const a=c.indexOf(Math.max(...c));
+    return {i,a,seat:p.seat%6,v:Math.max(0,+p.score||0),nm:i===me?`アザケイ${KGS_W[a]}`:`${String(p.name).replace(/^CPU\s*/,'')}${KGS_W[a]}`}; });
+  const tot=co.reduce((x,c)=>x+c.v,0); if(tot<=0) return null; const L=[...co].sort((x,y)=>y.v-x.v||x.i-y.i), mine=co[me];
+  const top=L[0].i===me; const pt=top?L.filter(c=>c.i!==me&&c.v>0).slice(-1)[0]:L[0]; if(!pt) return null;
+  return {me:mine,pt,top,tot,pm:Math.round(mine.v/tot*100),pp:Math.round(pt.v/tot*100)}; }
+function mnaPanel(){ try{ if(!G||!G.players||G.players.length<2||G.phase!=='final'||myIndex()<0) return ''; const D=mnaData(); if(!D) return '';
+  const {me,pt,top,pm,pp}=D, sum=pm+pp, ch=G.mna;
+  const head=top?`<b>${esc(pt.nm)}</b>から：「あなたの 会社と いっしょに なりたいです！」`:`<b>${esc(pt.nm)}</b>から：「うちの グループに 入りませんか？」`;
+  const bar=`<div class="mna-bar${ch==='yes'?' join':''}"><i class="a" style="--w:${pm}%;background:var(--s${me.seat})"><span>あなた ${pm}%</span></i><i class="b" style="--w:${pp}%;background:var(--s${pt.seat})"><span>あいて ${pp}%</span></i>${ch==='yes'?`<em>🤝 ${sum}%</em>`:''}</div>`;
+  let body;
+  if(!ch) body=`<div class="mna-ch"><button class="btn gold" onclick="mnaPick('yes')">🤝 合併する</button><button class="btn ghost" onclick="mnaPick('no')">🙅 ことわる</button></div>`;
+  else if(ch==='yes') body=`<div class="mna-res ok"><b>🤝 合併が 決まった！</b><span>新しい 会社：<u>${esc(top?me.nm+'＆'+pt.nm.replace(/^.*?(パワー|バンク|ワークス|マート|ロジ|メディア)$/,'$1'):pt.nm+' グループ')}</u></span>
+      <p>✅ よい ところ：お客さん・工場・お店を いっしょに 使えて、ムダが へる。シェアは ${sum}%に。<br>⚠️ 気を つける ところ：会社の やり方の ちがいで もめる ことも。${sum>=50?'しかも 半分 いじょうの シェア…':''}大きすぎる 合併は、国の 公正取引委員会（こうせいとりひきいいんかい）が「独占に ならないか」を 審査するよ。</p></div>`;
+  else body=`<div class="mna-res"><b>🙅 ことわった</b><p>✅ よい ところ：自分たちの やり方を そのまま つづけられる。<br>⚠️ 気を つける ところ：${esc(pt.nm)}とは ライバルの まま。競争は つづく。でも 競争が あるから、ねだんが 下がったり 新しい 商品が 生まれたり するんだ。</p></div>`;
+  return `<section class="mna"><div class="mna-hd"><span class="mna-env" aria-hidden="true">✉️</span><div><small>📮 試合の あと、手紙が とどいた</small><b>🤝 合併の 提案</b></div></div>
+    <p class="mna-q">${head}</p>${bar}${body}
+    <p class="mna-k">📘 2つの 会社が 1つに なる ことを「合併（がっぺい）」、ほかの 会社を 買いとる ことを「買収（ばいしゅう）」という。まとめて「M&A」とも よぶよ。</p></section>`; }catch(e){ return ''; } }
+function mnaPick(k){ if(!G||G.mna) return; G.mna=k; sfx(k==='yes'?'coin':'select'); try{ haptic(12); }catch(e){}
+  try{ const L=S.prof.kgh||[]; if(G.kghN&&L.length&&k==='yes'){ L[L.length-1].m=1; saveProfile(); } }catch(e){}
+  const b=document.getElementById('mnaBox'); if(b) b.innerHTML=mnaPanel(); }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -20747,7 +20786,7 @@ function finalView(){
       ${G.kmT?`<button class="dgx-open km-open" onclick="kmOpenLast()"><i>📖</i><span><b>この試合が4コマまんがに！</b><small>ミオの4コマ 第${(S.prof.km||[]).slice(-1)[0]?.no||''}話を読む</small></span></button>`:''}
       <div class="row" style="justify-content:center"><button class="btn big pb-btn" onclick="photoShoot()">📸 記念撮影</button>${myIndex()>=0?'<button class="btn cyan big" onclick="openResultCard()">画像カード</button><button class="btn big" onclick="shareResult()">テキストでシェア</button>':''}${G.online&&!G.host?'<span class="note">ホストの操作を待っています</span><button class="btn big" onclick="leaveRoom()">退出</button>':`<button class="btn gold big pulse" onclick="restartGame()">もう一戦！</button><button class="btn big" onclick="quit()">${G.online?'ロビーへ':'タイトルへ'}</button>`}</div></section>
     ${prdNote()}${pcNewPanel()}${mcStripPanel()}${endTalk()}${mioFinal()}${autoDiffNote()}${bondUpPanel()}${cgUpPanel()}${mailFinPanel()}${townFinPanel()}${recBrokePanel()}${goalPanel()}${labWinPanel()}${G.partyGot?`<section class="trwin" style="--rc:#ff9ad9"><span class="rva">🎉</span><span><span class="label">PARTY</span><b>みんなで遊んだボーナス</b><span class="note">この端末に +${G.partyGot.coin}コイン・+${G.partyGot.xp}XP（みんなで${G.partyGot.n}回目）</span></span></section>`:''}${boardPanel()}${G.reward&&G.reward.wm&&G.reward.wm.cleared.length?`<section class="trwin" style="--rc:#a77bff"><span class="rva">📅</span><span><span class="label">WEEKLY MISSION</span><b>${G.reward.wm.cleared.map(esc).join('・')} 達成！</b><span class="note">週間ミッション +${G.reward.wm.coin}コイン</span></span></section>`:''}${G.reward&&G.reward.luck?`<section class="trwin" style="--rc:var(--i${G.reward.luck.ind})"><span class="rva">🍀</span><span><span class="label">LUCKY</span><b>ラッキー産業で独占！</b><span class="note">今日のラッキー産業「${IND[G.reward.luck.ind]}」で独占して +${G.reward.luck.coin}コイン</span></span></section>`:''}${seasonWin()}${G.reward&&G.reward.trb?`<section class="trwin" style="--rc:${CHARS[G.reward.trk].c}"><span class="rva">${chIc(CHARS[G.reward.trk])}</span><span><span class="label">TODAY'S RIVAL</span><b>${G.reward.trk}を撃破！</b><span class="note">今日のライバルボーナス +${G.reward.trb}コイン</span></span></section>`:''}
-    ${rpyBtn()}${plbPanel()}${ifvPanel()}${ocnPanel()}${chrPanel()}${kzuPanel()}${fsec('fin-co','🏢','会社と ことば',gchPanel()+kgsPanel()+shrPanel()+ktbPanel())}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
+    ${rpyBtn()}${plbPanel()}${ifvPanel()}${ocnPanel()}${chrPanel()}${kzuPanel()}${fsec('fin-co','🏢','会社と ことば',gchPanel()+kgsPanel()+shrPanel()+'<div id="mnaBox">'+mnaPanel()+'</div>'+ktbPanel())}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
     ${rewardPanel()}
     ${fbPanel()}
     ${finNav()}
