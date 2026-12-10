@@ -7702,6 +7702,20 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .ksh-k{margin:7px 0 0;font-size:11.5px;line-height:1.55;opacity:.8}
 .ksh-slot{display:grid;place-items:center;flex:none;filter:drop-shadow(0 1px 1px rgb(0 0 0 / .3))}
 @media (prefers-reduced-motion:reduce){.ksh-pv0,.ksh-big{animation:none}}
+/* 📖 社史 */
+.kshi{margin:10px 0 4px;border-radius:14px;overflow:hidden;background:#fbf6ea;color:#2a2116;box-shadow:0 3px 0 rgb(0 0 0 / .25)}
+.kshi-cv{position:relative;display:flex;gap:10px;align-items:center;padding:12px 12px 12px 22px;background:linear-gradient(135deg,#7a2232,#4a1320);color:#ffe9b0;box-shadow:inset 0 -3px 0 #d8a93a}
+.kshi-sp{position:absolute;left:0;top:0;bottom:0;width:10px;background:repeating-linear-gradient(180deg,#3a0e18 0 6px,#5a1a26 6px 12px)}
+.kshi-cv small{display:block;font:800 9.5px/1 "Courier New",monospace;letter-spacing:.2em;opacity:.75}.kshi-cv b{display:block;font-size:16px;margin-top:3px}.kshi-cv em{font-style:normal;font-size:11px;opacity:.8}
+.kshi-tl{list-style:none;margin:0;padding:10px 12px 4px 12px;position:relative}
+.kshi-tl:before{content:"";position:absolute;left:66px;top:14px;bottom:14px;width:2px;background:repeating-linear-gradient(180deg,#d8a93a 0 5px,transparent 5px 9px)}
+.kshi-tl li{position:relative;display:flex;align-items:center;gap:8px;padding:6px 0;animation:ktbIn .4s var(--d) both}
+.kshi-dt{flex:none;width:38px;text-align:right;font:800 11px "Courier New",monospace;opacity:.6}
+.kshi-ic{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;font-size:16px;box-shadow:0 0 0 2px #d8a93a}
+.kshi-tl li:last-child .kshi-ic{animation:khmGl 2s 1s ease-in-out infinite}
+.kshi-tl b{display:block;font-size:13px}.kshi-tl small{font-size:11px;opacity:.7;line-height:1.4}
+.kshi-k{margin:0;padding:4px 12px 11px;font-size:11.5px;line-height:1.55;opacity:.8}
+@media (prefers-reduced-motion:reduce){.kshi-tl li,.kshi-tl li:last-child .kshi-ic{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14988,7 +15002,7 @@ function kghPanel(){ try{ const Pf=S.prof, L=Pf.kgh||[], c=Pf.kghC||L.length;
   const show=L.slice(-16), mx=Math.max(8,...show.map(x=>x.s));
   const bld=show.map((x,k)=>{ const h=Math.round(34+Math.max(0,x.s)/mx*96); return `<button class="kgh-b${x.r===1?' kgh-top':''}" style="--ic:var(--i${x.a});--h:${h}px;--d:${(.1+k*.06).toFixed(2)}s" onclick="toast('${esc(x.n).replace(/'/g,'')} ${x.u}：${x.r}位・${x.s}点')" aria-label="${esc(x.n)} ${x.r}位">${x.r===1?'<em>👑</em>':''}${x.m?'<u class="kgh-m">🤝</u>':''}<i></i></button>`; }).join('');
   const badges=KGH_B.map(b=>{ const ok=b[3](st); return `<div class="kgh-bd${ok?' on':''}"><span>${ok?b[0]:'🔒'}</span><b>${b[1]}</b><small>${b[2]}</small>${ok?`<i>${b[4]}</i>`:''}</div>`; }).join('');
-  return `<section class="panel kgh"><div class="row spread"><h3>🌆 わたしの 会社の 街</h3><span class="note">${c}社 つくった</span></div>${kcoForm()}<div id="kshBox">${kshForm()}</div>
+  return `<section class="panel kgh"><div class="row spread"><h3>🌆 わたしの 会社の 街</h3><span class="note">${c}社 つくった</span></div>${kcoForm()}<div id="kshBox">${kshForm()}</div>${kshiPanel()}
     <div class="kgh-city">${L.length?bld:'<p class="kgh-empty">試合を さいごまで 遊ぶと、ここに あなたの 会社の ビルが 建つよ</p>'}<div class="kgh-road"></div></div>
     ${L.length?`<p class="note">ビルの 高さ＝その 試合の 点数、色＝本業。👑は 社長（1位）。タップで 会社名。さいきんの ${show.length}社を 表示。</p>`:''}
     <div class="kgh-bs">${badges}</div></section>`; }catch(e){ return ''; } }
@@ -15130,6 +15144,21 @@ function kshForm(){ const k=S.prof.ksh;
     <p class="ksh-k">📘 会社の マーク（ロゴ）は、ひと目で「あの 会社だ」と わかる ための しるし。ほんとうの 会社は、まねされない ように 国（特許庁）に「商標（しょうひょう）」として 登録する ことが あるよ。</p></div>`; }
 function kshSet(key,i){ const P=S.prof; P.ksh=Object.assign({s:1,c:3,m:0},P.ksh||{}); P.ksh[key]=i; try{ saveProfile(); }catch(e){} sfx('tick'); try{ haptic(8); }catch(e){} const b=document.getElementById('kshBox'); if(b) b.innerHTML=kshForm(); }
 function kshOff(){ delete S.prof.ksh; try{ saveProfile(); }catch(e){} sfx('tick'); const b=document.getElementById('kshBox'); if(b) b.innerHTML=kshForm(); }
+/* ---- 📖 会社の あゆみ（社史）：会社の 記録（S.prof.kgh）から 節目を ひろって 年表に する ---- */
+function kshiPanel(){ try{ const P=S.prof, L=P.kgh||[], c=P.kghC||L.length; if(L.length<2) return '';
+  const off=c-L.length, ms=[], add=(i,ic,t,x)=>{ if(i<0||i>=L.length||ms.some(m=>m.i===i&&m.t===t)) return; ms.push({i,ic,t,x}); };
+  add(0,'🎉',off?'記録の はじまり':'創業（そうぎょう）', off?`${off+1}社目から 記録が のこっているよ`:'はじめての 会社が できた日');
+  add(L.findIndex(e=>e.r===1),'👑','はじめて 社長（1位）に','トップの 会社に なった！');
+  add(L.findIndex(e=>e.b>=0),'🏢','はじめての ホールディングス','2つの 産業を まとめる 会社に');
+  add(L.findIndex(e=>e.m),'🤝','はじめての 合併','ほかの 会社と いっしょに なった');
+  [5,10,20,30].forEach(n=>add(n-1-off,'🏗️',`${n}社目`,`会社づくり ${n}回 達成`));
+  let bi=0; L.forEach((e,i)=>{ if((e.s|0)>(L[bi].s|0)) bi=i; }); if((L[bi].s|0)>0) add(bi,'🏆','最高記録',`${L[bi].s|0}点で いちばんの 成績`);
+  add(L.length-1,'📍','いま','いちばん 新しい 会社');
+  ms.sort((a,b)=>a.i-b.i);
+  const nodes=ms.map((m,j)=>{ const e=L[m.i]; return `<li style="--d:${(0.08*j).toFixed(2)}s"><span class="kshi-dt">${e.d?dailyLabel(e.d):''}</span><span class="kshi-ic">${m.ic}</span><div><b>${m.t}</b><small>${esc(e.n||'')}${e.u?' '+esc(e.u):''} ・ ${m.x}</small></div></li>`; }).join('');
+  return `<section class="kshi"><div class="kshi-cv"><span class="kshi-sp" aria-hidden="true"></span><div><small>COMPANY HISTORY</small><b>📖 ${esc(coPre())}の あゆみ</b><em>${c}社の 記録から ${ms.length}つの 節目</em></div></div>
+    <ol class="kshi-tl">${nodes}</ol>
+    <p class="kshi-k">📘 ほんとうの 会社も、10年・50年・100年などの 節目に、会社の 歴史を まとめた「社史（しゃし）」を つくる ことが あるよ。</p></section>`; }catch(e){ return ''; } }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
