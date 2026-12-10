@@ -7716,6 +7716,13 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .kshi-tl b{display:block;font-size:13px}.kshi-tl small{font-size:11px;opacity:.7;line-height:1.4}
 .kshi-k{margin:0;padding:4px 12px 11px;font-size:11.5px;line-height:1.55;opacity:.8}
 @media (prefers-reduced-motion:reduce){.kshi-tl li,.kshi-tl li:last-child .kshi-ic{animation:none}}
+/* 🏢 社章を試合へ */
+.ksb-st{position:absolute;top:-14px;left:-10px;z-index:3;display:grid;place-items:center;transform:rotate(-14deg);filter:drop-shadow(0 3px 4px rgb(0 0 0 / .5));animation:ksbSlam .5s .75s cubic-bezier(.2,1.6,.4,1) both}
+.ksb-st>b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#e8364a;color:#fff;font-size:20px;box-shadow:0 0 0 2.5px #fff,0 0 0 4px #e8364a}
+@keyframes ksbSlam{0%{opacity:0;transform:scale(2.6) rotate(-40deg)}70%{opacity:1;transform:scale(.9) rotate(-10deg)}100%{transform:scale(1) rotate(-14deg)}}
+.ksb-co{display:block;margin-top:2px;font-size:10.5px;font-weight:800;color:#ffe08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:ktbIn .4s 1s both}
+.ksb-seat{display:inline-grid;vertical-align:-2px;margin-right:3px}
+@media (prefers-reduced-motion:reduce){.ksb-st,.ksb-co{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14136,7 +14143,7 @@ function vsOverlay(){
   const vc=(p,side)=>side==='r' && !G.teams && !isHuman(p) && (p.boss ? !!bvs : FACE[charKey(p)] && CHAR_PROF[charKey(p)] && avOf(p)===(CHARS[charKey(p)]||{}).ic);
   const plate=(p,i,side,j)=>`<div class="vsp ${side}${vc(p,side)?' vsc':''}${vc(p,side)&&p.boss?' vsboss':''}" style="--s:var(--s${p.seat%6});${vc(p,side)?`--cc2:${p.boss?bvs.c:CHARS[charKey(p)].c};`:''}animation-delay:${.15+j*.12}s">
       <div class="ava${i===me?frc():''}" style="--s:var(--s${p.seat%6});grid-row:auto">${avHTML(p)}</div>
-      ${!isHuman(p)&&talkOf(p).vs?`<span class="vsq" style="animation-delay:${.9+j*.15}s">${talkOf(p).vs[Math.floor(Math.random()*talkOf(p).vs.length)]}</span>`:""}<div class="vsn"><b>${esc(vc(p,side)?(p.boss?bvs.n:charKey(p)):p.name)}</b>${G.pw&&G.pw[i]?`<em class="vspw">🃏 ${PWR[G.pw[i]].ic} ${PWR[G.pw[i]].n}</em>`:''}<span>${i===me?`${emblem(rateOf(),16)} ${esc(myTitle())} · Lv.${L.lv}`:isHuman(p)?'プレイヤー':vc(p,side)?(p.boss?`WEEKLY BOSS<br>能力「${bvs.ab}」`:`${CHAR_PROF[charKey(p)].t}<br>${cpuLabel(p)}CPU<br><em class="vs-fav" style="--c:var(--i${CHAR_PROF[charKey(p)].fav})">得意：${IND[CHAR_PROF[charKey(p)].fav]}</em>`):cpuLabel(p)+'CPU'}</span></div></div>`;
+      ${!isHuman(p)&&talkOf(p).vs?`<span class="vsq" style="animation-delay:${.9+j*.15}s">${talkOf(p).vs[Math.floor(Math.random()*talkOf(p).vs.length)]}</span>`:""}${i===me?ksbVs():''}<div class="vsn"><b>${esc(vc(p,side)?(p.boss?bvs.n:charKey(p)):p.name)}</b>${i===me?ksbCo():''}${G.pw&&G.pw[i]?`<em class="vspw">🃏 ${PWR[G.pw[i]].ic} ${PWR[G.pw[i]].n}</em>`:''}<span>${i===me?`${emblem(rateOf(),16)} ${esc(myTitle())} · Lv.${L.lv}`:isHuman(p)?'プレイヤー':vc(p,side)?(p.boss?`WEEKLY BOSS<br>能力「${bvs.ab}」`:`${CHAR_PROF[charKey(p)].t}<br>${cpuLabel(p)}CPU<br><em class="vs-fav" style="--c:var(--i${CHAR_PROF[charKey(p)].fav})">得意：${IND[CHAR_PROF[charKey(p)].fav]}</em>`):cpuLabel(p)+'CPU'}</span></div></div>`;
   const left = G.teams ? [0,1] : me>=0 ? [me] : G.players.map((p,i)=>i).filter(i=>i%2===0);
   const right = G.players.map((p,i)=>i).filter(i=>!left.includes(i));
   return `<div class="overlay vs${fin||bsv?' final':''}${G.mirror?' mirror':''}" onclick="endVs()" style="${cu?`--cc:${cu.c}`:bsv?`--cc:${bsv.c}`:''}"><div class="vsbg"></div>${G.mirror?`<div class="vsmir"><b class="vsfl">${G.mirror.gh?'✉':(G.mirror.fl||0)+1+'F'}</b><i></i><span>${G.mirror.gh?'GHOST · '+esc(G.mirror.gh.from):'MIRROR · '+(MIR_FL[G.mirror.fl]||MIR_FL[0]).n}</span></div>`:''}${fin?'<div class="vsfinal">FINAL</div>':bsv?'<div class="vsfinal">BOSS</div>':''}
@@ -15159,6 +15166,12 @@ function kshiPanel(){ try{ const P=S.prof, L=P.kgh||[], c=P.kghC||L.length; if(L
   return `<section class="kshi"><div class="kshi-cv"><span class="kshi-sp" aria-hidden="true"></span><div><small>COMPANY HISTORY</small><b>📖 ${esc(coPre())}の あゆみ</b><em>${c}社の 記録から ${ms.length}つの 節目</em></div></div>
     <ol class="kshi-tl">${nodes}</ol>
     <p class="kshi-k">📘 ほんとうの 会社も、10年・50年・100年などの 節目に、会社の 歴史を まとめた「社史（しゃし）」を つくる ことが あるよ。</p></section>`; }catch(e){ return ''; } }
+/* ---- 🏢 社章・社名を 試合に つれていく：VS画面の 自分の カードに 社章の はんこ＋社名、試合中の 自分の 席に 小さな 社章 ---- */
+function ksbOn(){ try{ return !!(S.prof&&(S.prof.ksh||S.prof.coName)); }catch(e){ return false; } }
+function ksbVs(){ try{ if(!ksbOn()) return ''; const k=S.prof.ksh;
+  return `<span class="ksb-st" aria-hidden="true">${k?kshSvg(k,46):`<b>${esc(String(coPre()).slice(0,1))}</b>`}</span>`; }catch(e){ return ''; } }
+function ksbCo(){ try{ if(!ksbOn()) return ''; return `<small class="ksb-co">🏢 ${esc(coPre())} グループ 代表</small>`; }catch(e){ return ''; } }
+function ksbSeat(){ try{ const k=S.prof&&S.prof.ksh; return k?`<span class="ksb-seat" title="${esc(coPre())}の 社章">${kshSvg(k,15)}</span>`:''; }catch(e){ return ''; } }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -20798,7 +20811,7 @@ function seatsView(){
     const lead = p.score===top && top>0 && G.phase!=='reveal';
     return `<div class="seat${G.teams?' team t'+G.teams[i]:''}${(G.online?i===G.me:isHuman(p)&&humans()===1)?' me':''}${i===G.active?' active':''}" data-i="${i}">${lead?CROWN('crown'):''}<span class="rk">#${rk[i]}</span>
       <div class="ava${i===myIndex()?frc():''}" style="--s:var(--s${p.seat%6})">${avHTML(p)}</div>
-      <div class="nm">${esc(p.name)}${groChip(i)}${pwChip(i)}${isHuman(p)?'':`<span class="tagx${p.type==='pro'?' pro':''}">${cpuLabel(p)}</span>`}</div>
+      <div class="nm">${i===myIndex()?ksbSeat():''}${esc(p.name)}${groChip(i)}${pwChip(i)}${isHuman(p)?'':`<span class="tagx${p.type==='pro'?' pro':''}">${cpuLabel(p)}</span>`}</div>
       <div class="sc" id="sc${i}">${G.phase==='reveal'?p.shown:p.score}${spark(p.hist)}</div>
       <div class="meta">${p.used.filter(u=>Math.floor(u.turn/TURNS)===(G.round||0)).map(u=>`<span class="dot c${u.ind}" title="${IND[u.ind]}" role="img" aria-label="出した産業：${IND[u.ind]}"></span>`).join('')}${p.brand!=null?`<span class="brd sm" style="--c:var(--i${p.brand})" title="ブランド">${IND[p.brand]}</span>`:""}<span class="eye${p.foreUsed?' on':''}" title="未来予測">${EYE}${p.foreUsed?FORE[G.cfg.fore].short+'済':'未使用'}</span></div>
       <div class="play">${play}</div>${ttSeat(i)}</div>`;
