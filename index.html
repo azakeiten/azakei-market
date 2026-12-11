@@ -15665,7 +15665,7 @@ function showEmote(peer,data){
 function toast(t){ const el=document.getElementById('toast'); if(!el) return; el.textContent=t; el.classList.add('on'); clearTimeout(toast.tm); toast.tm=setTimeout(()=>el.classList.remove('on'),3200); }
 // ---- rulebook downloads ----
 const BOOKS={
-  machi:{file:'machi-cards-A4.pdf', name:'AZAKEI_MARKET_print_cards_A4.pdf', title:'印刷用カードセット（本番用）', sub:'産業カード・NEWSカード（クラシック／EX／歴史／未来）・うら面・得点表 · A4 15ページ · 63×88mm トンボつき'},
+  machi:{file:'machi-cards-A4.pdf', name:'AZAKEI_MARKET_print_cards_A4.pdf', title:'印刷用カードセット（本番用）', sub:'産業カード・NEWSカード（クラシック／EX／歴史／未来）・うら面・得点表 · A4 24ページ · おもて→うら の順で 両面印刷OK · 63×88mm トンボつき'},
   classic:{file:'rulebook-classic.pdf', png:'rulebook-classic.png', pngName:'AZAKEI_MARKET_rulebook.png', name:'AZAKEI_MARKET_rulebook.pdf', md:'AZAKEI_MARKET_rulebook.md', title:'β4 ルールブック', sub:'クラシック · A4 11ページ · 大引けサプライズ・上級ルール入り'},
   history:{file:'rulebook-history.pdf', png:'rulebook-history.png', pngName:'AZAKEI_MARKET_history_rulebook.png', name:'AZAKEI_MARKET_history_rulebook.pdf', md:'AZAKEI_MARKET_history_rulebook.md', title:'歴史モード ルールブック', sub:'1964〜2025 · A4 9ページ'},
   long:{file:'rulebook-long.pdf', png:'rulebook-long.png', pngName:'AZAKEI_MARKET_long_rulebook.png', name:'AZAKEI_MARKET_long_rulebook.pdf', md:'AZAKEI_MARKET_long_rulebook.md', title:'ロング版 ルールブック', sub:'市況・契約カード付き · A4 8ページ'},
@@ -23542,7 +23542,7 @@ function rulesView(){
       <p class="note">独占ボーナスは「+3と次に高い点の差」より大きくしないと、ずらす意味がなくなります（いまの得点表なら+2）。</p></section>
     <section class="panel"><div class="row spread"><h3>クラシックの得点表を編集</h3><span class="note">金色の枠はβ2原案から変えたマス</span></div>
       ${scoreTable(true)}<p class="note">変更はこのブラウザに保存されます。変えたら「ラボ」で確かめられます。</p></section>`;
-  if(tab==='book') body=`<section class="panel dlmain"><span class="dlmain-tag">🖨️ 本番の 印刷は これ</span><h3>印刷用カードセット（PDF）</h3><p class="note">実際に印刷して遊ぶカードです。A4用紙に印刷して、トンボ（角の線）に合わせて切ってください。カードの うら面の ページも 入っています。</p>
+  if(tab==='book') body=`<section class="panel dlmain"><span class="dlmain-tag">🖨️ 本番の 印刷は これ</span><h3>印刷用カードセット（PDF）</h3><p class="note">実際に印刷して遊ぶカードです。おもて → そのうら の順に並んでいるので、そのまま「両面印刷」で刷れます（長辺とじ・短辺とじ どちらでも そろいます）。刷ったら、トンボ（角の線）に合わせて切ってください。</p>
       <div class="dlrow"><button class="dl dlmain-b" onclick="downloadBook('machi')"><span class="dlic">PDF</span><span><b>${BOOKS.machi.title}</b><span class="note">${BOOKS.machi.sub}</span></span></button></div></section>
     <section class="panel"><h3>ルールブック（PDF）</h3><p class="note">印刷して遊べるPDFです。カードを手作りするときの得点表や、歴史モードの年表チェックシートも入っています。</p>
       <div class="dlrow">${['classic','history','long','future'].map(k=>`<button class="dl${k==='history'?' hist':k==='long'?' long':k==='future'?' fut':''}" onclick="downloadBook('${k}')"><span class="dlic">PDF</span><span><b${k==='history'?' style="font-family:var(--serif)"':''}>${BOOKS[k].title}</b><span class="note">${BOOKS[k].sub}</span></span></button>`).join('')}</div>
