@@ -7759,6 +7759,7 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .kov-fxr{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px;font-size:11px}.kov-fxr span{padding:3px 7px;border-radius:8px;background:#fff;font-weight:800}.kov-fxr i{font-style:normal;opacity:.6}.kov-fxr .kov-d{flex-basis:100%;background:none;padding:0;color:#1d2238}.kov-fxr .kov-up,.kov-fxr .kov-dn{color:#1d2238}.kov-fxr .kov-up b{color:#1f8a4c}.kov-fxr .kov-dn b{color:#c62a3d}
 .kov-ls{margin:7px 0 0;font-size:11.5px;line-height:1.55;opacity:.85}
 @media (prefers-reduced-motion:reduce){.kov-ic,.kov-pin.on circle,.kov-rt,.kov-ar,.kov-pc,.kov-fx{animation:none}}
+.dlmain{box-shadow:0 0 0 2.5px #ffbf1f,0 6px 18px -8px rgb(255 191 31 / .6)}.dlmain-tag{display:inline-block;align-self:flex-start;width:max-content;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:#ffbf1f;color:#2a2116;font-size:12px;font-weight:900}.dlmain-b{width:100%}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -15664,6 +15665,7 @@ function showEmote(peer,data){
 function toast(t){ const el=document.getElementById('toast'); if(!el) return; el.textContent=t; el.classList.add('on'); clearTimeout(toast.tm); toast.tm=setTimeout(()=>el.classList.remove('on'),3200); }
 // ---- rulebook downloads ----
 const BOOKS={
+  machi:{file:'machi-cards-A4.pdf', name:'AZAKEI_MARKET_print_cards_A4.pdf', title:'印刷用カードセット（本番用）', sub:'産業カード・NEWSカード（クラシック／EX／歴史／未来）・うら面・得点表 · A4 15ページ · 63×88mm トンボつき'},
   classic:{file:'rulebook-classic.pdf', png:'rulebook-classic.png', pngName:'AZAKEI_MARKET_rulebook.png', name:'AZAKEI_MARKET_rulebook.pdf', md:'AZAKEI_MARKET_rulebook.md', title:'β4 ルールブック', sub:'クラシック · A4 11ページ · 大引けサプライズ・上級ルール入り'},
   history:{file:'rulebook-history.pdf', png:'rulebook-history.png', pngName:'AZAKEI_MARKET_history_rulebook.png', name:'AZAKEI_MARKET_history_rulebook.pdf', md:'AZAKEI_MARKET_history_rulebook.md', title:'歴史モード ルールブック', sub:'1964〜2025 · A4 9ページ'},
   long:{file:'rulebook-long.pdf', png:'rulebook-long.png', pngName:'AZAKEI_MARKET_long_rulebook.png', name:'AZAKEI_MARKET_long_rulebook.pdf', md:'AZAKEI_MARKET_long_rulebook.md', title:'ロング版 ルールブック', sub:'市況・契約カード付き · A4 8ページ'},
@@ -23540,7 +23542,9 @@ function rulesView(){
       <p class="note">独占ボーナスは「+3と次に高い点の差」より大きくしないと、ずらす意味がなくなります（いまの得点表なら+2）。</p></section>
     <section class="panel"><div class="row spread"><h3>クラシックの得点表を編集</h3><span class="note">金色の枠はβ2原案から変えたマス</span></div>
       ${scoreTable(true)}<p class="note">変更はこのブラウザに保存されます。変えたら「ラボ」で確かめられます。</p></section>`;
-  if(tab==='book') body=`<section class="panel"><h3>ルールブック（PDF）</h3><p class="note">印刷して遊べるPDFです。カードを手作りするときの得点表や、歴史モードの年表チェックシートも入っています。</p>
+  if(tab==='book') body=`<section class="panel dlmain"><span class="dlmain-tag">🖨️ 本番の 印刷は これ</span><h3>印刷用カードセット（PDF）</h3><p class="note">実際に印刷して遊ぶカードです。A4用紙に印刷して、トンボ（角の線）に合わせて切ってください。カードの うら面の ページも 入っています。</p>
+      <div class="dlrow"><button class="dl dlmain-b" onclick="downloadBook('machi')"><span class="dlic">PDF</span><span><b>${BOOKS.machi.title}</b><span class="note">${BOOKS.machi.sub}</span></span></button></div></section>
+    <section class="panel"><h3>ルールブック（PDF）</h3><p class="note">印刷して遊べるPDFです。カードを手作りするときの得点表や、歴史モードの年表チェックシートも入っています。</p>
       <div class="dlrow">${['classic','history','long','future'].map(k=>`<button class="dl${k==='history'?' hist':k==='long'?' long':k==='future'?' fut':''}" onclick="downloadBook('${k}')"><span class="dlic">PDF</span><span><b${k==='history'?' style="font-family:var(--serif)"':''}>${BOOKS[k].title}</b><span class="note">${BOOKS[k].sub}</span></span></button>`).join('')}</div>
       <div class="row" style="gap:8px">${['classic','history','long','future'].map(k=>`<button class="btn" onclick="downloadPng('${k}')">${k==='classic'?'クラシック':k==='long'?'ロング版':k==='future'?'未来編':'歴史モード'}を画像（PNG）で保存</button>`).join('')}${['classic','history','long','future'].map(k=>`<a class="btn ghost" href="${BOOKS[k].file}" target="_blank" rel="noopener" style="text-decoration:none">${k==='classic'?'クラシック':k==='long'?'ロング版':k==='future'?'未来編':'歴史モード'}のPDFを開く</a>`).join('')}${['classic','history','long','future'].map(k=>`<button class="btn ghost" onclick="downloadMd('${k}')">${k==='classic'?'クラシック':k==='long'?'ロング版':k==='future'?'未来編':'歴史モード'}のテキスト版（.md）</button>`).join('')}</div>
       <div class="dlrow" style="margin-top:8px"><button class="dl fut" onclick="downloadBook('cards')"><span class="dlic">PDF</span><span><b>${BOOKS.cards.title}</b><span class="note">${BOOKS.cards.sub}</span></span></button><button class="btn ghost" onclick="downloadPng('cards')">投資家カードを画像（PNG）で保存</button></div>
