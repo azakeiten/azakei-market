@@ -7482,6 +7482,8 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 @media (prefers-reduced-motion:reduce){.kov-ic,.kov-pin.on circle,.kov-rt,.kov-ar,.kov-pc,.kov-fx{animation:none}}
 .dlmain{box-shadow:0 0 0 2.5px #ffbf1f,0 6px 18px -8px rgb(255 191 31 / .6)}.dlmain-tag{display:inline-block;align-self:flex-start;width:max-content;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:#ffbf1f;color:#2a2116;font-size:12px;font-weight:900}.dlmain-b{width:100%}
 .cpr{margin:18px 4px 8px;font-size:10.5px;line-height:1.6;opacity:.6;text-align:center}
+.kvc{padding:10px 12px;margin:6px 0;border-radius:14px;background:rgb(255 255 255 / .06);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1)}.kvc b{display:block;font-size:14px}.kvc small{font-size:11.5px;opacity:.7}
+.kvc-r{display:flex;gap:6px;margin-top:8px}.kvc-s{flex:1;min-width:0;padding:8px;border-radius:10px;font:inherit;font-size:13px;background:#fff;color:#1d2238;border:0}.kvc-t{flex:none;padding:8px 12px}.kvc-n{margin:6px 0 0;font-size:11.5px;opacity:.8}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14590,6 +14592,46 @@ function kovPanel(){ try{ if(!G||!G.players) return ''; const me=myIndex(); if(m
     <p class="kov-ls">📘 日本の 会社が 外国に お店や 工場を つくる ことを「海外進出」、外国に 品物を 売る ことを「輸出（ゆしゅつ）」というよ。</p></section>`; }catch(e){ return ''; } }
 function kovPick(i){ const X=kovS(); if(!X||X.p>=0||!KOV[i]) return; X.p=i; sfx('fanfare'); try{ haptic(20); }catch(e){} const b=document.getElementById('kovBox'); if(b) b.innerHTML=kovPanel(); }
 function cprNote(){ return `<p class="cpr">© ${new Date().getFullYear()} AZAKEI MARKET. All rights reserved.<br>このゲームの カード・ルール・データ・絵・プログラムの 著作権は AZAKEI MARKET に あります。無断での 複製・転載・改変・再配布、AIの 学習への 利用は おことわりします。個人や 学校の 授業で 遊ぶための 印刷は 自由です。</p>`; }
+const KVC={list:[], ready:false};
+function kvcLoad(){ try{ const L=speechSynthesis.getVoices()||[]; KVC.list=L.filter(v=>/^ja([-_]|$)/i.test(v.lang)||/Japanese|日本/.test(v.name)); KVC.ready=KVC.list.length>0; }catch(e){} return KVC.list; }
+function kvcScore(v){ const n=v.name||''; let s=0;
+  if(/Natural/i.test(n)) s+=120; if(/Premium/i.test(n)) s+=90; if(/Enhanced|拡張/i.test(n)) s+=70; if(/Online/i.test(n)) s+=60; if(/Google/i.test(n)) s+=55; if(/Siri/i.test(n)) s+=50;
+  if(/Nanami|Aoi|Mayu|Shiori|Kyoko|O-?ren|Sayaka|Haruka|Ayumi|Hattori|女性|Female/i.test(n)) s+=15;
+  if(/Desktop/i.test(n)) s-=25; if(/Ichiro|Ayumi|Sayaka/i.test(n)) s-=10; if(v.localService===false) s+=5; return s; }
+function kvcBest(){ const L=KVC.list.length?KVC.list:kvcLoad(); if(!L.length) return null; let want=''; try{ want=localStorage.getItem('azakei-voice')||''; }catch(e){}
+  if(want){ const w=L.find(v=>v.voiceURI===want||v.name===want); if(w) return w; }
+  return L.slice().sort((a,b)=>kvcScore(b)-kvcScore(a))[0]; }
+function kvcText(t){ return String(t||'')
+  .replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F\u200D]/gu,'').replace(/[「」『』【】《》〈〉（）()]/g,' ')
+  .replace(/±\s?0/g,'プラスマイナスゼロ').replace(/[+＋](?=\s?\d)/g,'プラス').replace(/(^|[^\d\w])[−\-－](?=\s?\d)/g,'$1マイナス')
+  .replace(/(\d)\s?[〜~～]\s?(\d)/g,'$1から$2').replace(/→/g,'、').replace(/[…‥]+/g,'、').replace(/[・･]/g,'、')
+  .replace(/([^\x00-\x7F])\s+(?=[^\x00-\x7F])/g,'$1').replace(/\s{2,}/g,' ').trim(); }
+function kvcChunks(t){ const out=[]; String(t).split(/(?<=[。！？!?\n])/).forEach(x=>{ x=x.trim(); if(!x) return;
+    if(x.length>70){ const parts=x.split(/(?<=、)/); let cur=''; parts.forEach(p=>{ if((cur+p).length>60&&cur){ out.push(cur); cur=p; } else cur+=p; }); if(cur) out.push(cur); } else out.push(x); });
+  return out.length?out:[String(t)]; }
+(function(){ try{ if(!('speechSynthesis' in window)) return; const SS=window.speechSynthesis, orig=SS.speak.bind(SS);
+  kvcLoad(); try{ SS.addEventListener('voiceschanged',kvcLoad); }catch(e){}
+  SS.speak=function(u){ try{ if(!u || u.__kvc) return orig(u);
+      const txt=kvcText(u.text); if(!txt){ setTimeout(()=>{ try{ u.onend&&u.onend({}); }catch(e){} },0); return; }
+      const v=kvcBest(), nat=v&&/Natural|Online|Google|Premium|Enhanced|Siri/i.test(v.name);
+      const basePitch=Math.min(u.pitch||1, nat?1.12:1.22), baseRate=Math.max(.9,Math.min(u.rate||1, 1.12));
+      const C=kvcChunks(txt); let errd=false;
+      C.forEach((c,i)=>{ const x=new SpeechSynthesisUtterance(c); x.__kvc=1; x.lang='ja-JP'; if(v) x.voice=v; x.volume=u.volume;
+        const ex=/[！!]$/.test(c), q=/[？?]$/.test(c), j=((i*37)%7-3)/100;
+        x.pitch=Math.max(.5,Math.min(2, basePitch+j+(ex?.06:0)+(q?.05:0))); x.rate=Math.max(.5,Math.min(2, baseRate+(ex?.03:0)-(i===C.length-1&&C.length>1?.03:0)));
+        if(i===0 && u.onstart) x.onstart=e=>{ try{ u.onstart(e); }catch(_){ } };
+        x.onerror=e=>{ if(errd) return; errd=true; try{ u.onerror&&u.onerror(e); }catch(_){ } };
+        if(i===C.length-1) x.onend=e=>{ try{ u.onend&&u.onend(e); }catch(_){ } };
+        orig(x); }); }catch(e){ try{ orig(u); }catch(_){ } } };
+}catch(e){} })();
+function kvcRow(){ if(!('speechSynthesis' in window)) return ''; const L=kvcLoad(); let want=''; try{ want=localStorage.getItem('azakei-voice')||''; }catch(e){}
+  const best=kvcBest(), auto=L.slice().sort((a,b)=>kvcScore(b)-kvcScore(a))[0];
+  const opts=`<option value="">おすすめ（自動）${auto?'：'+esc(auto.name.replace(/Microsoft |Google /,'')).slice(0,28):''}</option>`+L.slice().sort((a,b)=>kvcScore(b)-kvcScore(a)).map(v=>`<option value="${esc(v.voiceURI)}" ${want===v.voiceURI?'selected':''}>${kvcScore(v)>=50?'★ ':''}${esc(v.name).slice(0,40)}</option>`).join('');
+  return `<div class="kvc"><div><b>🗣️ 読み上げの 声</b><small>${L.length?`この 端末の 日本語の 声 ${L.length}種類。★は 人間に 近い 声`:'この 端末には 日本語の 読み上げの 声が 見つかりません'}</small></div>
+    ${L.length?`<div class="kvc-r"><select class="kvc-s" onchange="kvcPick(this.value)" aria-label="読み上げの声">${opts}</select><button class="btn ghost kvc-t" onclick="kvcTry()">▶ 試す</button></div>`:''}
+    ${L.length&&best&&kvcScore(best)<50?'<p class="kvc-n">💡 Microsoft Edge で ひらくと「Nanami（Natural）」など、もっと 自然な 声が 使えるよ</p>':''}</div>`; }
+function kvcPick(v){ try{ if(v) localStorage.setItem('azakei-voice',v); else localStorage.removeItem('azakei-voice'); }catch(e){} kvcTry(); }
+function kvcTry(){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance('こんにちは、ミオだよ！ 今日の ニュースは「旅行ブーム」。小売と 運輸が +3 だね。どれを 出す？'); u.pitch=1.1; speechSynthesis.speak(u); }catch(e){} }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -20363,7 +20405,7 @@ function settingsBody(){
     <div class="field"><label for="setname">あなたの名前（オンラインやCPU対戦で使います）</label><input id="setname" class="inp" maxlength="12" value="${esc(NET.name||'')}" oninput="setMyName(this.value)" placeholder="例：リョウ"></div>
     <button class="mx-open" onclick="openSheet('mixer')"><span class="mx-oi">🎚️</span><span><b>サウンドミキサー</b><small>効果音・BGM・アナウンス・ミオの音量、カウントダウンの声</small></span><span>›</span></button>${sw(S.sound,'toggleSound()','効果音','カードを選ぶ音やファンファーレ')}
     ${sw(!!S.bgm,'toggleBgm()','BGM','ゲーム中に軽い音楽を流す')}
-    ${sw(!!S.tts,'toggleTts()','ニュース読み上げ','NEWSの見出しをアナウンサーのように声で読む')}
+    ${sw(!!S.tts,'toggleTts()','ニュース読み上げ','NEWSの見出しをアナウンサーのように声で読む')}${kvcRow()}
     <div class="lk-box"><span class="label">見やすさ・遊びやすさ</span>
       <div class="lk-fs"><b>画面の色</b><div class="lk-seg" role="radiogroup" aria-label="画面の色">${[['dark','🌙 暗い'],['light','☀️ 明るい'],['auto','📱 自動']].map(([k,n])=>`<button role="radio" aria-checked="${S.theme===k}" class="${S.theme===k?'on':''}" onclick="setThemePref('${k}')">${n}</button>`).join('')}</div></div><p class="note" style="margin:-2px 4px 4px">「自動」は、スマホやパソコンの明るさの設定に合わせて切りかわります。</p>
       <div class="lk-fs"><b>文字の大きさ</b><div class="lk-seg" role="radiogroup" aria-label="文字の大きさ">${['ふつう','大きい','特大'].map((n,i)=>`<button role="radio" aria-checked="${S.fs===i}" class="${S.fs===i?'on':''}" onclick="setFs(${i})" style="font-size:${13+i*2}px">${n}</button>`).join('')}</div></div>
