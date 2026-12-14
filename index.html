@@ -7484,6 +7484,17 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .cpr{margin:18px 4px 8px;font-size:10.5px;line-height:1.6;opacity:.6;text-align:center}
 .kvc{padding:10px 12px;margin:6px 0;border-radius:14px;background:rgb(255 255 255 / .06);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1)}.kvc b{display:block;font-size:14px}.kvc small{font-size:11.5px;opacity:.7}
 .kvc-r{display:flex;gap:6px;margin-top:8px}.kvc-s{flex:1;min-width:0;padding:8px;border-radius:10px;font:inherit;font-size:13px;background:#fff;color:#1d2238;border:0}.kvc-t{flex:none;padding:8px 12px}.kvc-n{margin:6px 0 0;font-size:11.5px;opacity:.8}
+.kfk{margin:12px 0;padding:14px;border-radius:18px;background:linear-gradient(160deg,rgb(56 193 114 / .16),rgb(255 255 255 / .04));box-shadow:inset 0 0 0 1px rgb(56 193 114 / .35)}
+.kfk-hd{display:flex;gap:10px;align-items:center}.kfk-ic{font-size:30px;animation:kfkSway 3s ease-in-out infinite;transform-origin:50% 100%}.kfk-hd small{display:block;font-size:10px;letter-spacing:.14em;opacity:.65}.kfk-hd b{font-size:16px}
+.kfk-in{font-size:13px;line-height:1.6;margin:8px 0}.kfk-ctl{display:flex;align-items:center;gap:8px;margin:6px 0}.kfk-ctl>span{font-size:12px;min-width:68px;opacity:.8}
+.kfk-seg{display:flex;flex:1;gap:4px;padding:3px;border-radius:12px;background:rgb(0 0 0 / .22)}.kfk-seg button{flex:1;border:0;border-radius:9px;padding:7px 0;font:inherit;font-weight:800;font-size:13px;background:none;color:inherit;opacity:.7}.kfk-seg button.on{background:#38c172;color:#06301a;opacity:1;box-shadow:0 2px 0 #1f8a4c}
+.kfk-vis{display:flex;align-items:flex-end;gap:6px;margin-top:8px}.kfk-tree{flex:none;width:64px;text-align:center}.kfk-tree span{display:block;font-size:34px;transform:scale(var(--k));transform-origin:50% 100%;animation:kfkGrow .9s cubic-bezier(.3,1.6,.5,1) both;margin-top:30px}.kfk-tree i{font-style:normal;font-size:10.5px;opacity:.7}
+.kfk-ch{flex:1;min-width:0;height:auto}.kfk-b{transform-box:fill-box;transform-origin:50% 100%;animation:kfkUp .7s cubic-bezier(.2,1.2,.4,1) both}.kfk-ax{font-size:10px;fill:currentColor;opacity:.65}.kfk-lb{font-size:11px;font-weight:800;fill:currentColor}.kfk-lbs{opacity:.7}
+.kfk-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;margin:4px 0 8px}.kfk-lg i.kfk-dl{height:0;width:14px;border-radius:0;border-top:2px dashed currentColor;opacity:.5;vertical-align:3px}.kfk-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.kfk-res{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:6px}.kfk-res div{padding:8px 4px;border-radius:12px;background:rgb(0 0 0 / .2);text-align:center}.kfk-res small{display:block;font-size:10.5px;opacity:.7}.kfk-res b{font-size:15px}.kfk-res .kfk-c{background:rgb(56 193 114 / .22);box-shadow:inset 0 0 0 1px #38c172}.kfk-res .kfk-c b{font-size:18px}
+.kfk-72,.kfk-ls{font-size:12.5px;line-height:1.6;margin:8px 0 0}.kfk-n{font-size:10.5px;line-height:1.55;opacity:.65;margin:8px 0 0}
+@keyframes kfkUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes kfkGrow{from{transform:scale(.2)}to{transform:scale(var(--k))}}@keyframes kfkSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.kfk-b,.kfk-tree span,.kfk-ic{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14633,6 +14644,34 @@ function kvcRow(){ if(!('speechSynthesis' in window)) return ''; const L=kvcLoad
     ${L.length&&best&&kvcScore(best)<50?'<p class="kvc-n">💡 Microsoft Edge で ひらくと「Nanami（Natural）」など、もっと 自然な 声が 使えるよ</p>':''}</div>`; }
 function kvcPick(v){ try{ if(v) localStorage.setItem('azakei-voice',v); else localStorage.removeItem('azakei-voice'); }catch(e){} kvcTry(); }
 function kvcTry(){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance('こんにちは、ミオだよ！ 今日の ニュースは「旅行ブーム」。小売と 運輸が +3 だね。どれを 出す？'); u.pitch=1.1; speechSynthesis.speak(u); }catch(e){} }
+const KFK_R=[1,5,10], KFK_Y=[10,20,30];
+function kfkS(){ if(!G) return null; if(!G.kfk) G.kfk={r:1,y:2,k:0}; return G.kfk; }
+function kfkCalc(P,r,n){ return {s:Math.round(P*(1+r/100*n)), c:Math.round(P*Math.pow(1+r/100,n))}; }
+function kfkPanel(){ try{ if(!G||!G.players) return ''; const me=myIndex(); if(me<0) return ''; const X=kfkS(), p=G.players[me];
+  const P=Math.max(1,Math.round(p.score||0))*100, r=KFK_R[X.r], n=KFK_Y[X.y], fm=v=>v.toLocaleString('ja-JP');
+  const steps=[1,2,3,4,5].map(i=>Math.round(n*i/5)), vals=steps.map(t=>({t,...kfkCalc(P,r,t)})), last=vals[4], mx=Math.max(last.c,last.s)*1.08;
+  const W=320,H=176,bot=H-26,top=18,bw=19,gap=58,x0=20, y=v=>bot-(bot-top)*v/mx;
+  let bars=''; vals.forEach((v,i)=>{ const x=x0+i*gap; const d=(i*0.12).toFixed(2);
+    bars+=`<rect class="kfk-b" style="animation-delay:${d}s" x="${x}" y="${y(v.s).toFixed(1)}" width="${bw}" height="${(bot-y(v.s)).toFixed(1)}" rx="4" fill="#9aa3b8"/>`;
+    bars+=`<rect class="kfk-b" style="animation-delay:${(i*0.12+.06).toFixed(2)}s" x="${x+bw+2}" y="${y(v.c).toFixed(1)}" width="${bw}" height="${(bot-y(v.c)).toFixed(1)}" rx="4" fill="#38c172"/>`;
+    bars+=`<text x="${x+bw+1}" y="${H-9}" text-anchor="middle" class="kfk-ax">${v.t}年</text>`; });
+  const lx=x0+4*gap; bars+=`<text x="${W-2}" y="${(y(last.c)-5).toFixed(1)}" text-anchor="end" class="kfk-lb">${fm(last.c)}</text>`;
+  if(Math.abs(y(last.s)-y(last.c))>14) bars+=`<text x="${lx+bw/2}" y="${(y(last.s)-5).toFixed(1)}" text-anchor="middle" class="kfk-lb kfk-lbs">${fm(last.s)}</text>`;
+  const svg=`<svg class="kfk-ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${n}年後、単利は${fm(last.s)}アザ、複利は${fm(last.c)}アザ"><line x1="${x0-8}" x2="${W-6}" y1="${bot}" y2="${bot}" stroke="currentColor" stroke-opacity=".25"/><line x1="${x0-8}" x2="${W-6}" y1="${y(P).toFixed(1)}" y2="${y(P).toFixed(1)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>${bars}</svg>`;
+  const ratio=last.c/P, tree=Math.min(2.4,.8+Math.log(ratio)*0.9), diff=last.c-last.s, dbl=Math.round(72/r);
+  const seg=(arr,cur,fn,unit)=>`<div class="kfk-seg">${arr.map((v,i)=>`<button class="${i===cur?'on':''}" onclick="${fn}(${i})">${v}${unit}</button>`).join('')}</div>`;
+  return `<section class="kfk"><div class="kfk-hd"><span class="kfk-ic">🌱</span><div><small>COMPOUND INTEREST</small><b>ふえる木 ― 利益を あずけたら？</b></div></div>
+    <p class="kfk-in">${esc(coPre())}の 今日の 利益 <b>${fm(P)}アザ</b>（点数×100）を、毎年 利息が つく ところに あずけてみよう。</p>
+    <div class="kfk-ctl"><span>1年の 利息</span>${seg(KFK_R,X.r,'kfkR','%')}</div><div class="kfk-ctl"><span>あずける 年</span>${seg(KFK_Y,X.y,'kfkY','年')}</div>
+    <div class="kfk-vis"><div class="kfk-tree" style="--k:${tree.toFixed(2)}"><span>${ratio>=4?'🌳':ratio>=1.6?'🌲':'🌱'}</span><i>${n}年後</i></div>${svg}</div>
+    <div class="kfk-lg"><span><i style="background:#9aa3b8"></i>単利：元手に だけ 利息</span><span><i style="background:#38c172"></i>複利：利息にも 利息</span><span><i class="kfk-dl"></i>元手 ${fm(P)}</span></div>
+    <div class="kfk-res"><div><small>単利</small><b>${fm(last.s)}</b></div><div class="kfk-c"><small>複利</small><b>${fm(last.c)}</b></div><div><small>ちがい</small><b>+${fm(diff)}</b></div></div>
+    <p class="kfk-72">🔢 <b>72の 法則</b>：72 ÷ 利息の% ＝ お金が 約2倍に なる 年数。${r}%なら 72÷${r}＝ <b>約${dbl}年</b>。</p>
+    <p class="kfk-ls">📘 利息が 利息を うむ ことを「複利（ふくり）」というよ。長く あずけるほど、ちがいが どんどん 大きく なる。早く はじめる ことが いちばんの 味方！</p>
+    <p class="kfk-n">※ 利息の% は お話用の 数字。いまの 日本の 銀行の 普通預金の 利息は 1%より ずっと 低いよ。株などの 投資は ふえる ことも へる ことも あって、毎年 決まった 割合で ふえるとは かぎらないんだ。</p></section>`; }catch(e){ return ''; } }
+function kfkR(i){ const X=kfkS(); if(!X||!KFK_R[i]) return; X.r=i; kfkRe(); }
+function kfkY(i){ const X=kfkS(); if(!X||!KFK_Y[i]) return; X.y=i; kfkRe(); }
+function kfkRe(){ sfx('click'); try{ haptic(8); }catch(e){} const b=document.getElementById('kfkBox'); if(b) b.innerHTML=kfkPanel(); }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -20250,7 +20289,7 @@ function finalView(){
       ${G.kmT?`<button class="dgx-open km-open" onclick="kmOpenLast()"><i>📖</i><span><b>この試合が4コマまんがに！</b><small>ミオの4コマ 第${(S.prof.km||[]).slice(-1)[0]?.no||''}話を読む</small></span></button>`:''}
       <div class="row" style="justify-content:center"><button class="btn big pb-btn" onclick="photoShoot()">📸 記念撮影</button>${myIndex()>=0?'<button class="btn cyan big" onclick="openResultCard()">画像カード</button><button class="btn big" onclick="shareResult()">テキストでシェア</button>':''}${G.online&&!G.host?'<span class="note">ホストの操作を待っています</span><button class="btn big" onclick="leaveRoom()">退出</button>':`<button class="btn gold big pulse" onclick="restartGame()">もう一戦！</button><button class="btn big" onclick="quit()">${G.online?'ロビーへ':'タイトルへ'}</button>`}</div></section>
     ${prdNote()}${pcNewPanel()}${mcStripPanel()}${endTalk()}${mioFinal()}${autoDiffNote()}${bondUpPanel()}${cgUpPanel()}${mailFinPanel()}${townFinPanel()}${recBrokePanel()}${goalPanel()}${labWinPanel()}${G.partyGot?`<section class="trwin" style="--rc:#ff9ad9"><span class="rva">🎉</span><span><span class="label">PARTY</span><b>みんなで遊んだボーナス</b><span class="note">この端末に +${G.partyGot.coin}コイン・+${G.partyGot.xp}XP（みんなで${G.partyGot.n}回目）</span></span></section>`:''}${boardPanel()}${G.reward&&G.reward.wm&&G.reward.wm.cleared.length?`<section class="trwin" style="--rc:#a77bff"><span class="rva">📅</span><span><span class="label">WEEKLY MISSION</span><b>${G.reward.wm.cleared.map(esc).join('・')} 達成！</b><span class="note">週間ミッション +${G.reward.wm.coin}コイン</span></span></section>`:''}${G.reward&&G.reward.luck?`<section class="trwin" style="--rc:var(--i${G.reward.luck.ind})"><span class="rva">🍀</span><span><span class="label">LUCKY</span><b>ラッキー産業で独占！</b><span class="note">今日のラッキー産業「${IND[G.reward.luck.ind]}」で独占して +${G.reward.luck.coin}コイン</span></span></section>`:''}${seasonWin()}${G.reward&&G.reward.trb?`<section class="trwin" style="--rc:${CHARS[G.reward.trk].c}"><span class="rva">${chIc(CHARS[G.reward.trk])}</span><span><span class="label">TODAY'S RIVAL</span><b>${G.reward.trk}を撃破！</b><span class="note">今日のライバルボーナス +${G.reward.trb}コイン</span></span></section>`:''}
-    ${rpyBtn()}${plbPanel()}${ifvPanel()}${ocnPanel()}${chrPanel()}${kzuPanel()}${fsec('fin-co','🏢','会社と ことば',gchPanel()+kgsPanel()+shrPanel()+kssPanel()+'<div id="mnaBox">'+mnaPanel()+'</div>'+ktbPanel()+'<div id="ksoBox">'+ksoPanel()+'</div>'+'<div id="kovBox">'+kovPanel()+'</div>')}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
+    ${rpyBtn()}${plbPanel()}${ifvPanel()}${ocnPanel()}${chrPanel()}${kzuPanel()}${fsec('fin-co','🏢','会社と ことば',gchPanel()+kgsPanel()+shrPanel()+kssPanel()+'<div id="mnaBox">'+mnaPanel()+'</div>'+ktbPanel()+'<div id="ksoBox">'+ksoPanel()+'</div>'+'<div id="kovBox">'+kovPanel()+'</div>'+'<div id="kfkBox">'+kfkPanel()+'</div>')}${groFin()}${mskFinPanel()}${ewdPanel()}${chalPanel()}${ordPanel()}
     ${rewardPanel()}
     ${fbPanel()}
     ${finNav()}
