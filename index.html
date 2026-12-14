@@ -29,7 +29,8 @@
 </head>
 <body><title>AZAKEI MARKET</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&family=IBM+Plex+Mono:wght@500;600&family=Shippori+Mincho+B1:wght@800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&family=IBM+Plex+Mono:wght@500;600&family=Shippori+Mincho+B1:wght@800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&family=IBM+Plex+Mono:wght@500;600&family=Shippori+Mincho+B1:wght@800&display=swap"></noscript>
 <style>
 :root{
   color-scheme:dark;
@@ -7526,6 +7527,9 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .kmb-open{margin-top:10px;animation:kmbIn .35s cubic-bezier(.2,1,.4,1) both;scroll-margin-top:70px}
 @keyframes kmbIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}@keyframes kmbNew{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.kmb-c i,.kmb-open{animation:none}}
+.kup{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:99px;background:#1d2238;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgb(0 0 0 / .45),inset 0 0 0 1px rgb(255 216 74 / .5);animation:kupIn .4s cubic-bezier(.2,1.4,.4,1) both;white-space:nowrap}
+.kup-go{border:0;border-radius:99px;padding:6px 12px;font:inherit;font-weight:800;background:#ffd84a;color:#3a2600;cursor:pointer}.kup-x{border:0;background:none;color:inherit;opacity:.6;font-size:16px;padding:2px 6px;cursor:pointer}
+@keyframes kupIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -13423,7 +13427,7 @@ function start(data){
   if(G){ if(G.phase==='countdown') G.phase='choose'; if(['count','intro','vs','flip','ceremony'].includes(G.ov)) G.ov=null; }
   splash();
   fxSize(); bgInit(); render(); renderSheet(); boothArm();
-  if(!IN_CLAUDE && 'serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});   // 公開版：一度ひらけばオフラインでも遊べる
+  if(!IN_CLAUDE && 'serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{}); try{ navigator.serviceWorker.addEventListener('message',e=>{ if(e.data==='azk-updated') kupShow(); }); }catch(e){}   // 公開版：一度ひらけばオフラインでも遊べる
   if(firstRun){ save('azakei-tut',1); setTimeout(openTutorial,600); }
   if(S.prof && S.prof.coinFix===1 && !G){ S.prof.coinFix=2; saveProfile(); setTimeout(()=>toast(`コインの記録が壊れていたので、${S.prof.coin}コインに戻しました`),1600); }
 }
@@ -14762,6 +14766,9 @@ function kmbPanel(){ try{ if(!G||!G.players||myIndex()<0) return ''; const X=kmb
   return fsec('fin-co','📚','今日の まなび',`<p class="kmb-lead">この 試合に ぴったりの ${X.p.length}つを えらんだよ</p>${picks}<div id="kmbDr">${kmbDrawer()}</div>`); }catch(e){ return ''; } }
 function kmbOpen(id){ if(!G||!G.kmb) return; G.kmb.o=G.kmb.o===id?null:id; if(G.kmb.o) kmbMark(id); sfx('click'); try{ haptic(8); }catch(e){}
   const b=document.getElementById('kmbDr'); if(b) b.innerHTML=kmbDrawer(); const o=document.getElementById('kmbOpenBox'); if(o) o.scrollIntoView({behavior:'smooth',block:'start'}); }
+function kupShow(){ if(document.getElementById('kupBar')) return; const d=document.createElement('div'); d.id='kupBar'; d.className='kup'; d.setAttribute('role','status');
+  d.innerHTML='<span>✨ 新しい版が とどいたよ</span><button type="button" class="kup-go">更新する</button><button type="button" class="kup-x" aria-label="あとで">×</button>';
+  d.querySelector('.kup-go').onclick=()=>location.reload(); d.querySelector('.kup-x').onclick=()=>d.remove(); document.body.appendChild(d); }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
