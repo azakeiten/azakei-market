@@ -7530,6 +7530,15 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .kup{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:99px;background:#1d2238;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgb(0 0 0 / .45),inset 0 0 0 1px rgb(255 216 74 / .5);animation:kupIn .4s cubic-bezier(.2,1.4,.4,1) both;white-space:nowrap}
 .kup-go{border:0;border-radius:99px;padding:6px 12px;font:inherit;font-weight:800;background:#ffd84a;color:#3a2600;cursor:pointer}.kup-x{border:0;background:none;color:inherit;opacity:.6;font-size:16px;padding:2px 6px;cursor:pointer}
 @keyframes kupIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.kfr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:4px 2px 2px}
+.kfr-mio{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#ffe3f0,#ff9ad0);box-shadow:0 6px 18px rgb(255 122 184 / .4);animation:kfrHop 1.8s ease-in-out infinite;font-size:44px;overflow:hidden}.kfr-mio svg{width:92%;height:92%}
+.kfr-h{margin:2px 0 0;font-size:19px;line-height:1.35}.kfr-h b{color:#ffd84a;white-space:nowrap}.kfr-l{margin:0;font-size:13px;line-height:1.6;opacity:.85}
+.kfr-r{list-style:none;margin:2px 0;padding:0;width:100%;display:flex;flex-direction:column;gap:6px;text-align:left}
+.kfr-r li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgb(255 255 255 / .07);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .12);animation:kfrIn .45s cubic-bezier(.2,1.3,.4,1) both;animation-delay:var(--d)}
+.kfr-r li>span{font-size:26px;flex:none}.kfr-r b{display:block;font-size:14px}.kfr-r small{display:block;font-size:11.5px;opacity:.72;line-height:1.45}
+.kfr-go{width:100%;margin-top:4px;flex-direction:column;line-height:1.3}.kfr-go small{display:block;font-size:11px;font-weight:700;opacity:.85}.kfr-rd{width:100%}
+@keyframes kfrIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes kfrHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.kfr-mio,.kfr-r li{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -13428,7 +13437,7 @@ function start(data){
   splash();
   fxSize(); bgInit(); render(); renderSheet(); boothArm();
   if(!IN_CLAUDE && 'serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{}); try{ navigator.serviceWorker.addEventListener('message',e=>{ if(e.data==='azk-updated') kupShow(); }); }catch(e){}   // 公開版：一度ひらけばオフラインでも遊べる
-  if(firstRun){ save('azakei-tut',1); setTimeout(openTutorial,600); }
+  if(firstRun){ save('azakei-tut',1); setTimeout(()=>openSheet('kfr'),600); }   // はじめての人：6ページの説明ではなく、1画面の あいさつ → すぐ練習試合
   if(S.prof && S.prof.coinFix===1 && !G){ S.prof.coinFix=2; saveProfile(); setTimeout(()=>toast(`コインの記録が壊れていたので、${S.prof.coin}コインに戻しました`),1600); }
 }
 window.addEventListener('resize', fxSize);
@@ -14769,6 +14778,13 @@ function kmbOpen(id){ if(!G||!G.kmb) return; G.kmb.o=G.kmb.o===id?null:id; if(G.
 function kupShow(){ if(document.getElementById('kupBar')) return; const d=document.createElement('div'); d.id='kupBar'; d.className='kup'; d.setAttribute('role','status');
   d.innerHTML='<span>✨ 新しい版が とどいたよ</span><button type="button" class="kup-go">更新する</button><button type="button" class="kup-x" aria-label="あとで">×</button>';
   d.querySelector('.kup-go').onclick=()=>location.reload(); d.querySelector('.kup-x').onclick=()=>d.remove(); document.body.appendChild(d); }
+function kfrBody(){ const mio=(typeof FACE!=='undefined'&&FACE[GUIDE.n])?face(GUIDE.n,null,'happy'):'🙂';
+  const R=[['📰','NEWSで 点数が きまる','「旅行ブーム」なら 運輸が +3'],['🃏','6枚から 1枚 えらんで 出す','みんな 同時に。1度 出した 札は もう 使えない'],['✨','だれとも 被らなければ ボーナス','読み合いが このゲームの いちばんの 楽しさ']];
+  return `<div class="kfr"><div class="kfr-mio">${mio}</div><h3 class="kfr-h">ようこそ！ <b>AZAKEI MARKET</b> へ</h3>
+    <p class="kfr-l">ルールは 遊びながら ミオが 1つずつ 教えるよ。おぼえるのは この 3つだけ！</p>
+    <ol class="kfr-r">${R.map((r,i)=>`<li style="--d:${(i*.12+.15).toFixed(2)}s"><span>${r[0]}</span><div><b>${r[1]}</b><small>${r[2]}</small></div></li>`).join('')}</ol>
+    <button class="btn go big kfr-go" onclick="closeSheet();startPractice()">▶ すぐ 練習試合を はじめる <small>（約3分・ミオと いっしょ）</small></button>
+    <button class="btn ghost kfr-rd" onclick="openTutorial()">📖 先に 遊び方を 読む（1分）</button></div>`; }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -15301,6 +15317,7 @@ function renderSheet(){
   else if(k==='xfer') body=xferBody();
   else if(k==='duelnew') body=duelNewBody();
   else if(k==='tutorial') body=tutorialBody();
+  else if(k==='kfr') body=kfrBody();
   else if(k==='card') body=cardSheetBody();
   else if(k==='longtut') body=longTutBody();
   else if(k==='login') body=loginBody();
