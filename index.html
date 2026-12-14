@@ -22684,7 +22684,7 @@ function rulesView(){
       <p class="note">独占ボーナスは「+3と次に高い点の差」より大きくしないと、ずらす意味がなくなります（いまの得点表なら+2）。</p></section>
     <section class="panel"><div class="row spread"><h3>クラシックの得点表を編集</h3><span class="note">金色の枠はβ2原案から変えたマス</span></div>
       ${scoreTable(true)}<p class="note">変更はこのブラウザに保存されます。変えたら「ラボ」で確かめられます。</p></section>`;
-  if(tab==='book') body=`<section class="panel dlmain"><span class="dlmain-tag">🖨️ 本番の 印刷は これ</span><h3>印刷用カードセット（PDF）</h3><p class="note">実際に印刷して遊ぶカードです。おもて → そのうら の順に並んでいるので、そのまま「両面印刷」で刷れます（長辺とじ・短辺とじ どちらでも そろいます）。刷ったら、トンボ（角の線）に合わせて切ってください。</p>
+  if(tab==='book') body=`<section class="panel dlmain"><span class="dlmain-tag">🖨️ 本番の 印刷は これ</span><h3>印刷用カードセット（PDF）</h3><p class="note">実際に印刷して遊ぶカードです。おもて → そのうら の順に並んでいるので、そのまま「両面印刷」で刷れます（長辺とじ・短辺とじ どちらでも そろいます）。はじめに 1〜2ページ目だけ 試し刷りして、うら面の 5cm ものさしが ちょうど 5cm か（倍率は「実寸・100%」）、光に すかして おもての ＋ が 赤い ○ に 入るかを 確かめてから 全部 刷ると安心です。刷ったら、トンボ（角の線）に合わせて切ってください。カードと カードの あいだは 3mm あるので、1本ずつ 2回 切ります。</p>
       <div class="dlrow"><button class="dl dlmain-b" onclick="downloadBook('machi')"><span class="dlic">PDF</span><span><b>${BOOKS.machi.title}</b><span class="note">${BOOKS.machi.sub}</span></span></button></div></section>
     <section class="panel"><h3>ルールブック（PDF）</h3><p class="note">印刷して遊べるPDFです。カードを手作りするときの得点表や、歴史モードの年表チェックシートも入っています。</p>
       <div class="dlrow">${['classic','history','long','future'].map(k=>`<button class="dl${k==='history'?' hist':k==='long'?' long':k==='future'?' fut':''}" onclick="downloadBook('${k}')"><span class="dlic">PDF</span><span><b${k==='history'?' style="font-family:var(--serif)"':''}>${BOOKS[k].title}</b><span class="note">${BOOKS[k].sub}</span></span></button>`).join('')}</div>
