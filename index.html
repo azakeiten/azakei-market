@@ -7552,6 +7552,16 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 @keyframes tcdShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
 @keyframes tcdDot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-10px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.tcd,.tcd-n,.tcd-n.op,.tcd-d,.tcd-dots i{animation:none}}
+.gm-lb span em{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-lb span b{flex:none;white-space:nowrap}
+.gfl-a{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;margin-right:3px;border-radius:50%;background:var(--tc);color:#fff;font-size:10px;vertical-align:-3px}
+.gfl-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:12px;background:color-mix(in srgb,var(--gold) 14%,var(--panel));font-weight:800;font-size:13px}
+.gfl-bar .btn{padding:6px 12px;font-size:13px;min-height:0}
+.gm-rvl .gm-lane{animation-name:gflFlip;animation-duration:.55s}
+@keyframes gflFlip{0%{transform:perspective(500px) rotateY(90deg) scale(.9);opacity:.2;filter:brightness(2)}60%{transform:perspective(500px) rotateY(-12deg) scale(1.04);opacity:1}100%{transform:none;filter:none}}
+.gm-rvl .gm-mc{animation:slin .45s var(--gfl,0ms) cubic-bezier(.2,.9,.3,1.2) both}
+.gm-now .gm-lane,.gm-now .gm-lb span,.gm-now .gm-stamp,.gm-now .gm-rise,.gm-now .gm-mc{animation-delay:0s!important}
+@media (prefers-reduced-motion:reduce){.gm-rvl .gm-lane,.gm-rvl .gm-mc{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14827,6 +14837,16 @@ function tcdDrum(){
   sfx('drum'); haptic(20);
   setTimeout(()=>{ tcdEnd(); if(GM===g) gmOpenUp(); }, reduced()?300:1300);
 }
+const GFL_STEP=400;
+function gflD(c){ return (typeof reduced==='function' && reduced()) || (GM && GM.gflNow) ? 0 : 250+c*GFL_STEP; }
+let GFL_T=[];
+function gflSfx(cnt){
+  GFL_T.forEach(clearTimeout); GFL_T=[]; if(reduced()){ sfx(cnt.some(k=>k===1)?'coin':'buzz'); return; }
+  const g=GM;
+  cnt.forEach((k,c)=>GFL_T.push(setTimeout(()=>{ if(GM!==g || GM.phase!=='reveal' || GM.gflNow) return; sfx(k===0?'tick':k===1?'coin':'buzz'); haptic(k===1?25:k>1?15:4); }, gflD(c)+120)));
+  GFL_T.push(setTimeout(()=>{ if(GM===g && GM.phase==='reveal' && !GM.gflNow){ GM.gflNow=true; const b=document.querySelector('.gfl-bar'); if(b) b.innerHTML='<span>✅ ぜんぶ めくったよ</span>'; } }, gflD(6)+600));
+}
+function gflSkip(){ if(!GM || GM.phase!=='reveal') return; GFL_T.forEach(clearTimeout); GFL_T=[]; GM.gflNow=true; sfx('click'); render(); }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19635,7 +19655,7 @@ function gmResolve(){
   const x2 = GM.b4 && gmFinal() ? 2 : 1;
   GM.last=GM.teams.map(t=>{ const b=C.table[n][t.pick], k=cnt[t.pick], v=gain(C,b,k)*x2; t.score+=v; if(k===1) t.uniq++; t.hand=t.hand.filter(c=>c!==t.pick); t.hist.push(t.score); return {c:t.pick,k,v}; });
   GM.log.push({n, x2, res:GM.last.slice(), cnt:cnt.slice()});
-  GM.cnt=cnt; GM.phase='reveal'; sfx('open'); setTimeout(()=>{ if(GM&&GM.phase==='reveal'){ sfx(cnt.some(k=>k===1)?'coin':'buzz'); } },500); render(); scrollTo(0,0);
+  GM.cnt=cnt; GM.phase='reveal'; sfx('open'); GM.gflNow=false; gflSfx(cnt); render(); scrollTo(0,0);
 }
 function gmNext(){ if(gmFinal()){ GM.phase='final'; sfx('fanfare'); setTimeout(()=>{ try{ confetti(); }catch(e){} },200); render(); scrollTo(0,0); return; } GM.turn++; gmNews(); }
 function gmQuit(){ clearInterval(GM_T); tcdWake(false); GM=null; go('home'); }
@@ -19644,7 +19664,7 @@ function gmPayout(n){ const r=GM.cfg.table[n], mx=Math.max(...r); return `<div c
 function gmBoard(){
   const rv=GM.phase==='reveal', prev=rv?gmRankAt(GM.turn):null;
   return `<div class="gm-score">${gmRank().map(({t,i,r},j)=>{ const mv=rv?prev[i]-r:0, g=rv?GM.last[i].v:null;
-    return `<div style="--tc:${t.c};--d:${rv?900+j*70:0}ms" class="${rv?'gm-rise':''}"><span class="gm-rk">${r}</span><span class="gm-ani">${t.a}</span><b>${esc(t.name)}</b>${mv>0?`<span class="gm-mv up">▲${mv}</span>`:mv<0?`<span class="gm-mv dn">▼${-mv}</span>`:''}${g!=null?`<span class="gm-gain ${g>0?'p':g<0?'n':''}">${sgn(g)}</span>`:''}<span class="gm-pt">${t.score}<small>pt</small></span></div>`; }).join('')}</div>`; }
+    return `<div style="--tc:${t.c};--d:${rv?gflD(6)+j*80:0}ms" class="${rv?'gm-rise':''}"><span class="gm-rk">${r}</span><span class="gm-ani">${t.a}</span><b>${esc(t.name)}</b>${mv>0?`<span class="gm-mv up">▲${mv}</span>`:mv<0?`<span class="gm-mv dn">▼${-mv}</span>`:''}${g!=null?`<span class="gm-gain ${g>0?'p':g<0?'n':''}">${sgn(g)}</span>`:''}<span class="gm-pt">${t.score}<small>pt</small></span></div>`; }).join('')}</div>`; }
 function gmRankAt(k){ const v=GM.teams.map(t=>t.hist[Math.min(k,t.hist.length-1)]); return v.map(x=>1+v.filter(y=>y>x).length); }
 function gmHands(){ return `<section class="panel gm-hand"><div class="row spread"><h3>🃏 のこりの手札</h3><span class="note">使った産業はもう出せない</span></div>
   ${GM.teams.map(t=>`<div class="gm-hrow" style="--tc:${t.c}"><span class="gm-ani">${t.a}</span><b>${esc(t.name)}</b><div>${IND.map((d,c)=>`<i class="${t.hand.includes(c)?'':'used'}" style="--c:var(--i${c})" title="${d}">${svg(c,2.2)}</i>`).join('')}</div></div>`).join('')}</section>`; }
@@ -19688,7 +19708,7 @@ function gmMC(){
     t = mono.length ? `${mono.length===T.length?'全員バラバラ！ みんな独占だ！':mono.length>3?`${mono.length}${gn()}が独占！`:`${mono.map(a=>`「${a.name}」`).join('')}が独占！`} いちばん稼いだのは「${best.a.name}」（${sgn(best.v)}）！` : '今回は独占なし！ みんな被っちゃった…'; m = mono.length?'happy':'shock';
   } else if(GM.phase==='final'){ const w=gmRank().filter(x=>x.r===1); t=`優勝は${w.map(x=>`「${x.t.name}」`).join('・')}！ おめでとう！ 下の「ふりかえりの問い」で「なぜ？」も話してみよう。`; m='happy'; }
   if(!t) return '';
-  const key=GM.phase+':'+GM.turn; if(GM.mcKey!==key){ GM.mcKey=key; setTimeout(()=>voice(k,t),250); }
+  const key=GM.phase+':'+GM.turn; if(GM.mcKey!==key){ GM.mcKey=key; setTimeout(()=>voice(k,t),GM.phase==='reveal'&&!GM.gflNow&&!reduced()?gflD(6)+200:250); }
   return `<div class="gm-mc" style="--rc:${CHARS[k].c}" aria-live="polite"><span class="gm-mcf">${face(k,null,m)}</span><p><b>${k}</b>${esc(t)}</p></div>`;
 }
 function gmView(){
@@ -19725,8 +19745,8 @@ function gmView(){
     return `<div class="col gm">${top}${gmMC()}<section class="gm-news ann"><span class="gm-k"><i>🔔</i>15:30 大引け速報</span><b class="gm-h">${esc(gmNm(real))}！</b><p>${esc(gmDesc(real))}</p>${gmPayout(real)}</section><button class="btn go huge" onclick="gmResolve()">結果を見る（点数2倍）</button></div>`; }
   if(GM.phase==='reveal'){
     const lanes=IND.map((d,c)=>{ const who=T.map((t,i)=>({t,i})).filter(x=>x.t.pick===c), k=who.length;
-      return `<div class="gm-lane${k===0?' empty':k===1?' mono':' hit'}" style="--c:var(--i${c});--d:${c*90}ms"><div class="gm-lh">${svg(c,2.2)}${d}</div><div class="gm-lb">${who.map((x,j)=>`<span style="--tc:${x.t.c};--d:${300+c*90+j*60}ms">${x.t.a} ${esc(x.t.name)} <b>${sgn(GM.last[x.i].v)}</b></span>`).join('')}</div><div class="gm-lf">${k===0?'—':k===1?'独占！':`${k}${gn()}で被り`}</div>${k===1?'<i class="gm-stamp">独占</i>':''}</div>`; }).join('');
-    return `<div class="col gm">${top}${gmMC()}<section class="gm-news gm-mini"><b class="gm-h">${esc(gmNm(n))}</b>${GM.b4&&gmFinal()?'<span class="gm-x2">×2</span>':''}</section><div class="gm-lanes">${lanes}</div>${gmBoard()}
+      return `<div class="gm-lane${k===0?' empty':k===1?' mono':' hit'}" style="--c:var(--i${c});--d:${gflD(c)}ms"><div class="gm-lh">${svg(c,2.2)}${d}</div><div class="gm-lb">${who.map((x,j)=>`<span style="--tc:${x.t.c};--d:${gflD(c)+220+j*70}ms"><em><i class="gfl-a">${x.t.a}</i>${esc(x.t.name)}</em><b>${sgn(GM.last[x.i].v)}</b></span>`).join('')}</div><div class="gm-lf">${k===0?'—':k===1?'独占！':`${k}${gn()}で被り`}</div>${k===1?'<i class="gm-stamp">独占</i>':''}</div>`; }).join('');
+    return `<div class="col gm gm-rvl${GM.gflNow?' gm-now':''}" style="--gfl:${gflD(6)}ms">${top}${gmMC()}<div class="gfl-bar"><span>${GM.gflNow?'✅ ぜんぶ めくったよ':'🃏 1つずつ めくっているよ…'}</span>${GM.gflNow?'':'<button class="btn ghost" onclick="gflSkip()">すぐ見る ⏩</button>'}</div><section class="gm-news gm-mini"><b class="gm-h">${esc(gmNm(n))}</b>${GM.b4&&gmFinal()?'<span class="gm-x2">×2</span>':''}</section><div class="gm-lanes">${lanes}</div>${gmBoard()}
       <button class="btn gold huge" onclick="gmNext()">${gmFinal()?'最終結果へ':'次のターンへ'}</button></div>`;
   }
   const R=gmRank(), w=R.filter(x=>x.r===1);
