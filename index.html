@@ -7585,6 +7585,30 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .gm-top .btn{flex:none}.gm-top .label{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:360px){.lob-sub .btn{min-width:0;font-size:12px;letter-spacing:0;padding-left:4px!important;padding-right:4px!important;white-space:normal;line-height:1.2}}
 @media (max-width:370px){.gm-row{gap:5px;padding:6px 6px}.gm-row>b{width:50px;font-size:12px}.gm-row>div{gap:3px}.gm-row button{height:36px}.gm-row button svg{width:18px;height:18px}.gm-top{gap:6px}.gm-top .label{display:none}}
+.lch{border:2px solid #ff7a3a;background:linear-gradient(180deg,#fff4ea,#fff);padding:12px 12px 10px}
+.lch-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.lch-hd b{background:linear-gradient(90deg,#ff4d2e,#ff9a2e);color:#fff;border-radius:999px;padding:3px 12px;font-size:15px;box-shadow:0 2px 0 #b8341a}
+.lch-hd span{flex:1;white-space:nowrap;font-weight:700;font-size:14px;color:#6b3a1a}.lch-hd em{font-style:normal;font-size:18px;color:#e2361a}
+.lch-list{display:grid;gap:6px}
+.lch-sub{flex-basis:100%;font-size:11px;color:#8a6a50}
+.lch-r .gm-ani{color:var(--tc)}
+.lch-r{display:grid;color:#3a2410;grid-template-columns:22px 26px minmax(0,1fr) auto;grid-template-areas:"rk ani nm gap" "rk ani tag mx";align-items:center;column-gap:6px;row-gap:1px;padding:6px 8px;border-radius:12px;background:#fff;border-left:5px solid var(--tc);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.lch-r .lch-rk{grid-area:rk;font-weight:900;font-size:18px;text-align:center}
+.lch-r .gm-ani{grid-area:ani;font-size:20px}
+.lch-r>b{grid-area:nm;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lch-gap{grid-area:gap;font-size:12px;font-weight:700;text-align:right;white-space:nowrap}.lch-gap em{font-style:normal;font-size:17px;color:#e2361a}
+.lch-tag{grid-area:tag;font-size:12px;font-weight:800;white-space:nowrap}
+.lch-r small{grid-area:mx;font-size:11px;color:#666;text-align:right;white-space:nowrap}
+.lch-r.lead{background:linear-gradient(90deg,#fff7d6,#fff)}.lch-r.lead .lch-tag{color:#a06a00}
+.lch-r.can{background:linear-gradient(90deg,#ffe6dc,#fff);animation:lchPulse 1.6s ease-in-out infinite}.lch-r.can .lch-tag{color:#e2361a}
+.lch-r.up .lch-tag{color:#3a7a3a}
+.lch-note{margin:8px 2px 0;font-size:11.5px;color:#7a5a40;line-height:1.5}
+@keyframes lchPulse{50%{box-shadow:0 0 0 3px rgba(255,90,40,.25)}}
+.tcd.lch-ov{background:radial-gradient(circle at 50% 42%,#ff9a2e,#c8261a 55%,rgba(40,0,0,.97));cursor:pointer}
+.lch-big{display:block;white-space:nowrap;font:900 clamp(40px,12.5vw,110px)/1.1 'M PLUS Rounded 1c',system-ui,sans-serif;text-shadow:0 6px 0 rgba(0,0,0,.3),0 0 40px rgba(255,220,80,.7);animation:tcdPop .7s cubic-bezier(.2,1.6,.4,1) both}
+.lch-sp p{font-weight:800;font-size:clamp(16px,4.6vw,24px);line-height:1.6;margin:14px 16px 0;animation:tcdIn .4s .5s both}.lch-sp em{font-style:normal;color:#ffe27a;font-size:1.3em}
+.lch-tap{display:inline-block;margin-top:18px;font-size:13px;opacity:.75;animation:tcdIn .4s 1s both}
+@media (prefers-reduced-motion:reduce){.lch-r.can{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -9646,10 +9670,15 @@ const T2=[[3,3,-2,-1,-3,0],[0,3,1,1,0,3],[3,0,2,0,3,-1],[0,1,3,3,2,1],[1,0,-1,3,
 const WHY=['石油や電気の値段が一気に上がった！','株や土地の値段がぐんぐん上がっている！','国が道路・鉄道・発電所にお金を注ぎこんだ！','みんながどんどん買い物している！','旅行に出かける人が急にふえた！','仕事も暮らしもデジタルに切りかわっている！',
   '石油や鉱山の会社の株が大人気！','円の価値が下がって、外国から見て日本が「安く」なった！','好きなアイドルやキャラを応援する「推し活」が大流行！','CO2をへらすための投資が世界中で始まった！','スマホ決済やネット銀行が一気に広がった！','ネット通販で大セールが始まった！',
   'AI（人工知能）がいろんな仕事で使われはじめた！','記録的な暑さで、毎日が真夏日！','円の価値が上がって、外国のものが「安く」なった！','外国からの観光客が、どっと日本にやってきた！','電気自動車（EV）が一気に広がりはじめた！','みんなが「投資」を始める投資ブームが来た！'];
+const NCX_N=['物価高','半導体ラッシュ','人手不足','万博開催','新作ゲーム機','貿易ブーム'];
+const NCX_T=[[3,3,0,-1,-1,0],[3,1,3,0,1,-1],[0,1,3,-1,-2,3],[1,0,0,3,3,2],[-1,0,2,3,-1,3],[0,3,1,0,3,-1]];
+const NCX_W=['食べ物も電気も、モノの値段がどんどん上がっている！','あちこちで、半導体の工場がつぎつぎ建っている！','どこの会社も「はたらく人が足りない！」','世界中の国が集まる「万博（ばんぱく）」が開かれた！','大人気ゲーム機の新作が発売された！','外国との売り買い（貿易）が、さかんになった！'];
+const ncxNm = k => NEWS[k]||NCX_N[k-18]||'';
 const isEX = k => k>=6;
 const T=(x,y,t,sz,fill,o)=>`<text x="${x}" y="${y}" font-family="${o&&o.f||'M PLUS Rounded 1c, sans-serif'}" font-weight="${o&&o.w||800}" font-size="${sz}" fill="${fill}"${o&&o.a?` text-anchor="${o.a}"`:''}${o&&o.ls?` letter-spacing="${o.ls}"`:''}>${t}</text>`;
 const arrowUp=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -40 L28 -6 H12 V40 H-12 V-6 H-28Z" fill="${c}" stroke="#fff" stroke-width="4"/>`;
 function scene(k){ /* 画面の中の絵（0..562 × 0..338） */
+  if(k>=18){ let a=''; try{ a=newsArtAuto(NCX_N[k-18],NCX_T[k-18]).replace('<svg class="nart"','<svg x="31" y="14" width="500" height="320"'); }catch(e){} return R(0,0,562,338,['#ffe0c8','#d8ecff','#e6e0ff','#fff0c8','#e0f8e8','#d8f0ff'][k-18])+`<g color="#2a2640">${a}</g>`; }   /* v404: 時事パック2は部品の挿し絵で */
   let s=R(0,0,562,338,['#ffb36a','#8fd0ff','#9fd8ff','#ffd6e6','#7fc8ff','#1d2160','#ffd08a','#bfe4ff','#2a1a50','#bff0c8','#d8e4ff','#ffe0ec','#141c48','#ffb070','#c8f0ff','#ffe9c4','#c8ffe6','#e8f0ff'][k]);
   const big=(x,y,t,sz,c)=>T(x,y,t,sz,c,{a:'middle',f:'Dela Gothic One, sans-serif',w:400});
   const arrowDn=(x,y,sc,c)=>arrowUp(x,y,sc,c).replace('scale(','rotate(180) scale(');
@@ -9712,13 +9741,13 @@ const wrapTx=(t,n)=>{ const out=[]; let s=t; while(s.length>n){ let k=n; const p
     if(s.length-k<=2) k=s.length;   /* 2文字だけ残るなら前の行にくっつける */
     out.push(s.slice(0,k)); s=s.slice(k); } if(s) out.push(s); return out; };
 function newsCard(k,b,round){
-  const B=b*10, id='n'+k+'b'+b+(round?'r':'')+Math.round(rnd()*1e6), vals=T2[k];
+  const B=b*10, id='n'+k+'b'+b+(round?'r':'')+Math.round(rnd()*1e6), vals=T2[k]||NCX_T[k-18];
   const chip=(c,j)=>{ const v=vals[c], x=40+(j%2)*285, y=600+Math.floor(j/2)*80, hot=v>=3;
     return `<g transform="translate(${x} ${y})">${R(0,0,265,68,hot?'#fff3c4':'#ffffff',16)}${hot?R(0,0,265,68,'none',16).replace('fill="none"','fill="none" stroke="#eab520" stroke-width="4"'):R(0,0,265,68,'none',16).replace('fill="none"','fill="none" stroke="#e8e0cc" stroke-width="2"')}
       <circle cx="36" cy="34" r="24" fill="${IND[c].c}"/><g transform="translate(19 17) scale(1.42)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICON[c]}</g>
       ${T(72,44,IND[c].n,IND[c].n.length>3?21:24,'#2a2640')}${T(250,50,v>0?'+'+v:v===0?'±0':'−'+(-v),38,v>=3?'#c48a00':v>0?'#1d8a4a':v<0?'#d61f45':'#8a8498',{a:'end',f:'Dela Gothic One, sans-serif',w:400})}</g>`; };
-  const lines=wrapTx(WHY[k],22);
-  return `<svg viewBox="${-B} ${-B} ${W+2*B} ${CH+2*B}" width="${63+2*b}mm" height="${88+2*b}mm" role="img" aria-label="NEWS ${NEWS[k]}">
+  const lines=wrapTx(WHY[k]||NCX_W[k-18]||'',22);
+  return `<svg viewBox="${-B} ${-B} ${W+2*B} ${CH+2*B}" width="${63+2*b}mm" height="${88+2*b}mm" role="img" aria-label="NEWS ${ncxNm(k)}">
     <defs><clipPath id="${id}s"><rect x="34" y="34" width="562" height="338" rx="18"/></clipPath>${round?`<clipPath id="${id}r"><rect width="${W}" height="${CH}" rx="34"/></clipPath>`:''}</defs>
     <g ${round?`clip-path="url(#${id}r)"`:''}>
       <rect x="${-B}" y="${-B}" width="${W+2*B}" height="${CH+2*B}" fill="#fffaf0"/>
@@ -9729,10 +9758,10 @@ function newsCard(k,b,round){
       ${T(578,76,'AZAKEI NEWS',16,'#ffffff',{a:'end',ls:2}).replace('fill="#ffffff"','fill="#ffffff" opacity=".85"')}
       <rect x="${-B}" y="388" width="${W+2*B}" height="82" fill="#e8364a"/>
       ${R(34,400,96,58,'#ffffff',8)}${T(82,441,'速報',28,'#e8364a',{a:'middle',f:'Dela Gothic One, sans-serif',w:400})}
-      ${T(148,447,NEWS[k],isEX(k)?(NEWS[k].length>6?36:42):(NEWS[k].length>7?40:48),'#ffffff',{f:'Dela Gothic One, sans-serif',w:400})}
+      ${T(148,447,ncxNm(k),isEX(k)?(ncxNm(k).length>6?36:42):(ncxNm(k).length>7?40:48),'#ffffff',{f:'Dela Gothic One, sans-serif',w:400})}
       ${lines.map((l,j)=>T(40,520+j*32,l,24,'#3a3550',{w:700})).join('')}
       ${[0,1,2,3,4,5].map((c,j)=>chip(c,j)).join('')}
-      ${T(40,858,'だれとも被らなければ　独占 +2',19,'#7a7290')}${T(W-36,858,isEX(k)?`EX ${k-5}/12`:`CLASSIC ${k+1}/6`,15,'#b0a890',{a:'end',ls:2})}
+      ${T(40,858,'だれとも被らなければ　独占 +2',19,'#7a7290')}${T(W-36,858,isEX(k)?(k>=18?`EX+ ${k-17}/6`:`EX ${k-5}/12`):`CLASSIC ${k+1}/6`,15,'#b0a890',{a:'end',ls:2})}
       ${isEX(k)?`<g transform="translate(486 400)">${R(0,0,110,58,'#ffc83a',10)}${T(55,41,'EX',32,'#5a3a00',{a:'middle',f:'Dela Gothic One, sans-serif',w:400})}</g>`:''}
     </g>${round?`<rect width="${W}" height="${CH}" rx="34" fill="none" stroke="#00000022" stroke-width="2"/>`:''}</svg>`;
 }
@@ -14947,6 +14976,36 @@ async function hsjSave(){
     await dl.save({filename:name, data:await blob.arrayBuffer()}); toast('表彰状を保存しました');
   }catch(e){ if(e && e.code==='declined') return; toast('保存できませんでした'); }
 }
+function lchCalc(){
+  const C=GM.cfg, T=GM.teams, N=T.length, x2=GM.b4?2:1, ns=GM.hidden||[GM.deck[GM.turn]];
+  const vals=(t,ks)=>t.hand.flatMap(c=>ns.flatMap(n=>ks.map(k=>gain(C,C.table[n][c],k)*x2)));
+  const best=t=>t.hand.length?Math.max(...vals(t,[1])):0;
+  const worst=t=>t.hand.length?Math.min(...vals(t,Array.from({length:N},(_,k)=>k+1))):0;
+  const R=gmRank(), top=R[0].t.score, leads=R.filter(x=>x.t.score===top);
+  const lw=Math.max(...leads.map(x=>worst(x.t)));   /* 首位がいちばん悪くても取れる点（の中で一番高いもの） */
+  return R.map(x=>{ const t=x.t, b=best(t), gap=top-t.score;
+    const st = gap===0 ? 'lead' : (t.score+b >= top+lw ? 'can' : 'up');
+    return {t,i:x.i,r:x.r,gap,b,w:worst(t),st}; });
+}
+function lchPanel(){
+  let L; try{ L=lchCalc(); }catch(e){ return ''; }
+  const nc=L.filter(x=>x.st==='can').length;
+  return `<section class="panel lch"><div class="lch-hd"><b>🔥 ラストターン</b><span>${nc?`逆転チャンス <em>${nc}人</em>`:'首位のにげきり濃厚！？'}</span><small class="lch-sub">最大＝この1枚で取れる いちばん大きい点</small></div>
+    <div class="lch-list">${L.map(x=>`<div class="lch-r ${x.st}" style="--tc:${x.t.c}"><span class="lch-rk">${x.r}</span><span class="gm-ani">${x.t.a}</span><b>${esc(x.t.name)}</b><span class="lch-gap">${x.gap?`あと<em>${x.gap}</em>点`:'首位'}</span><span class="lch-tag">${x.st==='lead'?'👑 にげきれる？':x.st==='can'?'🔥 逆転あり':'📈 順位アップを'}</span><small>最大 ${sgn(x.b)}</small></div>`).join('')}</div>
+    <p class="lch-note">※ のこりの手札${GM.hidden?'と伏せられたNEWS3つ':'とこのNEWS'}から計算した「数字の上での可能性」。${GM.b4?'点数は2倍。':''}ひとりだけの産業（独占）なら ボーナスで大きく伸びるよ。</p></section>`;
+}
+function lchSplash(){
+  if(TCD_BUSY || !GM || reduced()) return; let L; try{ L=lchCalc(); }catch(e){ return; }
+  const g=GM, nc=L.filter(x=>x.st==='can').length, ld=L.filter(x=>x.st==='lead');
+  TCD_BUSY=true;
+  tcdOv(`<div class="tcd-in lch-sp"><small>FINAL TURN</small><b class="lch-big">ラストターン！</b><p>${ld.map(x=>x.t.a+' '+esc(x.t.name)).join('・')} が首位${nc?`<br>逆転の可能性がある人は <em>${nc}人</em>！`:'<br>にげきれるか！？'}</p><span class="lch-tap">タップで すすむ</span></div>`,'lch-ov');
+  const o=document.getElementById('tcdOv'); sfx('drum'); haptic(30);
+  hsjSay(`ラストターン！ ${nc?`逆転の可能性がある人は、${nc}人。`:'首位はにげきれるか！'}`);
+  const done=()=>{ if(document.getElementById('tcdOv')===o) tcdEnd(); };
+  if(o) o.onclick=done;
+  setTimeout(()=>{ if(GM===g) sfx('coin'); }, 700);
+  setTimeout(done, 2600);
+}
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19734,6 +19793,7 @@ function gmNews(){
   GM.teams.forEach(t=>t.pick=null);
   GM.hidden = GM.b4 && gmFinal() ? GM.deck.slice(GM.turn) : null;   /* 大引けサプライズ：最後は伏せたまま */
   GM.phase='news'; sfx('open'); try{ if(!GM.hidden) newsFxSfx(GM.deck[GM.turn]); }catch(e){} render(); scrollTo(0,0);
+  if(gmFinal() && GM.turn) lchSplash();
 }
 function gmTalk(){ GM.phase='talk'; GM.end=Date.now()+GM.talk*1000; clearInterval(GM_T); GM_T=setInterval(gmTick,250); sfx('click'); render(); }
 function gmTick(){
@@ -19833,7 +19893,7 @@ function gmView(){
     const talk = GM.phase==='talk' ? `<div class="gm-timer"><div class="gm-ring" id="gm-ring" style="--p:100%"><b id="gm-t">${GM.talk}</b><small>秒</small></div><p>${GM.unit==='player'?'考えて、1枚選ぼう！ 相談・はったりも自由':'チームで相談！ どの産業を出す？'}</p><p class="gm-hint">💡 ${GM_HINT[(GM.turn*2+(GM.hidden?1:0))%GM_HINT.length]}</p><button class="btn gold big" onclick="gmInput()">相談おわり → 入力へ</button></div>`
       : GM.talk ? `<div class="row" style="justify-content:center;gap:8px"><button class="btn go huge" onclick="gmTalk()">⏱ ${GM.unit==='player'?'タイマー':'相談'}スタート（${GM.talk}秒）</button><button class="btn ghost" onclick="gmInput()">すぐ入力</button></div>`
       : `<div class="gm-timer"><p>${GM.hidden?'NEWSを伏せたまま':'みんな'}、産業カードを1枚、裏向きで出そう</p><button class="btn go huge" onclick="tcdRun(gmInput)">🎬 3・2・1… OPEN！</button><p class="tcd-tip">アプリの「OPEN！」の声で、全員いっせいに表向き！</p></div>`;
-    return `<div class="col gm">${top}${gmMC()}${paper}${talk}${gmBoard()}${GM.turn?gmHands():''}</div>`;
+    return `<div class="col gm">${top}${gmMC()}${paper}${talk}${gmFinal()&&GM.turn?lchPanel():''}${gmBoard()}${GM.turn?gmHands():''}</div>`;
   }
   if(GM.phase==='input'){
     const all=T.every(t=>t.pick!=null);
