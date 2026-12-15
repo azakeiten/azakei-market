@@ -7539,6 +7539,19 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .kfr-go{width:100%;margin-top:4px;flex-direction:column;line-height:1.3}.kfr-go small{display:block;font-size:11px;font-weight:700;opacity:.85}.kfr-rd{width:100%}
 @keyframes kfrIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes kfrHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.kfr-mio,.kfr-r li{animation:none}}
+.tcd{position:fixed;inset:0;z-index:99990;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(40,30,90,.92),rgba(8,6,28,.97));color:#fff;text-align:center;animation:tcdIn .18s ease-out}
+.tcd.flash{background:radial-gradient(circle at 50% 45%,#fff6c8,#ffc83a 35%,rgba(120,60,0,.96));color:#3a2000}
+.tcd-in small{display:block;font-weight:800;font-size:18px;letter-spacing:.08em;opacity:.85;margin-bottom:6px}
+.tcd-n{display:block;font:900 clamp(120px,42vw,260px)/1 'M PLUS Rounded 1c',system-ui,sans-serif;text-shadow:0 8px 0 rgba(0,0,0,.25),0 0 40px rgba(255,200,58,.6);animation:tcdPop .7s cubic-bezier(.2,1.6,.4,1) both}
+.tcd-n.op{font-size:clamp(72px,22vw,160px);color:#fff;-webkit-text-stroke:3px #3a2000;text-shadow:0 8px 0 #b36b00;animation:tcdOpen .9s cubic-bezier(.2,1.4,.4,1) both}
+.tcd-d{display:block;font:900 clamp(48px,15vw,110px)/1.1 'M PLUS Rounded 1c',system-ui,sans-serif;animation:tcdShake .13s linear infinite}
+.tcd-dots{display:flex;gap:12px;justify-content:center;margin-top:18px}.tcd-dots i{width:14px;height:14px;border-radius:50%;background:#ffc83a;animation:tcdDot .6s ease-in-out infinite}.tcd-dots i:nth-child(2){animation-delay:.15s}.tcd-dots i:nth-child(3){animation-delay:.3s}
+.tcd-tip{margin:8px 0 0;font-size:13px;font-weight:700;opacity:.8;text-align:center}
+@keyframes tcdIn{from{opacity:0}}@keyframes tcdPop{0%{transform:scale(2.2);opacity:0}60%{opacity:1}100%{transform:scale(1)}}
+@keyframes tcdOpen{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes tcdShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+@keyframes tcdDot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-10px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.tcd,.tcd-n,.tcd-n.op,.tcd-d,.tcd-dots i{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14785,6 +14798,35 @@ function kfrBody(){ const mio=(typeof FACE!=='undefined'&&FACE[GUIDE.n])?face(GU
     <ol class="kfr-r">${R.map((r,i)=>`<li style="--d:${(i*.12+.15).toFixed(2)}s"><span>${r[0]}</span><div><b>${r[1]}</b><small>${r[2]}</small></div></li>`).join('')}</ol>
     <button class="btn go big kfr-go" onclick="closeSheet();startPractice()">▶ すぐ 練習試合を はじめる <small>（約3分・ミオと いっしょ）</small></button>
     <button class="btn ghost kfr-rd" onclick="openTutorial()">📖 先に 遊び方を 読む（1分）</button></div>`; }
+let TCD_LOCK=null, TCD_BUSY=false;
+function tcdWake(on){
+  try{ if(!on){ if(TCD_LOCK){ TCD_LOCK.release(); } TCD_LOCK=null; return; }
+    if(!('wakeLock' in navigator) || document.visibilityState!=='visible' || TCD_LOCK) return;
+    navigator.wakeLock.request('screen').then(l=>{ TCD_LOCK=l; l.addEventListener('release',()=>{ if(TCD_LOCK===l) TCD_LOCK=null; }); }).catch(()=>{});
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && typeof GM!=='undefined' && GM && GM.teams && GM.phase!=='final') tcdWake(true); });
+function tcdOv(html,cls){ let o=document.getElementById('tcdOv'); if(!o){ o=document.createElement('div'); o.id='tcdOv'; o.setAttribute('role','status'); o.setAttribute('aria-live','assertive'); document.body.appendChild(o); } o.className='tcd '+(cls||''); o.innerHTML=html; return o; }
+function tcdEnd(){ const o=document.getElementById('tcdOv'); if(o) o.remove(); TCD_BUSY=false; }
+function tcdRun(next){
+  if(TCD_BUSY || !GM) return; TCD_BUSY=true; clearInterval(GM_T);
+  const fast=reduced(), steps=['3','2','1','OPEN!'], g=GM; let k=0;
+  const tick=()=>{
+    if(GM!==g){ tcdEnd(); return; }
+    if(k<steps.length){ const op=k===3;
+      tcdOv(`<div class="tcd-in"><small>${op?'いっせいに 表向き！':'カードは 裏向きのまま…'}</small><b class="tcd-n${op?' op':''}" style="--k:${k}">${steps[k]}</b></div>`, op?'flash':'');
+      sfx(op?'open':'tick'); haptic(op?40:12); if(voCdOk()) vo(['n3','n2','n1','start'][k]);
+      k++; setTimeout(tick, fast?350:(op?900:780)); }
+    else { tcdEnd(); next(); }
+  };
+  tick();
+}
+function tcdDrum(){
+  if(TCD_BUSY || !GM || GM.teams.some(t=>t.pick==null)) return; TCD_BUSY=true; const g=GM;
+  tcdOv(`<div class="tcd-in"><small>${GM.b4&&gmFinal()?'大引け・点数2倍':'TURN '+(GM.turn+1)}</small><b class="tcd-d">結果は…</b><span class="tcd-dots"><i></i><i></i><i></i></span></div>`,'drum');
+  sfx('drum'); haptic(20);
+  setTimeout(()=>{ tcdEnd(); if(GM===g) gmOpenUp(); }, reduced()?300:1300);
+}
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19563,7 +19605,7 @@ function gmStart(){
   GM.cfg=cfg; GM.deck=buildDeck(cfg,Math.random); GM.turn=0; GM.osp=null;
   GM.teams=Array.from({length:GM.n},(_,i)=>({name:mnSafe(GM.names[i]||'').trim().slice(0,10)||`${gu()}${i+1}`, a:GM.unit==='player'?'ABCDEF'[i]:GM_ANI[i], c:GM.unit==='player'?GM_SEAT[i]:GM_COL[i], hand:[0,1,2,3,4,5], score:0, uniq:0, pick:null, hist:[0]}));
   GM.log=[]; S.prof[GM.unit==='player'?'gmP':'gmN']=(GM.names||[]).map(x=>mnSafe(x).slice(0,10)); S.prof.gmMc=GM.mc||''; GM.mcKey=''; saveProfile();
-  sfx('select'); gmNews();
+  sfx('select'); tcdWake(true); gmNews();
 }
 const gmNm = n => GM.cfg.names[n];
 const gmDesc = n => GM.cfg.my ? (GM.cfg.descs&&GM.cfg.descs[n]||'') : (WHY[n]?WHY[n].s:'');
@@ -19579,7 +19621,7 @@ function gmTick(){
   const left=Math.max(0,Math.ceil((GM.end-Date.now())/1000)), el=document.getElementById('gm-t'), ring=document.getElementById('gm-ring');
   if(el) el.textContent=left; if(ring) ring.style.setProperty('--p', (left/GM.talk*100)+'%');
   if(left<=5 && left>0 && GM.lastBeep!==left){ GM.lastBeep=left; sfx('tick'); }
-  if(left===0){ clearInterval(GM_T); sfx('slam'); gmInput(); }
+  if(left===0){ clearInterval(GM_T); tcdRun(gmInput); }
 }
 function gmInput(){ clearInterval(GM_T); GM.phase='input'; render(); }
 function gmPick(i,c){ const t=GM.teams[i]; if(!t || !t.hand.includes(c)) return; t.pick = t.pick===c ? null : c; sfx('click'); render(); }
@@ -19596,7 +19638,7 @@ function gmResolve(){
   GM.cnt=cnt; GM.phase='reveal'; sfx('open'); setTimeout(()=>{ if(GM&&GM.phase==='reveal'){ sfx(cnt.some(k=>k===1)?'coin':'buzz'); } },500); render(); scrollTo(0,0);
 }
 function gmNext(){ if(gmFinal()){ GM.phase='final'; sfx('fanfare'); setTimeout(()=>{ try{ confetti(); }catch(e){} },200); render(); scrollTo(0,0); return; } GM.turn++; gmNews(); }
-function gmQuit(){ clearInterval(GM_T); GM=null; go('home'); }
+function gmQuit(){ clearInterval(GM_T); tcdWake(false); GM=null; go('home'); }
 function gmRank(){ const s=GM.teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.score-a.t.score||b.t.uniq-a.t.uniq); s.forEach((x,j)=>{ x.r = j && s[j-1].t.score===x.t.score && s[j-1].t.uniq===x.t.uniq ? s[j-1].r : j+1; }); return s; }
 function gmPayout(n){ const r=GM.cfg.table[n], mx=Math.max(...r); return `<div class="gm-pay">${IND.map((d,c)=>`<div class="${r[c]===mx?'top':''}${r[c]<0?' neg':''}" style="--c:var(--i${c})"><span class="ic">${svg(c,2.2)}</span><b>${sgn(r[c])}</b><small>${d}</small></div>`).join('')}</div>`; }
 function gmBoard(){
@@ -19670,14 +19712,14 @@ function gmView(){
       : `<section class="gm-news"><span class="gm-k"><i>速報</i>ECONOMIC NEWS</span><figure class="nphoto gm-ph">${artFor(GM.cfg,n,gmNm(n),GM.cfg.table[n])}</figure><b class="gm-h">${esc(gmNm(n))}！</b><p>${esc(gmDesc(n))}</p>${gmPayout(n)}</section>`;
     const talk = GM.phase==='talk' ? `<div class="gm-timer"><div class="gm-ring" id="gm-ring" style="--p:100%"><b id="gm-t">${GM.talk}</b><small>秒</small></div><p>${GM.unit==='player'?'考えて、1枚選ぼう！ 相談・はったりも自由':'チームで相談！ どの産業を出す？'}</p><p class="gm-hint">💡 ${GM_HINT[(GM.turn*2+(GM.hidden?1:0))%GM_HINT.length]}</p><button class="btn gold big" onclick="gmInput()">相談おわり → 入力へ</button></div>`
       : GM.talk ? `<div class="row" style="justify-content:center;gap:8px"><button class="btn go huge" onclick="gmTalk()">⏱ ${GM.unit==='player'?'タイマー':'相談'}スタート（${GM.talk}秒）</button><button class="btn ghost" onclick="gmInput()">すぐ入力</button></div>`
-      : `<div class="gm-timer"><p>${GM.hidden?'NEWSを伏せたまま':'みんな'}、産業カードを1枚、裏向きで出そう</p><button class="btn go huge" onclick="gmInput()">3・2・1… OPEN！ → 入力へ</button></div>`;
+      : `<div class="gm-timer"><p>${GM.hidden?'NEWSを伏せたまま':'みんな'}、産業カードを1枚、裏向きで出そう</p><button class="btn go huge" onclick="tcdRun(gmInput)">🎬 3・2・1… OPEN！</button><p class="tcd-tip">アプリの「OPEN！」の声で、全員いっせいに表向き！</p></div>`;
     return `<div class="col gm">${top}${gmMC()}${paper}${talk}${gmBoard()}${GM.turn?gmHands():''}</div>`;
   }
   if(GM.phase==='input'){
     const all=T.every(t=>t.pick!=null);
     return `<div class="col gm">${top}${gmMC()}<section class="panel"><div class="row spread"><h3>各${gu()}が出した産業を入力</h3><span class="note">${T.filter(t=>t.pick!=null).length}/${T.length}</span></div>
       <div class="gm-in">${T.map((t,i)=>`<div class="gm-row" style="--tc:${t.c}"><b><span class="gm-ani">${t.a}</span>${esc(t.name)}</b><div>${IND.map((d,c)=>`<button class="${t.pick===c?'on':''}" style="--c:var(--i${c})" ${t.hand.includes(c)?'':'disabled'} onclick="gmPick(${i},${c})" aria-label="${esc(t.name)} ${d}">${svg(c,2.2)}</button>`).join('')}</div></div>`).join('')}</div>
-      <button class="btn go huge" ${all?'':'disabled'} onclick="gmOpenUp()">${all?'3・2・1… OPEN！':'全${gu()}入力してね'}</button></section></div>`;
+      <button class="btn go huge" ${all?'':'disabled'} onclick="tcdDrum()">${all?'🥁 結果発表！':'全${gu()}入力してね'}</button></section></div>`;
   }
   if(GM.phase==='announce'){ GM.hidden=null; const real=GM.deck[GM.turn];
     return `<div class="col gm">${top}${gmMC()}<section class="gm-news ann"><span class="gm-k"><i>🔔</i>15:30 大引け速報</span><b class="gm-h">${esc(gmNm(real))}！</b><p>${esc(gmDesc(real))}</p>${gmPayout(real)}</section><button class="btn go huge" onclick="gmResolve()">結果を見る（点数2倍）</button></div>`; }
