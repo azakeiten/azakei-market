@@ -7573,6 +7573,18 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .hsj-paper svg{display:block;width:100%;height:auto}
 @keyframes hsjIn{from{transform:translateY(16px) rotate(-2deg) scale(.96);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hsj-go,.hsj-paper{animation:none}}
+.hsj-cbtn{width:100%}
+.hsj-cer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:14px;background:color-mix(in srgb,var(--gold) 16%,var(--panel));font-weight:800}
+.hsj-cer span{font-weight:900;color:var(--gold-t)}
+.hsj-paper.hsj-hide{animation:none;opacity:0;transform:translateY(30px) scale(.9)}
+.hsj-paper{transition:opacity .35s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.wmk-banner{max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center;row-gap:0;text-align:center;border-radius:24px}
+.ast-sign{text-overflow:ellipsis}
+.gm-row>div{min-width:0;grid-template-columns:repeat(6,minmax(0,1fr))}
+.gm-row button{min-width:0}
+.gm-top .btn{flex:none}.gm-top .label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:360px){.lob-sub .btn{min-width:0;font-size:12px;letter-spacing:0;padding-left:4px!important;padding-right:4px!important;white-space:normal;line-height:1.2}}
+@media (max-width:370px){.gm-row{gap:5px;padding:6px 6px}.gm-row>b{width:50px;font-size:12px}.gm-row>div{gap:3px}.gm-row button{height:36px}.gm-row button svg{width:18px;height:18px}.gm-top{gap:6px}.gm-top .label{display:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -14864,7 +14876,16 @@ function hsjDrum(){
   sfx('drum'); haptic(20); setTimeout(()=>sfx('drum'), 700);
   setTimeout(()=>{ tcdEnd(); if(GM===g){ GM.hsjGo=true; gmNext(); } }, reduced()?300:1900);
 }
-let HSJ_I=0;
+let HSJ_I=0, HSJ_ORD=null, HSJ_K=0;
+function hsjCer(){ if(!GM||!GM.teams) return; const A=hsjAwards(); HSJ_ORD=A.slice().sort((a,b)=>b.r-a.r||(a.k==='try')-(b.k==='try')).map(a=>a.i).map(i=>A.findIndex(x=>x.i===i)); HSJ_K=0; hsjStep(0); }
+function hsjStep(d){ if(!HSJ_ORD) return; HSJ_K=Math.min(HSJ_ORD.length-1,HSJ_K+d); HSJ_I=HSJ_ORD[HSJ_K]; const a=hsjAwards()[HSJ_I]; if(!a) return; renderSheet();
+  const p=document.querySelector('.hsj-paper'); if(p){ p.classList.add('hsj-hide'); } try{ const tb=document.querySelector('.hsj-tabs .on'); if(tb) tb.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){}
+  sfx('drum'); haptic(15);
+  setTimeout(()=>{ const q=document.querySelector('.hsj-paper'); if(q) q.classList.remove('hsj-hide');
+    sfx(a.k==='win'?'fanfare':'coin'); haptic(a.k==='win'?60:25); if(a.k==='win'){ try{ confetti(); }catch(e){} }
+    hsjSay(`${a.title}。${a.t.name}さん。${a.lines.join('').replace(/\s+/g,'')}。おめでとう！`);
+  }, reduced()?100:1100); }
+function hsjSay(t){ try{ if(!S.sound || !('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/＋/g,'プラス')); u.lang='ja-JP'; u.rate=1; speechSynthesis.speak(u); }catch(e){} }
 const hsjX = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hsjCut = (s,n) => { s=String(s); return s.length>n ? s.slice(0,n-1)+'…' : s; };
 function hsjAwards(){
@@ -14904,13 +14925,14 @@ ${a.lines.map((l,j)=>`<text x="300" y="${458+j*40}" text-anchor="middle" font-si
 <g transform="translate(470 722) rotate(-8)" opacity=".85"><circle r="30" fill="none" stroke="#d0213c" stroke-width="3.5"/><circle r="24" fill="none" stroke="#d0213c" stroke-width="1.2"/><text y="-3" text-anchor="middle" font-size="9.5" font-weight="900" fill="#d0213c">AZAKEI</text><text y="13" text-anchor="middle" font-size="10.5" font-weight="900" fill="#d0213c">市場之印</text></g>
 </svg>`;
 }
-function hsjBody(){
+function hsjBody(){ if(GM && GM.hsjKey!==GM.log){ GM.hsjKey=GM.log; HSJ_ORD=null; HSJ_K=0; HSJ_I=0; }
   if(!GM || !GM.teams || GM.phase!=='final') return '<p>試合が終わると表彰状をつくれます。</p>';
   const A=hsjAwards(); if(HSJ_I>=A.length) HSJ_I=0; const a=A[HSJ_I];
   return `<div class="hsj"><h3 class="hsj-h">🏅 表彰状</h3><p class="note">${A.length}人 全員に、それぞれの賞があるよ。名前をタップして切りかえ。</p>
-    <div class="hsj-tabs">${A.map((x,j)=>`<button class="${j===HSJ_I?'on':''}" style="--tc:${x.t.c}" onclick="HSJ_I=${j};sfx('click');renderSheet()"><b>${esc(hsjCut(x.t.name,6))}</b><small>${x.title}</small></button>`).join('')}</div>
+    <div class="hsj-tabs">${A.map((x,j)=>`<button class="${j===HSJ_I?'on':''}" style="--tc:${x.t.c}" onclick="HSJ_I=${j};HSJ_ORD=null;sfx('click');renderSheet()"><b>${esc(hsjCut(x.t.name,6))}</b><small>${x.title}</small></button>`).join('')}</div>
     <div class="hsj-paper" aria-label="${esc(a.t.name)}さんの表彰状 ${a.title}">${hsjSvg(a)}</div>
-    <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn go big" onclick="hsjSave()">🖼 画像で保存</button>${HSJ_I<A.length-1?`<button class="btn big" onclick="HSJ_I++;sfx('click');renderSheet()">次の人 ▶</button>`:''}</div>
+    ${HSJ_ORD?`<div class="hsj-cer"><b>🎤 授賞式 ${HSJ_K+1} / ${A.length}</b>${HSJ_K<A.length-1?`<button class="btn gold big" onclick="hsjStep(1)">次の人を よぶ ▶</button>`:`<span>🎉 おめでとう！</span>`}</div>`:`<button class="btn gold big hsj-cbtn" onclick="hsjCer()">🎤 授賞式をはじめる（読み上げ）</button>`}
+    <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn go big" onclick="hsjSave()">🖼 画像で保存</button>${!HSJ_ORD&&HSJ_I<A.length-1?`<button class="btn big" onclick="HSJ_I++;sfx('click');renderSheet()">次の人 ▶</button>`:''}</div>
     <p class="note">保存した画像を印刷して手わたすと、ちょっとした授賞式になるよ。読み上げるのは 優勝した人を さいごに！</p></div>`;
 }
 async function hsjSave(){
