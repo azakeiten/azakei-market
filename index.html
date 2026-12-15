@@ -7626,6 +7626,23 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .wyk-r p{margin:2px 0 0;font-size:13px;line-height:1.55}
 .wyk-q{margin:10px 2px 0;padding:8px 10px;border-radius:10px;background:#fff7d6;font-size:13px;line-height:1.55;color:#5a4410}
 @media (prefers-reduced-motion:reduce){.wyk{animation:none}}
+.gsv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#1f6b4a,#16405a);color:#fff;border:2px solid #5fe0a8;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left}
+.gsv{position:relative}.gsv-x{position:absolute;top:4px;right:6px;width:30px;height:30px;border:0;background:none;color:#fff;font-size:20px;opacity:.7;cursor:pointer}
+.gsv-ic{grid-row:span 2;font-size:28px;animation:gsvBob 2.2s ease-in-out infinite}
+.gsv-tx b{display:block;font-size:15px}.gsv-tx small{display:block;font-size:12px;opacity:.85;line-height:1.45;margin-top:2px}
+.gsv-bt{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.gsv-bt .btn{padding:8px 14px!important;font-size:14px!important;min-height:0!important}
+.gsv-bt .btn.ghost{color:#fff!important;border-color:rgba(255,255,255,.5)!important}
+#gsvFloat{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9000;max-width:520px;margin:0 auto;animation:gsvUp .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes gsvUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes gsvBob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.tcd.gsv-ov{background:radial-gradient(circle at 50% 42%,#3fd39a,#16405a 60%,rgba(5,15,30,.97));cursor:pointer}
+.gsv-big{display:block;white-space:nowrap;font:900 clamp(40px,12.5vw,100px)/1.1 'M PLUS Rounded 1c',system-ui,sans-serif;text-shadow:0 6px 0 rgba(0,0,0,.3);animation:tcdPop .7s cubic-bezier(.2,1.6,.4,1) both}
+.gsv-sp p{font-weight:800;font-size:20px;margin:10px 0 6px}
+.gsv-sp ol{list-style:none;padding:0;margin:8px auto 0;display:grid;gap:6px;min-width:230px;max-width:80vw}
+.gsv-sp li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:12px;padding:6px 12px;font-weight:800;animation:tcdIn .35s both}
+.gsv-sp li:nth-child(2){animation-delay:.12s}.gsv-sp li:nth-child(3){animation-delay:.24s}
+.gsv-sp li span{width:22px;font-size:18px;color:#ffe27a}.gsv-sp li em{margin-left:auto;font-style:normal;color:#ffe27a}
+@media (prefers-reduced-motion:reduce){#gsvFloat,.gsv-ic{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -15036,6 +15053,33 @@ function wykPanel(n){
     <p class="wyk-q">💬 <b>みんなで話そう</b>　${WYK_Q[GM.turn%WYK_Q.length]}</p></section>`;
 }
 function wykSay(n){ const it=wykItems(n); if(!it) return; sfx('click'); hsjSay(`${gmNm(n)}。`+it.map(([c,t,up])=>`${IND[c]}が${up?'上がった':'下がった'}のは、${t}から。`).join('')); }
+const GSV_K='azakei-gm-save', GSV_MAX=24*3600e3;
+function gsvSave(){ try{ if(!GM || !GM.teams || GM.phase==='setup' || GM.phase==='final') return;
+  const g=Object.assign({},GM); delete g.hsjGo; delete g.gflNow; delete g.mcKey; delete g.lastBeep; delete g.end;
+  save(GSV_K,{v:1,t:Date.now(),turns:TURNS,g}); }catch(e){} }
+function gsvClear(){ try{ localStorage.removeItem(GSV_K); }catch(e){} }
+function gsvGet(){ const d=load(GSV_K); if(!d||d.v!==1||!d.g||!d.g.teams||Date.now()-d.t>GSV_MAX){ if(d) gsvClear(); return null; } return d; }
+function gsvAgo(t){ const m=Math.round((Date.now()-t)/60000); return m<1?'さっき':m<60?`${m}分前`:`${Math.round(m/60)}時間前`; }
+function gsvBox(inSetup){ const d=gsvGet(); if(!d) return ''; const g=d.g, lead=g.teams.slice().sort((a,b)=>b.score-a.score)[0];
+  return `<section class="gsv${inSetup?' in':''}" id="gsvBox">${inSetup?'':`<button class="gsv-x" onclick="document.getElementById('gsvFloat').remove()" aria-label="とじる（データはのこります）">×</button>`}<div class="gsv-ic">💾</div><div class="gsv-tx"><b>テーブルモードの つづきがあります</b><small>TURN ${Math.min(g.turn+1,d.turns)}/${d.turns}・${g.teams.length}${g.unit==='player'?'人':'チーム'}・首位 ${esc(lead.a)} ${esc(lead.name)} ${lead.score}pt・${gsvAgo(d.t)}</small></div>
+    <div class="gsv-bt"><button class="btn go" onclick="gsvResume()">▶ つづきから</button><button class="btn ghost" onclick="gsvDrop()">すてる</button></div></section>`; }
+function gsvDrop(){ gsvClear(); sfx('click'); const b=document.getElementById('gsvBox'); if(b) b.remove(); const c=document.getElementById('gsvFloat'); if(c) c.remove(); toast('つづきのデータをすてました'); }
+function gsvResume(){ const d=gsvGet(); if(!d){ toast('つづきのデータが見つかりません'); return; }
+  if(typeof G!=='undefined' && G && G.phase!=='final'){ toast('試合が終わってから開いてね'); return; }
+  const c=document.getElementById('gsvFloat'); if(c) c.remove(); try{ closeSheet(); }catch(e){}
+  clearInterval(GM_T); G=null; TURNS=d.turns||4; GM=d.g;
+  if(['news','talk','input','announce'].includes(GM.phase)){ GM.hidden = GM.b4 && gmFinal() ? GM.deck.slice(GM.turn) : null; GM.phase = (GM.phase==='input'||GM.phase==='announce') ? 'input' : 'news'; }
+  if(GM.phase==='reveal') GM.gflNow=true;
+  GM.mcKey=''; S.screen='gm'; tcdWake(true); render(); scrollTo(0,0);
+  if(!reduced() && !TCD_BUSY){ TCD_BUSY=true; const R=gmRank();
+    tcdOv(`<div class="tcd-in gsv-sp"><small>WELCOME BACK</small><b class="gsv-big">つづきから！</b><p>TURN ${GM.turn+1} / ${TURNS}</p><ol>${R.slice(0,3).map(x=>`<li><span>${x.r}</span>${esc(x.t.a)} ${esc(x.t.name)}<em>${x.t.score}pt</em></li>`).join('')}</ol></div>`,'gsv-ov');
+    sfx('coin'); haptic(20); const o=document.getElementById('tcdOv'), done=()=>{ if(document.getElementById('tcdOv')===o) tcdEnd(); }; if(o) o.onclick=done; setTimeout(done,1800); }
+}
+function gsvFloat(){ try{ if(document.getElementById('gsvFloat') || GM || (typeof G!=='undefined'&&G) || S.screen!=='home') return; const h=gsvBox(false); if(!h) return;
+  const w=document.createElement('div'); w.id='gsvFloat'; w.innerHTML=h; document.body.appendChild(w); }catch(e){} }
+addEventListener('pagehide', gsvSave); document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') gsvSave(); });
+setTimeout(gsvFloat, 1600);
+try{ const __gsvGo=go; go=function(){ const c=document.getElementById('gsvFloat'); if(c) c.remove(); return __gsvGo.apply(this,arguments); }; const __gsvOpen=gmOpen; gmOpen=function(){ const c=document.getElementById('gsvFloat'); if(c) c.remove(); return __gsvOpen.apply(this,arguments); }; }catch(e){}
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19822,7 +19866,7 @@ const gmFinal = () => GM.turn===TURNS-1;
 function gmNews(){
   GM.teams.forEach(t=>t.pick=null);
   GM.hidden = GM.b4 && gmFinal() ? GM.deck.slice(GM.turn) : null;   /* 大引けサプライズ：最後は伏せたまま */
-  GM.phase='news'; sfx('open'); try{ if(!GM.hidden) newsFxSfx(GM.deck[GM.turn]); }catch(e){} render(); scrollTo(0,0);
+  GM.phase='news'; gsvSave(); sfx('open'); try{ if(!GM.hidden) newsFxSfx(GM.deck[GM.turn]); }catch(e){} render(); scrollTo(0,0);
   if(gmFinal() && GM.turn) lchSplash();
 }
 function gmTalk(){ GM.phase='talk'; GM.end=Date.now()+GM.talk*1000; clearInterval(GM_T); GM_T=setInterval(gmTick,250); sfx('click'); render(); }
@@ -19833,8 +19877,8 @@ function gmTick(){
   if(left<=5 && left>0 && GM.lastBeep!==left){ GM.lastBeep=left; sfx('tick'); }
   if(left===0){ clearInterval(GM_T); tcdRun(gmInput); }
 }
-function gmInput(){ clearInterval(GM_T); GM.phase='input'; render(); }
-function gmPick(i,c){ const t=GM.teams[i]; if(!t || !t.hand.includes(c)) return; t.pick = t.pick===c ? null : c; sfx('click'); render(); }
+function gmInput(){ clearInterval(GM_T); GM.phase='input'; gsvSave(); render(); }
+function gmPick(i,c){ const t=GM.teams[i]; if(!t || !t.hand.includes(c)) return; t.pick = t.pick===c ? null : c; gsvSave(); sfx('click'); render(); }
 function gmOpenUp(){
   if(GM.teams.some(t=>t.pick==null)) return;
   if(GM.hidden){ GM.phase='announce'; sfx('slam'); haptic(40); render(); return; }
@@ -19845,10 +19889,10 @@ function gmResolve(){
   const x2 = GM.b4 && gmFinal() ? 2 : 1;
   GM.last=GM.teams.map(t=>{ const b=C.table[n][t.pick], k=cnt[t.pick], v=gain(C,b,k)*x2; t.score+=v; if(k===1) t.uniq++; t.hand=t.hand.filter(c=>c!==t.pick); t.hist.push(t.score); return {c:t.pick,k,v}; });
   GM.log.push({n, x2, res:GM.last.slice(), cnt:cnt.slice()});
-  GM.cnt=cnt; GM.phase='reveal'; sfx('open'); GM.gflNow=false; gflSfx(cnt); render(); scrollTo(0,0);
+  GM.cnt=cnt; GM.phase='reveal'; gsvSave(); sfx('open'); GM.gflNow=false; gflSfx(cnt); render(); scrollTo(0,0);
 }
-function gmNext(){ if(gmFinal() && !GM.hsjGo){ hsjDrum(); return; } if(gmFinal()){ GM.hsjGo=false; GM.phase='final'; sfx('fanfare'); setTimeout(()=>{ try{ confetti(); }catch(e){} },200); render(); scrollTo(0,0); return; } GM.turn++; gmNews(); }
-function gmQuit(){ clearInterval(GM_T); tcdWake(false); GM=null; go('home'); }
+function gmNext(){ if(gmFinal() && !GM.hsjGo){ hsjDrum(); return; } if(gmFinal()){ GM.hsjGo=false; GM.phase='final'; gsvClear(); sfx('fanfare'); setTimeout(()=>{ try{ confetti(); }catch(e){} },200); render(); scrollTo(0,0); return; } GM.turn++; gmNews(); }
+function gmQuit(){ clearInterval(GM_T); tcdWake(false); gsvSave(); GM=null;   /* まちがえて「やめる」を押しても、つづきは残す（新しい試合か最終結果で消える） */ go('home'); }
 function gmRank(){ const s=GM.teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.score-a.t.score||b.t.uniq-a.t.uniq); s.forEach((x,j)=>{ x.r = j && s[j-1].t.score===x.t.score && s[j-1].t.uniq===x.t.uniq ? s[j-1].r : j+1; }); return s; }
 function gmPayout(n){ const r=GM.cfg.table[n], mx=Math.max(...r); return `<div class="gm-pay">${IND.map((d,c)=>`<div class="${r[c]===mx?'top':''}${r[c]<0?' neg':''}" style="--c:var(--i${c})"><span class="ic">${svg(c,2.2)}</span><b>${sgn(r[c])}</b><small>${d}</small></div>`).join('')}</div>`; }
 function gmBoard(){
@@ -19904,7 +19948,7 @@ function gmMC(){
 function gmView(){
   if(!GM) gmOpen();
   const top=`<div class="gm-top"><span class="label">${GM.unit==='player'?'🃏 テーブルモード':'📺 進行役モード'}</span>${GM.phase!=='setup'?`<span class="gm-turn">TURN ${GM.turn+1}/${TURNS}${GM.b4&&gmFinal()?' · 大引け':''}</span>`:''}${document.fullscreenEnabled?'<button class="btn ghost gm-fs" onclick="gmFull()" aria-label="全画面">⛶<span> 全画面</span></button>':''}<button class="btn ghost gm-quit" onclick="gmQuit()">やめる</button></div>`;
-  if(GM.phase==='setup') return `<div class="col gm">${top}${gmMC()}
+  if(GM.phase==='setup') return `<div class="col gm">${top}${gmMC()}${gsvBox(true)}
     <section class="panel"><h2 class="ttl">${GM.unit==='player'?'紙のカードで遊ぶ（テーブルモード）':'みんなで遊ぶ（教室・体験会・大人数）'}</h2>
       <div class="gm-unit"><button class="${GM.unit==='player'?'on':''}" onclick="gmUnit('player')"><i>🃏</i><b>紙のカードで遊ぶ</b><small>テーブルモード · 2〜6人</small></button><button class="${GM.unit!=='player'?'on':''}" onclick="gmUnit('team')"><i>📺</i><b>チーム対抗</b><small>進行役モード · 2〜10チーム</small></button></div>
       <p class="note">${GM.unit==='player'?'印刷した体験版や製品版のカードで遊ぶときの相棒です。アプリが<b>NEWSの発表・大引けの伏せ札・点数の計算</b>をします。みんながOPENしたら、出した産業をタップするだけ。山札もメモもいりません。':'アプリが<b>NEWSの発表・相談タイマー・点数の計算</b>をします。各チームは紙のカードか、指で産業を決めて、進行役が入力してください。1チームの人数は何人でもOK。大きな画面やプロジェクターに映すと盛り上がります。'}</p>
