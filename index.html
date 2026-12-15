@@ -7609,6 +7609,23 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .lch-sp p{font-weight:800;font-size:clamp(16px,4.6vw,24px);line-height:1.6;margin:14px 16px 0;animation:tcdIn .4s .5s both}.lch-sp em{font-style:normal;color:#ffe27a;font-size:1.3em}
 .lch-tap{display:inline-block;margin-top:18px;font-size:13px;opacity:.75;animation:tcdIn .4s 1s both}
 @media (prefers-reduced-motion:reduce){.lch-r.can{animation:none}}
+.wyk{border:2px solid #7ab8ff;text-align:left;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.18);background:linear-gradient(180deg,#eef6ff,#fff);color:#1f2a44;padding:12px;animation:wykIn .5s var(--d,0ms) both}
+.gm-now .wyk{animation-delay:0s!important}
+@keyframes wykIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wyk-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.wyk-hd>b{font-size:15px;color:#1d4fa0}
+.wyk-say{padding:4px 12px!important;font-size:13px!important;min-height:0!important;color:#1d4fa0!important;border-color:#7ab8ff!important;flex:none}
+.wyk-r{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:#fff;border-left:5px solid var(--c);margin-top:6px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.wyk-i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff}
+.wyk-i svg{width:20px;height:20px}
+.wyk-r>div{min-width:0}
+.wyk-r b{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px}
+.wyk-r em{font-style:normal;font-weight:900;font-size:16px}
+.wyk-r.u em{color:#1d8a4a}.wyk-r.d em{color:#d61f45}
+.wyk-r small{font-size:11px;font-weight:700;color:#7a86a0}
+.wyk-r p{margin:2px 0 0;font-size:13px;line-height:1.55}
+.wyk-q{margin:10px 2px 0;padding:8px 10px;border-radius:10px;background:#fff7d6;font-size:13px;line-height:1.55;color:#5a4410}
+@media (prefers-reduced-motion:reduce){.wyk{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -7642,8 +7659,8 @@ button.rv:active,.chc:active{transform:scale(.96)}
 .chq .bub{position:relative;background:#fff;color:#1a1d3a;font-weight:800;font-size:14px;padding:8px 12px;border-radius:14px;box-shadow:0 3px 0 rgb(0 0 0 / .25)}
 .chq .bub::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:#fff;border-left:0}
 .rvgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
-.rv{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:12px 6px 10px;border-radius:16px;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--rc) 26%,transparent),transparent 65%),var(--panel2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 35%,var(--line));animation:achin .45s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--k) * 40ms)}
-.rv b{font-size:14px}.rv .note{font-size:11px;line-height:1.35;min-height:2.7em}
+button.rv{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:12px 6px 10px;border-radius:16px;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--rc) 26%,transparent),transparent 65%),var(--panel2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 35%,var(--line));animation:achin .45s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--k) * 40ms)}
+button.rv b{font-size:14px}button.rv .note{font-size:11px;line-height:1.35;min-height:2.7em}
 .rva{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--rc) 60%,#fff),var(--rc));box-shadow:0 0 0 3px var(--rail),0 4px 0 rgb(0 0 0 / .3)}
 .rv.unk{opacity:.55}.rv.unk .rva{background:var(--panel);color:var(--muted);font-family:var(--display)}
 .rvrec{display:flex;gap:6px;font-weight:800;font-size:12px}.rvrec .w{color:#5dffa8}.rvrec .l{color:#ff6b86}
@@ -7660,7 +7677,7 @@ button.rv:active,.chc:active{transform:scale(.96)}
 @keyframes pffade{from{opacity:0}}
 @keyframes pfin{0%{transform:scale(3);opacity:0}100%{transform:none;opacity:1}}
 @keyframes pfspin{to{transform:rotate(360deg)}}
-@media (max-width:420px){.rvgrid{gap:6px}.rv{padding:12px 4px 8px}.rva{width:38px;height:38px;font-size:19px}}
+@media (max-width:420px){.rvgrid{gap:6px}button.rv{padding:12px 4px 8px}.rva{width:38px;height:38px;font-size:19px}}
 .chalres{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;background:radial-gradient(circle at 50% 0%,rgb(255 200 58 / .22),transparent 60%),linear-gradient(180deg,var(--panel2),var(--panel))}
 .chalres .goals{width:100%;text-align:left}
 .panel:has(.chalbig, .banner, .lvup, .stitle, .hpass, .sp-in, .qz-res){overflow-x:clip}   /* 結果の大見出しは登場時に拡大するので、スマホで横にはみ出さないように */
@@ -9924,7 +9941,7 @@ function pcardBody(){
     <div class="pcs-card" key="${id}"><div class="pcs-in${pcCnt(id)>=PC_KIRA?' kira':''}">${pcSVG(id,true)}</div></div>
     <p class="pcs-cnt">${pcCnt(id)>=PC_KIRA?'✨ キラカード · ':''}出会った回数 <b>${pcCnt(id)}</b> 回${pcCnt(id)<PC_KIRA?`（あと ${PC_KIRA-pcCnt(id)} 回でキラ）`:''}</p>
     <div class="pcs-nav"><button class="btn" onclick="pcGo(-1)" ${L.length<2?'disabled':''}>◀ 前</button><button class="btn ghost" onclick="openSheet('${detail}')">📖 くわしく</button><button class="btn" onclick="pcGo(1)" ${L.length<2?'disabled':''}>次 ▶</button></div>
-    <p class="note" style="text-align:center">印刷用のカードと同じデザインです</p></div>`;
+    <p class="note" style="text-align:center">${id[0]==='n'&&+id.slice(1)>=18?'📱 アプリ限定カード（印刷用のカードには まだ入っていません）':'印刷用のカードと同じデザインです'}</p></div>`;
 }
 const PC_KIRA=5;
 const pcCnt = id => ((S.prof.dexc||{})[id])||0;
@@ -15006,6 +15023,19 @@ function lchSplash(){
   setTimeout(()=>{ if(GM===g) sfx('coin'); }, 700);
   setTimeout(done, 2600);
 }
+const WYK_Q=['あなたの家の まわりでも、同じことが起きている？','もし自分が社長なら、このNEWSのとき どうする？','このNEWSで こまる人は だれだろう？','次に上がりそうな産業は どこだと思う？','このNEWSは、本当にあったことに にているかな？','みんなが同じ産業に集まったのは、なぜだと思う？'];
+function wykItems(n){
+  if(!GM || GM.cfg.descs || GM.cfg.hist || GM.cfg.my) return null; const W=WHY[n], row=GM.cfg.table&&GM.cfg.table[n]; if(!W||!W.u||!row) return null;
+  const ups=Object.keys(W.u).map(Number).sort((a,b)=>row[b]-row[a]).slice(0,2), dn=Object.keys(W.d||{}).map(Number).filter(c=>row[c]<0).sort((a,b)=>row[a]-row[b]).slice(0,1);
+  return ups.map(c=>[c,W.u[c],1,row[c]]).concat(dn.map(c=>[c,W.d[c],0,row[c]]));
+}
+function wykPanel(n){
+  const it=wykItems(n); if(!it||!it.length) return '';
+  return `<section class="wyk" style="--d:${gflD(6)+350}ms"><div class="wyk-hd"><b>📖 なぜ？ 経済ミニ解説</b><button class="btn ghost wyk-say" onclick="wykSay(${n})" aria-label="解説を読み上げる">🔊 読む</button></div>
+    ${it.map(([c,t,up,v])=>`<div class="wyk-r ${up?'u':'d'}" style="--c:var(--i${c})"><span class="wyk-i">${svg(c,1.8)}</span><div><b>${IND[c]} <em>${sgn(v)}</em><small>${up?'上がった理由':'下がった理由'}</small></b><p>${esc(t)}</p></div></div>`).join('')}
+    <p class="wyk-q">💬 <b>みんなで話そう</b>　${WYK_Q[GM.turn%WYK_Q.length]}</p></section>`;
+}
+function wykSay(n){ const it=wykItems(n); if(!it) return; sfx('click'); hsjSay(`${gmNm(n)}。`+it.map(([c,t,up])=>`${IND[c]}が${up?'上がった':'下がった'}のは、${t}から。`).join('')); }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19906,7 +19936,7 @@ function gmView(){
   if(GM.phase==='reveal'){
     const lanes=IND.map((d,c)=>{ const who=T.map((t,i)=>({t,i})).filter(x=>x.t.pick===c), k=who.length;
       return `<div class="gm-lane${k===0?' empty':k===1?' mono':' hit'}" style="--c:var(--i${c});--d:${gflD(c)}ms"><div class="gm-lh">${svg(c,2.2)}${d}</div><div class="gm-lb">${who.map((x,j)=>`<span style="--tc:${x.t.c};--d:${gflD(c)+220+j*70}ms"><em><i class="gfl-a">${x.t.a}</i>${esc(x.t.name)}</em><b>${sgn(GM.last[x.i].v)}</b></span>`).join('')}</div><div class="gm-lf">${k===0?'—':k===1?'独占！':`${k}${gn()}で被り`}</div>${k===1?'<i class="gm-stamp">独占</i>':''}</div>`; }).join('');
-    return `<div class="col gm gm-rvl${GM.gflNow?' gm-now':''}" style="--gfl:${gflD(6)}ms">${top}${gmMC()}<div class="gfl-bar"><span>${GM.gflNow?'✅ ぜんぶ めくったよ':'🃏 1つずつ めくっているよ…'}</span>${GM.gflNow?'':'<button class="btn ghost" onclick="gflSkip()">すぐ見る ⏩</button>'}</div><section class="gm-news gm-mini"><b class="gm-h">${esc(gmNm(n))}</b>${GM.b4&&gmFinal()?'<span class="gm-x2">×2</span>':''}</section><div class="gm-lanes">${lanes}</div>${gmBoard()}
+    return `<div class="col gm gm-rvl${GM.gflNow?' gm-now':''}" style="--gfl:${gflD(6)}ms">${top}${gmMC()}<div class="gfl-bar"><span>${GM.gflNow?'✅ ぜんぶ めくったよ':'🃏 1つずつ めくっているよ…'}</span>${GM.gflNow?'':'<button class="btn ghost" onclick="gflSkip()">すぐ見る ⏩</button>'}</div><section class="gm-news gm-mini"><b class="gm-h">${esc(gmNm(n))}</b>${GM.b4&&gmFinal()?'<span class="gm-x2">×2</span>':''}</section><div class="gm-lanes">${lanes}</div>${gmBoard()}${wykPanel(n)}
       <button class="btn gold huge" onclick="gmNext()">${gmFinal()?'最終結果へ':'次のターンへ'}</button></div>`;
   }
   const R=gmRank(), w=R.filter(x=>x.r===1);
