@@ -7643,6 +7643,26 @@ body.wmk-on .seat .ava::before{content:'';position:absolute;left:44%;top:3px;wid
 .gsv-sp li:nth-child(2){animation-delay:.12s}.gsv-sp li:nth-child(3){animation-delay:.24s}
 .gsv-sp li span{width:22px;font-size:18px;color:#ffe27a}.gsv-sp li em{margin-left:auto;font-style:normal;color:#ffe27a}
 @media (prefers-reduced-motion:reduce){#gsvFloat,.gsv-ic{animation:none}}
+.tbr{margin-top:4px;padding:14px 12px 10px;border-radius:18px;background:linear-gradient(180deg,#fffaf0,#fff3dc);color:#3a2a10;border:2px solid #e8b84a;box-shadow:0 6px 18px rgba(0,0,0,.2);text-align:left}
+.tbr-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.tbr-top b{font-size:16px}.tbr-top span{font-size:12px;color:#8a6a30;font-weight:700}
+.tbr-hl{margin:8px 0;padding:8px 12px;border-radius:12px;font-weight:900;font-size:16px;background:#fff;border:2px dashed #e8b84a;text-align:center;animation:tbrPop .6s cubic-bezier(.2,1.5,.4,1) .4s both}
+.tbr-hl small{display:block;font-size:12px;font-weight:700;color:#8a6a30}
+.tbr-hl.streak{background:linear-gradient(90deg,#ffe27a,#fff6c8);border-style:solid}.tbr-hl.swap{background:linear-gradient(90deg,#ffd9cf,#fff);border-color:#f07a5a}
+.tbr-tb{display:grid;gap:4px}
+.tbr-r{display:grid;grid-template-columns:26px minmax(0,1fr) 40px 38px 50px;align-items:center;gap:4px;padding:6px 8px;border-radius:10px;background:#fff;font-size:13px;animation:tcdIn .35s var(--d,0ms) both}
+.tbr-r.h{background:none;font-size:11px;color:#8a6a30;font-weight:700;padding:0 8px;animation:none}
+.tbr-r>span{text-align:center}.tbr-r>span:first-child{font-weight:900}
+.tbr-r b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbr-r em{font-style:normal;font-weight:900;font-size:16px;color:#c48a00}
+.tbr-r.top{background:linear-gradient(90deg,#fff2b8,#fff);box-shadow:inset 0 0 0 2px #e8b84a}
+.tbr-st{font-style:normal;font-size:11px;font-weight:800;color:#e2361a;margin-left:6px;white-space:nowrap}
+.tbr-note{font-size:11.5px;color:#7a5a30;margin:8px 2px 0;line-height:1.5}
+.tbr-clr{display:block;margin:8px 0 0 auto;border:0;background:none;color:#9a8a70;font-size:11px;text-decoration:underline;cursor:pointer}
+.tbr-chip{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;padding:8px 12px;border-radius:14px;background:rgba(255,226,122,.14);border:1px solid rgba(255,226,122,.45);font-size:13px}
+.tbr-chip b{color:#ffe27a}.tbr-chip span{margin-left:auto;font-size:11px;opacity:.75}
+@keyframes tbrPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@media (max-width:360px){.tbr-r{grid-template-columns:22px minmax(0,1fr) 34px 32px 44px;font-size:12px}.tbr-r .tbr-st span{display:none}.tbr-r .tbr-st{margin-left:3px}}
+@media (prefers-reduced-motion:reduce){.tbr-hl,.tbr-r{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -15080,6 +15100,27 @@ function gsvFloat(){ try{ if(document.getElementById('gsvFloat') || GM || (typeo
 addEventListener('pagehide', gsvSave); document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') gsvSave(); });
 setTimeout(gsvFloat, 1600);
 try{ const __gsvGo=go; go=function(){ const c=document.getElementById('gsvFloat'); if(c) c.remove(); return __gsvGo.apply(this,arguments); }; const __gsvOpen=gmOpen; gmOpen=function(){ const c=document.getElementById('gsvFloat'); if(c) c.remove(); return __gsvOpen.apply(this,arguments); }; }catch(e){}
+const tbrAll = () => (S.prof.gmRec||[]).filter(x=>x&&x.u===(GM?GM.unit:'player'));
+function tbrRec(){ try{ if(!GM||!GM.teams||GM.tbrDone) return; GM.tbrDone=true; const R=gmRank();
+  const e={t:Date.now(), u:GM.unit, nm:GM.teams.map(t=>t.name), sc:GM.teams.map(t=>t.score), w:R.filter(x=>x.r===1).map(x=>x.t.name)};
+  S.prof.gmRec=[e].concat(S.prof.gmRec||[]).slice(0,60); saveProfile(); }catch(e){} }
+function tbrStreak(nm,L){ let k=0; for(const e of L){ if(e.w.includes(nm)) k++; else break; } return k; }
+function tbrStats(names,L){ return names.map(nm=>{ const g=L.filter(e=>e.nm.includes(nm)); const sc=g.map(e=>e.sc[e.nm.indexOf(nm)]);
+  return {nm, g:g.length, w:g.filter(e=>e.w.includes(nm)).length, best:sc.length?Math.max(...sc):0, st:tbrStreak(nm,L.filter(e=>e.nm.includes(nm)))}; }).sort((a,b)=>b.w-a.w||b.w/Math.max(1,b.g)-a.w/Math.max(1,a.g)||b.best-a.best); }
+function tbrHead(L){ const [a,b]=L; if(!a) return ''; const w=a.w[0];
+  if(L.length===1) return `<div class="tbr-hl first">📚 記録スタート！ 次は だれが勝つ？</div>`;
+  const st=tbrStreak(w,L); if(a.w.length===1 && st>=2) return `<div class="tbr-hl streak">👑 ${esc(w)} ${st}連勝中！ <small>だれか止めて！</small></div>`;
+  if(b && !b.w.some(x=>a.w.includes(x))) return `<div class="tbr-hl swap">⚔ 王座交代！ <small>前回の優勝：${b.w.map(esc).join('・')}</small></div>`;
+  return `<div class="tbr-hl">🏆 ${a.w.map(esc).join('・')} が また勝った！</div>`; }
+function tbrPanel(){ const L=tbrAll(); if(!L.length) return ''; const names=GM.teams.map(t=>t.name), S2=tbrStats(names,L), def=names.some(n=>/^(プレイヤー|チーム)\d+$/.test(n));
+  return `<section class="tbr"><div class="tbr-top"><b>📚 通算成績</b><span>これまで ${L.length}試合</span></div>${tbrHead(L)}
+    <div class="tbr-tb"><div class="tbr-r h"><span></span><span>名前</span><span>勝ち</span><span>試合</span><span>最高</span></div>
+    ${S2.map((x,j)=>`<div class="tbr-r${j===0&&x.w?' top':''}" style="--d:${j*90}ms"><span>${j===0&&x.w?'👑':j+1}</span><b>${esc(x.nm)}${x.st>=2?`<i class="tbr-st">🔥${x.st}<span>連勝</span></i>`:''}</b><span><em>${x.w}</em></span><span>${x.g}</span><span>${x.best}pt</span></div>`).join('')}</div>
+    ${def?'<p class="tbr-note">💡 設定で名前を入れると、次の試合からも同じ人の成績として続きます。</p>':''}
+    <button class="tbr-clr" onclick="tbrClear()">記録をけす</button></section>`; }
+function tbrChip(){ const L=tbrAll(); if(!L.length) return ''; const a=L[0], st=tbrStreak(a.w[0],L);
+  return `<div class="tbr-chip">📚 前回の優勝：<b>${a.w.map(esc).join('・')}</b>${st>=2&&a.w.length===1?`<i class="tbr-st">🔥${st}連勝中</i>`:''}<span>通算 ${L.length}試合</span></div>`; }
+function tbrClear(){ if(!confirm('テーブルモードの通算成績をすべてけしますか？（もとにもどせません）')) return; const u=GM?GM.unit:'player'; S.prof.gmRec=(S.prof.gmRec||[]).filter(x=>x.u!==u); saveProfile(); toast('通算成績をけしました'); render(); }
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -19891,7 +19932,7 @@ function gmResolve(){
   GM.log.push({n, x2, res:GM.last.slice(), cnt:cnt.slice()});
   GM.cnt=cnt; GM.phase='reveal'; gsvSave(); sfx('open'); GM.gflNow=false; gflSfx(cnt); render(); scrollTo(0,0);
 }
-function gmNext(){ if(gmFinal() && !GM.hsjGo){ hsjDrum(); return; } if(gmFinal()){ GM.hsjGo=false; GM.phase='final'; gsvClear(); sfx('fanfare'); setTimeout(()=>{ try{ confetti(); }catch(e){} },200); render(); scrollTo(0,0); return; } GM.turn++; gmNews(); }
+function gmNext(){ if(gmFinal() && !GM.hsjGo){ hsjDrum(); return; } if(gmFinal()){ GM.hsjGo=false; GM.phase='final'; gsvClear(); tbrRec(); sfx('fanfare'); setTimeout(()=>{ try{ confetti(); }catch(e){} },200); render(); scrollTo(0,0); return; } GM.turn++; gmNews(); }
 function gmQuit(){ clearInterval(GM_T); tcdWake(false); gsvSave(); GM=null;   /* まちがえて「やめる」を押しても、つづきは残す（新しい試合か最終結果で消える） */ go('home'); }
 function gmRank(){ const s=GM.teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.score-a.t.score||b.t.uniq-a.t.uniq); s.forEach((x,j)=>{ x.r = j && s[j-1].t.score===x.t.score && s[j-1].t.uniq===x.t.uniq ? s[j-1].r : j+1; }); return s; }
 function gmPayout(n){ const r=GM.cfg.table[n], mx=Math.max(...r); return `<div class="gm-pay">${IND.map((d,c)=>`<div class="${r[c]===mx?'top':''}${r[c]<0?' neg':''}" style="--c:var(--i${c})"><span class="ic">${svg(c,2.2)}</span><b>${sgn(r[c])}</b><small>${d}</small></div>`).join('')}</div>`; }
@@ -19948,7 +19989,7 @@ function gmMC(){
 function gmView(){
   if(!GM) gmOpen();
   const top=`<div class="gm-top"><span class="label">${GM.unit==='player'?'🃏 テーブルモード':'📺 進行役モード'}</span>${GM.phase!=='setup'?`<span class="gm-turn">TURN ${GM.turn+1}/${TURNS}${GM.b4&&gmFinal()?' · 大引け':''}</span>`:''}${document.fullscreenEnabled?'<button class="btn ghost gm-fs" onclick="gmFull()" aria-label="全画面">⛶<span> 全画面</span></button>':''}<button class="btn ghost gm-quit" onclick="gmQuit()">やめる</button></div>`;
-  if(GM.phase==='setup') return `<div class="col gm">${top}${gmMC()}${gsvBox(true)}
+  if(GM.phase==='setup') return `<div class="col gm">${top}${gmMC()}${gsvBox(true)}${tbrChip()}
     <section class="panel"><h2 class="ttl">${GM.unit==='player'?'紙のカードで遊ぶ（テーブルモード）':'みんなで遊ぶ（教室・体験会・大人数）'}</h2>
       <div class="gm-unit"><button class="${GM.unit==='player'?'on':''}" onclick="gmUnit('player')"><i>🃏</i><b>紙のカードで遊ぶ</b><small>テーブルモード · 2〜6人</small></button><button class="${GM.unit!=='player'?'on':''}" onclick="gmUnit('team')"><i>📺</i><b>チーム対抗</b><small>進行役モード · 2〜10チーム</small></button></div>
       <p class="note">${GM.unit==='player'?'印刷した体験版や製品版のカードで遊ぶときの相棒です。アプリが<b>NEWSの発表・大引けの伏せ札・点数の計算</b>をします。みんながOPENしたら、出した産業をタップするだけ。山札もメモもいりません。':'アプリが<b>NEWSの発表・相談タイマー・点数の計算</b>をします。各チームは紙のカードか、指で産業を決めて、進行役が入力してください。1チームの人数は何人でもOK。大きな画面やプロジェクターに映すと盛り上がります。'}</p>
@@ -19988,7 +20029,7 @@ function gmView(){
   return `<div class="col gm">${top}${gmMC()}<section class="panel gm-fin"><span class="label">FINAL RESULT</span><div class="winner"><span>${w.map(x=>esc(x.t.name)).join('・')}</span> の勝ち！</div>
     <div class="gm-pod">${pod.map((x,j)=>`<div class="gm-p r${x.r}" style="--tc:${x.t.c};--d:${[300,700,0][j]}ms"><span class="gm-pa">${x.r===1?'👑':''}${x.t.a}</span><b>${esc(x.t.name)}</b><div style="height:${ph[x.r]||70}px"><span>${x.r}</span><small>${x.t.score}pt</small></div></div>`).join('')}</div>
     <div class="gm-score big">${R.map(({t,r})=>`<div style="--tc:${t.c}"><span class="gm-rk">${r}</span><span class="gm-ani">${t.a}</span><b>${esc(t.name)}</b><span class="note">独占 ${t.uniq}回</span><span class="gm-pt">${t.score}<small>pt</small></span></div>`).join('')}</div>
-    <div class="row" style="justify-content:center;gap:8px"><button class="btn go big" onclick="gmStart()">同じ${gu()}でもう一度</button><button class="btn big" onclick="gmOpen()">設定を変える</button><button class="btn ghost big" onclick="gmCopy()">📋 結果をコピー</button></div><button class="btn gold huge hsj-go" onclick="openSheet('hsj')">🏅 みんなに 表彰状を わたす</button><div></div></section>
+    ${tbrPanel()}<div class="row" style="justify-content:center;gap:8px"><button class="btn go big" onclick="gmStart()">同じ${gu()}でもう一度</button><button class="btn big" onclick="gmOpen()">設定を変える</button><button class="btn ghost big" onclick="gmCopy()">📋 結果をコピー</button></div><button class="btn gold huge hsj-go" onclick="openSheet('hsj')">🏅 みんなに 表彰状を わたす</button><div></div></section>
     ${mo.length?`<section class="panel"><h3>🎬 この試合の名場面</h3><div class="gm-mvp">${mo.map((m,i)=>`<div style="--d:${i*120}ms"><i>${m[0]}</i><span><small>${m[1]}</small><b>${m[2]}</b></span></div>`).join('')}</div></section>`:''}
     <section class="panel"><h3>📈 点数の推移</h3>${gmChart()}<div class="gm-leg">${GM.teams.map(t=>`<span style="--tc:${t.c}">${t.a} ${esc(t.name)}</span>`).join('')}</div></section>
     <section class="panel"><div class="row spread"><h3>🧑‍🏫 ふりかえりの問い</h3><span class="note">タップで答えのヒント</span></div><p class="note">試合で出たNEWSについて、みんなで「なぜ？」を話してみよう。</p>${gmQs()}</section></div>`;
