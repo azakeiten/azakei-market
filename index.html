@@ -7666,6 +7666,15 @@ html.light .tbr-chip{background:#fff6d8;border-color:#e8b84a;color:#3a2a10}html.
 @keyframes tbrPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 @media (max-width:360px){.tbr-r{grid-template-columns:22px minmax(0,1fr) 34px 32px 44px;font-size:12px}.tbr-r .tbr-st span{display:none}.tbr-r .tbr-st{margin-left:3px}}
 @media (prefers-reduced-motion:reduce){.tbr-hl,.tbr-r{animation:none}}
+.tmg-btn{display:block;width:100%;padding:10px 12px;border-radius:14px;border:2px dashed rgba(120,200,255,.6);background:rgba(120,200,255,.1);color:inherit;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.tmg-st{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.tmg-st li{display:grid;grid-template-columns:24px 40px minmax(0,1fr);gap:8px;align-items:start;padding:10px;border-radius:14px;background:var(--panel2,rgba(255,255,255,.06));animation:tcdIn .35s var(--d,0ms) both}
+.tmg-n{width:24px;height:24px;border-radius:50%;background:#ffc83a;color:#3a2000;font-weight:900;display:grid;place-items:center;font-size:13px;margin-top:6px}
+.tmg-i{font-size:30px;line-height:1.2;text-align:center}
+.tmg-st b{font-size:15px}.tmg-st p{margin:2px 0 0;font-size:13px;line-height:1.6}.tmg-st p b{font-size:inherit;color:#ffc83a}
+html.light .tmg-st p b{color:#b36b00}
+.tmg-tip{font-size:12.5px;line-height:1.6;padding:8px 10px;border-radius:10px;background:rgba(255,200,58,.12);margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){.tmg-st li{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -9735,8 +9744,7 @@ const isEX = k => k>=6;
 const T=(x,y,t,sz,fill,o)=>`<text x="${x}" y="${y}" font-family="${o&&o.f||'M PLUS Rounded 1c, sans-serif'}" font-weight="${o&&o.w||800}" font-size="${sz}" fill="${fill}"${o&&o.a?` text-anchor="${o.a}"`:''}${o&&o.ls?` letter-spacing="${o.ls}"`:''}>${t}</text>`;
 const arrowUp=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -40 L28 -6 H12 V40 H-12 V-6 H-28Z" fill="${c}" stroke="#fff" stroke-width="4"/>`;
 function scene(k){ /* 画面の中の絵（0..562 × 0..338） */
-  if(k>=18){ let a=''; try{ a=newsArtAuto(NCX_N[k-18],NCX_T[k-18]).replace('<svg class="nart"','<svg x="31" y="14" width="500" height="320"'); }catch(e){} return R(0,0,562,338,['#ffe0c8','#d8ecff','#e6e0ff','#fff0c8','#e0f8e8','#d8f0ff'][k-18])+`<g color="#2a2640">${a}</g>`; }   /* v404: 時事パック2は部品の挿し絵で */
-  let s=R(0,0,562,338,['#ffb36a','#8fd0ff','#9fd8ff','#ffd6e6','#7fc8ff','#1d2160','#ffd08a','#bfe4ff','#2a1a50','#bff0c8','#d8e4ff','#ffe0ec','#141c48','#ffb070','#c8f0ff','#ffe9c4','#c8ffe6','#e8f0ff'][k]);
+  let s=R(0,0,562,338,['#ffb36a','#8fd0ff','#9fd8ff','#ffd6e6','#7fc8ff','#1d2160','#ffd08a','#bfe4ff','#2a1a50','#bff0c8','#d8e4ff','#ffe0ec','#141c48','#ffb070','#c8f0ff','#ffe9c4','#c8ffe6','#e8f0ff','#ffe0c8','#d8ecff','#e6e0ff','#fff0c8','#e0f8e8','#d8f0ff'][k]);
   const big=(x,y,t,sz,c)=>T(x,y,t,sz,c,{a:'middle',f:'Dela Gothic One, sans-serif',w:400});
   const arrowDn=(x,y,sc,c)=>arrowUp(x,y,sc,c).replace('scale(','rotate(180) scale(');
   const phone=(x,y,c)=>`<g transform="translate(${x} ${y})">${R(-55,-100,110,200,'#141428',20)}${R(-45,-84,90,160,c,8)}<circle cy="88" r="6" fill="#555"/></g>`;
@@ -9770,6 +9778,34 @@ function scene(k){ /* 画面の中の絵（0..562 × 0..338） */
     s+=`<g transform="translate(470 270)">${R(-34,-170,68,170,'#f4f6fa',10)}${R(-24,-156,48,40,'#2fd47a',6)}${big(0,-124,'⚡',26,'#fff')}<path d="M-34 -80 C-90 -80 -100 -40 -130 -50" stroke="#2a2838" stroke-width="8" fill="none"/></g>`; }
   if(k===17){ s+=phone(140,180,'#ffffff')+`<path d="M95 220 L120 190 L140 205 L165 150 L180 160" fill="none" stroke="#2fd47a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`+T(140,130,'つみたて',18,'#2a2640',{a:'middle'});
     s+=`<g transform="translate(380 200)"><ellipse rx="110" ry="80" fill="#ff9ab8"/><circle cx="80" cy="-20" r="10" fill="#2a1a33"/><ellipse cx="110" cy="10" rx="26" ry="20" fill="#ff7aa0"/>${R(-70,60,30,40,'#ff9ab8',8)}${R(40,60,30,40,'#ff9ab8',8)}${R(-20,-84,60,12,'#c42a66',6)}</g>`+`<g transform="translate(390 70)"><circle r="30" fill="#ffd23a" stroke="#c48a00" stroke-width="4"/>${big(0,12,'¥',30,'#c48a00')}</g>`+arrowUp(520,120,.8,'#2fd47a'); }
+  if(k===18){ s+=R(0,270,562,68,'#f0d2b0')+R(20,250,520,22,'#c9955a',4);
+    const tag=(x,o,n)=>`<g transform="translate(${x} 190)">${R(-56,0,112,58,'#fff',10)}<circle cx="-42" cy="12" r="5" fill="#c9955a"/>${T(4,22,o,18,'#9a94a8',{a:'middle'})}<path d="M-22 16 H30" stroke="#e8364a" stroke-width="3"/>${T(4,50,n,26,'#e8364a',{a:'middle',f:'Dela Gothic One, sans-serif',w:400})}</g>`;
+    s+=`<g transform="translate(90 80)">${R(-30,0,60,100,'#fff',6)}${R(-30,0,60,30,'#5f86ff',6)}<path d="M-30 0 L0 -24 L30 0Z" fill="#5f86ff"/>${T(0,72,'MILK',15,'#5f86ff',{a:'middle'})}</g>`+tag(90,'¥200','¥260');
+    s+=`<g transform="translate(250 130)"><ellipse rx="62" ry="40" fill="#e8b060"/><path d="M-40 -12 q10 -14 20 0 M-6 -16 q10 -14 20 0 M28 -12 q10 -14 20 0" stroke="#c48a30" stroke-width="5" fill="none"/></g>`+tag(250,'¥150','¥190');
+    s+=`<g transform="translate(410 110)"><circle r="40" fill="#ffe27a" stroke="#c48a00" stroke-width="5"/>${R(-18,36,36,26,'#9aa6c4',4)}<path d="M-12 0 l8 14 l8 -14 l8 14" stroke="#c48a00" stroke-width="4" fill="none"/></g>`+tag(410,'電気代','UP!');
+    s+=arrowUp(515,120,1.1,'#e8364a'); }
+  if(k===19){ s+=R(0,282,562,56,'#9aa6c4');
+    s+=R(30,170,230,112,'#f4f6fa',6)+`<path d="M30 170 L80 130 L80 170 L130 130 L130 170 L180 130 L180 170 L230 130 L230 170 L260 150 V170Z" fill="#dfe6f5" stroke="#9aa6c4" stroke-width="3"/>`+winGrid(46,188,6,2,22,20,12,16,'#9fd8ff')+R(120,236,50,46,'#5f86ff',4);
+    s+=R(296,52,12,230,'#ffb23a')+R(270,52,170,12,'#ffb23a')+`<path d="M430 64 V104" stroke="#444" stroke-width="3"/>`+`<g transform="translate(430 128)">${R(-22,-22,44,44,'#2a2838',5)}${R(-12,-12,24,24,'#4fe3ff',3)}</g>`;
+    let pins=''; for(let i=0;i<5;i++){ const p=-48+i*24; pins+=`<path d="M${p} -78 V-64 M${p} 64 V78 M-78 ${p} H-64 M64 ${p} H78" stroke="#c8d0dc" stroke-width="7" stroke-linecap="round"/>`; }
+    s+=`<g transform="translate(470 220) scale(.72)">${pins}${R(-66,-66,132,132,'#2a2838',12)}${R(-40,-40,80,80,'#5f86ff',8)}${T(0,10,'CHIP',24,'#fff',{a:'middle',f:'Dela Gothic One, sans-serif',w:400})}</g>`; }
+  if(k===20){ s+=R(0,282,562,56,'#c8c0e8');
+    s+=`<g transform="translate(36 40)">${R(0,0,250,170,'#fff',14)}${R(0,0,250,46,'#e8364a',14)}${R(0,30,250,16,'#e8364a')}${T(125,32,'スタッフ募集！',26,'#fff',{a:'middle',f:'Dela Gothic One, sans-serif',w:400})}${T(125,96,'時給アップ',30,'#e8364a',{a:'middle',f:'Dela Gothic One, sans-serif',w:400})}${T(125,140,'いっしょに はたらこう',19,'#2a2640',{a:'middle'})}</g>`+R(150,210,14,72,'#8a7a6a');
+    [[330,'#d8d0f0'],[400,'#d8d0f0']].forEach(([x,c])=>s+=`<g transform="translate(${x} 282)"><circle cy="-108" r="20" fill="none" stroke="#9a8ec8" stroke-width="4" stroke-dasharray="7 6"/><rect x="-22" y="-84" width="44" height="80" rx="14" fill="none" stroke="#9a8ec8" stroke-width="4" stroke-dasharray="7 6"/>${T(0,-36,'?',30,'#9a8ec8',{a:'middle',f:'Dela Gothic One, sans-serif',w:400})}</g>`);
+    s+=`<g transform="translate(486 300) scale(2.3)">${person(0,0,'#20c6d1','#3a2a2a').replace(/<g transform="translate\(0 0\)">|<\/g>$/g,'')}</g>`+R(408,242,60,40,'#c9955a',4)+R(414,206,48,36,'#c9955a',4)+R(520,250,36,32,'#c9955a',4)+`<path d="M514 192 q6 10 0 16 q-6 -6 0 -16z" fill="#4fe3ff"/>`; }
+  if(k===21){ s+=R(0,276,562,62,'#a8d8a0');
+    s+=`<path d="M10 48 Q281 110 552 48" stroke="#8a7a6a" stroke-width="3" fill="none"/>`; for(let i=0;i<9;i++){ const x=40+i*60, y=56+Math.sin(i/8*Math.PI)*28; s+=`<path d="M${x-14} ${y} L${x+14} ${y} L${x} ${y+26}Z" fill="${['#ff7a3d','#eab520','#5f86ff','#ff5c9a','#20c6d1','#a77bff'][i%6]}"/>`; }
+    s+=`<g transform="translate(281 182)"><circle r="54" fill="#5f86ff"/><path d="M-34 -24 q20 -14 34 0 q10 18 -10 26 q-24 2 -24 -26z M10 14 q20 -10 32 6 q-4 22 -26 18z" fill="#79c062"/><path d="M-54 0 H54 M0 -54 V54" stroke="#fff" stroke-width="2" opacity=".5"/></g>`;
+    s+=`<ellipse cx="281" cy="250" rx="250" ry="46" fill="none" stroke="#a8743e" stroke-width="22"/>`+[-200,-100,0,100,200].map(dx=>R(281+dx-7,250+Math.abs(dx)*-.05,14,40,'#8a5a2e',3)).join('')+T(281,326,'WORLD EXPO',22,'#2a2640',{a:'middle',f:'Dela Gothic One, sans-serif',w:400}); }
+  if(k===22){ s+=R(0,276,562,62,'#bfe0c8');
+    s+=`<g transform="translate(280 150)">${R(-120,-90,240,140,'#2a2838',20)}${R(-100,-74,200,108,'#4fe3ff',10)}<path d="M0 -50 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3z" fill="#ffe27a"/></g>`;
+    s+=`<g transform="translate(280 250)">${R(-90,-26,180,52,'#ff5c9a',26)}${R(-62,-6,28,8,'#fff',2)}${R(-52,-16,8,28,'#fff',2)}<circle cx="44" cy="-6" r="7" fill="#fff"/><circle cx="60" cy="8" r="7" fill="#fff"/></g>`;
+    s+=`<g transform="translate(470 80)"><path d="M0 -50 L12 -16 L48 -22 L22 4 L40 36 L6 22 L-14 50 L-16 14 L-50 6 L-18 -12Z" fill="#ffe27a" stroke="#eab520" stroke-width="4"/>${T(0,10,'NEW',22,'#c42a2a',{a:'middle',f:'Dela Gothic One, sans-serif',w:400})}</g>`;
+    [[40,'#ff7a3d'],[80,'#a77bff'],[120,'#20c6d1'],[440,'#ff5c9a'],[490,'#5f86ff'],[530,'#eab520']].forEach(([x,c])=>s+=`<g transform="translate(${x} 330) scale(1.6)">${person(0,0,c).replace(/<g transform="translate\(0 0\)">|<\/g>$/g,'')}</g>`); }
+  if(k===23){ s+=`<path d="M0 240 Q140 220 280 240 T562 236 V338 H0Z" fill="#3a7ad0"/>`+ship(220,252);
+    s+=R(446,70,14,180,'#e8364a')+R(400,70,140,12,'#e8364a')+`<path d="M410 82 V120" stroke="#444" stroke-width="3"/>`+R(392,120,40,24,'#20c6d1',2)+R(470,190,80,30,'#eab520',2)+R(470,160,80,30,'#ff7a3d',2)+R(470,220,80,20,'#79c062',2);
+    s+=`<g transform="translate(96 92)"><circle r="56" fill="#5f86ff"/><path d="M-36 -26 q22 -16 38 0 q10 20 -12 28 q-26 2 -26 -28z M12 16 q22 -10 34 6 q-4 24 -28 20z" fill="#79c062"/></g>`;
+    s+=`<path d="M170 70 Q260 20 350 70" stroke="#2fd47a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M350 70 l-22 -2 l10 -18z" fill="#2fd47a"/><path d="M350 112 Q260 160 170 112" stroke="#ff7a3d" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M170 112 l22 2 l-10 18z" fill="#ff7a3d"/>`+T(260,98,'輸出・輸入',20,'#2a2640',{a:'middle'}); }
   if(k===0){ s+=R(0,250,562,88,'#6a6a7a')+R(70,120,120,130,'#ffffff',6)+R(70,120,120,30,'#e8364a',6)+T(130,143,'GAS',22,'#fff',{a:'middle',f:'Dela Gothic One, sans-serif',w:400})+R(84,160,92,70,'#141428',6)+T(130,206,'¥198',30,'#ffe27a',{a:'middle',f:'Dela Gothic One, sans-serif',w:400});
     for(let i=0;i<3;i++) s+=R(260+i*62,190,52,64,'#ff7a3d',8)+R(260+i*62,206,52,6,'#c24a12')+R(260+i*62,236,52,6,'#c24a12');
     s+=arrowUp(470,150,1.6,'#e8364a')+`<path d="M420 80 q20 -40 40 0 q10 20 -20 30 q-30 -10 -20 -30z" fill="#ffd23a" opacity=".9"/>`; }
@@ -9981,7 +10017,7 @@ function pcardBody(){
     <div class="pcs-card" key="${id}"><div class="pcs-in${pcCnt(id)>=PC_KIRA?' kira':''}">${pcSVG(id,true)}</div></div>
     <p class="pcs-cnt">${pcCnt(id)>=PC_KIRA?'✨ キラカード · ':''}出会った回数 <b>${pcCnt(id)}</b> 回${pcCnt(id)<PC_KIRA?`（あと ${PC_KIRA-pcCnt(id)} 回でキラ）`:''}</p>
     <div class="pcs-nav"><button class="btn" onclick="pcGo(-1)" ${L.length<2?'disabled':''}>◀ 前</button><button class="btn ghost" onclick="openSheet('${detail}')">📖 くわしく</button><button class="btn" onclick="pcGo(1)" ${L.length<2?'disabled':''}>次 ▶</button></div>
-    <p class="note" style="text-align:center">${id[0]==='n'&&+id.slice(1)>=18?'📱 アプリ限定カード（印刷用のカードには まだ入っていません）':'印刷用のカードと同じデザインです'}</p></div>`;
+    <p class="note" style="text-align:center">${id[0]==='n'&&+id.slice(1)>=18?'🖨 印刷用の「時事パック2 追加シート」と同じデザインです':'印刷用のカードと同じデザインです'}</p></div>`;
 }
 const PC_KIRA=5;
 const pcCnt = id => ((S.prof.dexc||{})[id])||0;
@@ -15098,7 +15134,7 @@ function gsvResume(){ const d=gsvGet(); if(!d){ toast('つづきのデータが�
     tcdOv(`<div class="tcd-in gsv-sp"><small>WELCOME BACK</small><b class="gsv-big">つづきから！</b><p>TURN ${GM.turn+1} / ${TURNS}</p><ol>${R.slice(0,3).map(x=>`<li><span>${x.r}</span>${esc(x.t.a)} ${esc(x.t.name)}<em>${x.t.score}pt</em></li>`).join('')}</ol></div>`,'gsv-ov');
     sfx('coin'); haptic(20); const o=document.getElementById('tcdOv'), done=()=>{ if(document.getElementById('tcdOv')===o) tcdEnd(); }; if(o) o.onclick=done; setTimeout(done,1800); }
 }
-function gsvFloat(){ try{ if(document.getElementById('gsvFloat') || GM || (typeof G!=='undefined'&&G) || S.screen!=='home') return; const h=gsvBox(false); if(!h) return;
+function gsvFloat(){ try{ if(document.getElementById('gsvFloat') || GM || (typeof G!=='undefined'&&G) || S.screen!=='home') return; const h=gsvBox(false)||gssBox(); if(!h) return;
   const w=document.createElement('div'); w.id='gsvFloat'; w.innerHTML=h; document.body.appendChild(w); }catch(e){} }
 addEventListener('pagehide', gsvSave); document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') gsvSave(); });
 setTimeout(gsvFloat, 1600);
@@ -15124,6 +15160,38 @@ function tbrPanel(){ const L=tbrAll(); if(!L.length) return ''; const names=GM.t
 function tbrChip(){ const L=tbrAll(); if(!L.length) return ''; const a=L[0], st=tbrStreak(a.w[0],L);
   return `<div class="tbr-chip">📚 前回の優勝：<b>${a.w.map(esc).join('・')}</b>${st>=2&&a.w.length===1?`<i class="tbr-st">🔥${st}連勝中</i>`:''}<span>通算 ${L.length}試合</span></div>`; }
 function tbrClear(){ if(!confirm('テーブルモードの通算成績をすべてけしますか？（もとにもどせません）')) return; const u=GM?GM.unit:'player'; S.prof.gmRec=(S.prof.gmRec||[]).filter(x=>x.u!==u); saveProfile(); toast('通算成績をけしました'); render(); }
+let TMG_AUTO=false;
+function tmgBtn(){ if(!GM||GM.unit!=='player') return '';
+  if(!S.prof.tmgSeen && !TMG_AUTO){ TMG_AUTO=true; setTimeout(()=>{ if(GM&&GM.phase==='setup') openSheet('tmg'); },500); }
+  return `<button class="tmg-btn" onclick="openSheet('tmg')">📖 はじめての遊び方（1分）</button>`; }
+function tmgBody(){ S.prof.tmgSeen=1; saveProfile();
+  const st=[['🃏','じゅんび','ひとり1セット、<b>産業カード6枚</b>（エネルギー・金融・製造・小売・運輸・メディア）を持つ。NEWSカードはいらないよ（アプリが出す）。'],
+    ['📺','NEWSを見る','アプリがNEWSを発表。<b>どの産業が何点</b>になるか、表を見よう。'],
+    ['🤫','1枚えらぶ','産業カードを1枚、<b>うら向き</b>で前に出す。相談・はったりもOK！'],
+    ['🎬','いっせいにOPEN','「3・2・1… OPEN！」の声で全員表向き。出した産業を<b>アプリでタップ</b>。'],
+    ['🧮','点数はアプリにおまかせ','だれとも被らなければ<b>独占ボーナス＋2</b>。被ったら表の点だけ。一度出したカードは、もう使えない。'],
+    ['🏁','4ターンで決着','最後のNEWSは<b>伏せたまま</b>出して、点数<b>2倍</b>（大引け）。合計がいちばん多い人の勝ち！']];
+  return `<div class="tmg"><span class="label">HOW TO PLAY · TABLE MODE</span><h3 class="ttl">🃏 はじめてのテーブルモード</h3><p class="note">印刷したカードとスマホ1台で遊べます。進行と計算はアプリ、カードを出すのはみんな。</p>
+    <ol class="tmg-st">${st.map(([i,t,d],j)=>`<li style="--d:${j*80}ms"><span class="tmg-n">${j+1}</span><span class="tmg-i">${i}</span><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ol>
+    <p class="tmg-tip">💡 カードがない？ → <b>ルール → ルールブック</b>の一番上から、印刷用カードのPDFをダウンロードできます。</p>
+    <button class="btn go huge" onclick="closeSheet()">わかった！ はじめる</button></div>`; }
+const GSS_K='azakei-g-save'; let GSS_LAST='';
+function gssFree(){ return !!(G && !G.online && !G.daily && !G.chal && !G.cup && !G.story && G.surv==null && !G.boss && !G.duel && !G.mirror && !G.draft && !MIR_ON); }
+function gssTick(){ if(!G) return; if(G.phase==='final'){ if(GSS_LAST!=='F'){ GSS_LAST='F'; try{ localStorage.removeItem(GSS_K); }catch(e){} } return; }
+  if(!gssFree() || G.phase!=='choose' || G.ov || G.active<0) return; const p=G.players[G.active]; if(!p || p.type==='cpu' || p.pick!=null) return;
+  const key=G.gid+':'+G.turn; if(key===GSS_LAST) return; GSS_LAST=key; save(GSS_K,{v:1,t:Date.now(),turns:TURNS,scr:S.screen,g:G}); }
+function gssGet(){ const d=load(GSS_K); if(!d||d.v!==1||!d.g||!d.g.players||Date.now()-d.t>GSV_MAX){ if(d) try{ localStorage.removeItem(GSS_K); }catch(e){} return null; } return d; }
+function gssBox(){ const d=gssGet(); if(!d) return ''; const g=d.g, me=g.players[0]||{}, top=Math.max(...g.players.map(p=>p.score||0));
+  return `<section class="gsv gss" id="gssBox"><button class="gsv-x" onclick="document.getElementById('gsvFloat').remove()" aria-label="とじる（データはのこります）">×</button><div class="gsv-ic">🎮</div><div class="gsv-tx"><b>対戦の つづきがあります</b><small>TURN ${Math.min(g.turn+1,d.turns)}/${d.turns}・${g.players.length}人・${esc(me.name||'あなた')} ${me.score||0}pt${(me.score||0)>=top?'（首位！）':''}・${gsvAgo(d.t)}</small></div>
+    <div class="gsv-bt"><button class="btn go" onclick="gssResume()">▶ つづきから</button><button class="btn ghost" onclick="gssDrop()">すてる</button></div></section>`; }
+function gssDrop(){ try{ localStorage.removeItem(GSS_K); }catch(e){} sfx('click'); const c=document.getElementById('gsvFloat'); if(c) c.remove(); toast('つづきのデータをすてました'); }
+function gssResume(){ const d=gssGet(); if(!d){ toast('つづきのデータが見つかりません'); return; } if(GM){ toast('テーブルモードを終えてから開いてね'); return; }
+  const c=document.getElementById('gsvFloat'); if(c) c.remove(); try{ closeSheet(); }catch(e){}
+  TURNS=d.turns||4; G=d.g; G.ov=null; GSS_LAST=G.gid+':'+G.turn; S.screen=d.scr||'home'; render(); scrollTo(0,0);
+  if(!reduced() && !TCD_BUSY){ TCD_BUSY=true; const me=G.players[0];
+    tcdOv(`<div class="tcd-in gsv-sp"><small>WELCOME BACK</small><b class="gsv-big">つづきから！</b><p>TURN ${G.turn+1} / ${TURNS}</p><ol>${G.players.map(p=>p).sort((a,b)=>b.score-a.score).slice(0,3).map((p,j)=>`<li><span>${j+1}</span>${esc(p.name)}<em>${p.score}pt</em></li>`).join('')}</ol></div>`,'gsv-ov');
+    sfx('coin'); const o=document.getElementById('tcdOv'), done=()=>{ if(document.getElementById('tcdOv')===o) tcdEnd(); }; if(o) o.onclick=done; setTimeout(done,1800); } }
+try{ const __gssR=render; render=function(){ const r=__gssR.apply(this,arguments); try{ gssTick(); }catch(e){} return r; }; }catch(e){}
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -15531,6 +15599,7 @@ function showEmote(peer,data){
 }
 function toast(t){ const el=document.getElementById('toast'); if(!el) return; el.textContent=t; el.classList.add('on'); clearTimeout(toast.tm); toast.tm=setTimeout(()=>el.classList.remove('on'),3200); }
 const BOOKS={
+  pack2:{file:'jiji-pack2.pdf', name:'AZAKEI_MARKET_jiji_pack2_A4.pdf', title:'追加シート：時事パック2（6枚）', sub:'物価高・半導体ラッシュ・人手不足・万博開催・新作ゲーム機・貿易ブーム＋あそびかた3枚 · A4 2ページ（おもて→うら） · クラシックEXで使えます'},
   machi:{file:'machi-cards-A4.pdf', name:'AZAKEI_MARKET_print_cards_A4.pdf', title:'印刷用カードセット（本番用）', sub:'産業カード・NEWSカード（クラシック／EX／歴史／未来）・うら面・得点表 · A4 24ページ · おもて→うら の順で 両面印刷OK · 63×88mm トンボつき'},
   classic:{file:'rulebook-classic.pdf', png:'rulebook-classic.png', pngName:'AZAKEI_MARKET_rulebook.png', name:'AZAKEI_MARKET_rulebook.pdf', md:'AZAKEI_MARKET_rulebook.md', title:'β4 ルールブック', sub:'クラシック · A4 11ページ · 大引けサプライズ・上級ルール入り'},
   history:{file:'rulebook-history.pdf', png:'rulebook-history.png', pngName:'AZAKEI_MARKET_history_rulebook.png', name:'AZAKEI_MARKET_history_rulebook.pdf', md:'AZAKEI_MARKET_history_rulebook.md', title:'歴史モード ルールブック', sub:'1964〜2025 · A4 9ページ'},
@@ -15657,6 +15726,7 @@ function renderSheet(){
   else if(k==='duelnew') body=duelNewBody();
   else if(k==='tutorial') body=tutorialBody();
   else if(k==='kfr') body=kfrBody(); else if(k==='hsj') body=hsjBody();
+  else if(k==='tmg') body=tmgBody();
   else if(k==='card') body=cardSheetBody();
   else if(k==='longtut') body=longTutBody();
   else if(k==='login') body=loginBody();
@@ -19992,7 +20062,7 @@ function gmMC(){
 function gmView(){
   if(!GM) gmOpen();
   const top=`<div class="gm-top"><span class="label">${GM.unit==='player'?'🃏 テーブルモード':'📺 進行役モード'}</span>${GM.phase!=='setup'?`<span class="gm-turn">TURN ${GM.turn+1}/${TURNS}${GM.b4&&gmFinal()?' · 大引け':''}</span>`:''}${document.fullscreenEnabled?'<button class="btn ghost gm-fs" onclick="gmFull()" aria-label="全画面">⛶<span> 全画面</span></button>':''}<button class="btn ghost gm-quit" onclick="gmQuit()">やめる</button></div>`;
-  if(GM.phase==='setup') return `<div class="col gm">${top}${gmMC()}${gsvBox(true)}${tbrChip()}
+  if(GM.phase==='setup') return `<div class="col gm">${top}${gmMC()}${gsvBox(true)}${tbrChip()}${tmgBtn()}
     <section class="panel"><h2 class="ttl">${GM.unit==='player'?'紙のカードで遊ぶ（テーブルモード）':'みんなで遊ぶ（教室・体験会・大人数）'}</h2>
       <div class="gm-unit"><button class="${GM.unit==='player'?'on':''}" onclick="gmUnit('player')"><i>🃏</i><b>紙のカードで遊ぶ</b><small>テーブルモード · 2〜6人</small></button><button class="${GM.unit!=='player'?'on':''}" onclick="gmUnit('team')"><i>📺</i><b>チーム対抗</b><small>進行役モード · 2〜10チーム</small></button></div>
       <p class="note">${GM.unit==='player'?'印刷した体験版や製品版のカードで遊ぶときの相棒です。アプリが<b>NEWSの発表・大引けの伏せ札・点数の計算</b>をします。みんながOPENしたら、出した産業をタップするだけ。山札もメモもいりません。':'アプリが<b>NEWSの発表・相談タイマー・点数の計算</b>をします。各チームは紙のカードか、指で産業を決めて、進行役が入力してください。1チームの人数は何人でもOK。大きな画面やプロジェクターに映すと盛り上がります。'}</p>
@@ -23139,7 +23209,8 @@ function rulesView(){
     <section class="panel"><div class="row spread"><h3>クラシックの得点表を編集</h3><span class="note">金色の枠はβ2原案から変えたマス</span></div>
       ${scoreTable(true)}<p class="note">変更はこのブラウザに保存されます。変えたら「ラボ」で確かめられます。</p></section>`;
   if(tab==='book') body=`<section class="panel dlmain"><span class="dlmain-tag">🖨️ 本番の 印刷は これ</span><h3>印刷用カードセット（PDF）</h3><p class="note">実際に印刷して遊ぶカードです。おもて → そのうら の順に並んでいるので、そのまま「両面印刷」で刷れます（長辺とじ・短辺とじ どちらでも そろいます）。はじめに 1〜2ページ目だけ 試し刷りして、うら面の 5cm ものさしが ちょうど 5cm か（倍率は「実寸・100%」）、光に すかして おもての ＋ が 赤い ○ に 入るかを 確かめてから 全部 刷ると安心です。刷ったら、トンボ（角の線）に合わせて切ってください。カードと カードの あいだは 3mm あるので、1本ずつ 2回 切ります。</p>
-      <div class="dlrow"><button class="dl dlmain-b" onclick="downloadBook('machi')"><span class="dlic">PDF</span><span><b>${BOOKS.machi.title}</b><span class="note">${BOOKS.machi.sub}</span></span></button></div></section>
+      <div class="dlrow"><button class="dl dlmain-b" onclick="downloadBook('machi')"><span class="dlic">PDF</span><span><b>${BOOKS.machi.title}</b><span class="note">${BOOKS.machi.sub}</span></span></button></div>
+      <div class="dlrow"><button class="dl" onclick="downloadBook('pack2')"><span class="dlic">PDF</span><span><b>🆕 ${BOOKS.pack2.title}</b><span class="note">${BOOKS.pack2.sub}</span></span></button></div></section>
     <section class="panel"><h3>ルールブック（PDF）</h3><p class="note">印刷して遊べるPDFです。カードを手作りするときの得点表や、歴史モードの年表チェックシートも入っています。</p>
       <div class="dlrow">${['classic','history','long','future'].map(k=>`<button class="dl${k==='history'?' hist':k==='long'?' long':k==='future'?' fut':''}" onclick="downloadBook('${k}')"><span class="dlic">PDF</span><span><b${k==='history'?' style="font-family:var(--serif)"':''}>${BOOKS[k].title}</b><span class="note">${BOOKS[k].sub}</span></span></button>`).join('')}</div>
       <div class="row" style="gap:8px">${['classic','history','long','future'].map(k=>`<button class="btn" onclick="downloadPng('${k}')">${k==='classic'?'クラシック':k==='long'?'ロング版':k==='future'?'未来編':'歴史モード'}を画像（PNG）で保存</button>`).join('')}${['classic','history','long','future'].map(k=>`<a class="btn ghost" href="${BOOKS[k].file}" target="_blank" rel="noopener" style="text-decoration:none">${k==='classic'?'クラシック':k==='long'?'ロング版':k==='future'?'未来編':'歴史モード'}のPDFを開く</a>`).join('')}${['classic','history','long','future'].map(k=>`<button class="btn ghost" onclick="downloadMd('${k}')">${k==='classic'?'クラシック':k==='long'?'ロング版':k==='future'?'未来編':'歴史モード'}のテキスト版（.md）</button>`).join('')}</div>
