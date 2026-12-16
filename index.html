@@ -7675,6 +7675,18 @@ html.light .tbr-chip{background:#fff6d8;border-color:#e8b84a;color:#3a2a10}html.
 html.light .tmg-st p b{color:#b36b00}
 .tmg-tip{font-size:12.5px;line-height:1.6;padding:8px 10px;border-radius:10px;background:rgba(255,200,58,.12);margin:0 0 12px}
 @media (prefers-reduced-motion:reduce){.tmg-st li{animation:none}}
+.gwh{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#e6f4ff,#d3ecff);color:#123a5c;border:2px solid #8cc8f2;margin:4px 0}
+.gwh-ic{font-size:30px;line-height:1}
+.gwh b{font-weight:900}
+.gwh small{display:block;font-size:12px;color:#3d6684;margin-top:3px}
+.gwh-ind{display:inline-flex;align-items:center;gap:4px;padding:1px 9px 1px 4px;border-radius:999px;background:var(--c);color:#fff}
+.gwh-ind svg{width:18px;height:18px}
+.gwh-hand{display:flex;gap:5px;margin-top:7px}
+.gwh-hand i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c)}
+.gwh-hand i svg{width:16px;height:16px}
+.gwh-hand i.used{opacity:.22;filter:grayscale(1)}
+.gwh-s em{background:#2a8fd6!important}
+.gwh-set small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -9866,6 +9878,7 @@ function rulesCard(b,round){
     <g ${round?`clip-path="url(#${id}r)"`:''}><rect x="${-B}" y="${-B}" width="${W+2*B}" height="${CH+2*B}" fill="#fffaf0"/>
       <rect x="${-B}" y="${-B}" width="${W+2*B}" height="${150+B}" fill="#1d1b3a"/>${T(W/2,96,'あそびかた',52,'#ffc83a',{a:'middle',f:'Dela Gothic One, sans-serif',w:400})}
       ${st.map((t,i)=>{ const ls=t.split('|'), y=205+i*106; return `<circle cx="70" cy="${y}" r="27" fill="${IND[i%6].c}"/>${T(70,y+10,i+1,28,'#fff',{a:'middle',f:'Dela Gothic One, sans-serif',w:400})}${ls.map((l,j)=>T(114,y+10+j*36,l,29,'#2a2640')).join('')}`; }).join('')}
+      ${R(40,788,W-80,44,'#f3ead2',22)}${T(W/2,818,'同点なら 独占の回数が多い人が上 ／ 2〜3人は クジラ入り',19,'#5a4a2a',{a:'middle',w:700})}
       ${T(W/2,858,'AZAKEI MARKET · 経済を読むカードゲーム',16,'#b0a890',{a:'middle',ls:1})}
     </g>${round?`<rect width="${W}" height="${CH}" rx="34" fill="none" stroke="#00000022" stroke-width="2"/>`:''}</svg>`;
 }
@@ -13662,7 +13675,7 @@ function startGame(online, daily, chalId, cupRun, storyK, survLv, bossK, duel){
   G.b4 = !!(!long && (freePlay ? S.b4 : true));   /* 2026-11 ルール整理：歴史・未来・デイリー・練習・ストーリー・カップ・サバイバル・ボス・挑戦状も同じ中心ルール（最後のNEWSは出したあとに発表・2倍）。ロング版は上級モードとして別 */   /* オンラインでもホストの設定でβ4 */   /* β4ルール：大引けサプライズ（最後のNEWSは出したあとに発表・点数2倍） */
   G.yomi = !!(!online && !daily && !ch && !cu && !sto && !sv && !bs && !du && S.yomi);
   G.chain = !!(!online && !daily && !ch && !cu && !sto && !sv && !bs && !du && S.chain);   /* 🔗 サプライチェーン（試作）：ふだんの対戦だけ */   /* 人気予想（試作）：ふだんの対戦だけ */
-  G.whale = G.b4 && G.players.length===2 ? {hand:[0,1,2,3,4,5], pick:null, used:[]} : null;
+  G.whale = G.b4 && (G.players.length===2 || (G.players.length===3 && !online && freePlay && !long && !G.teams)) ? {hand:[0,1,2,3,4,5], pick:null, used:[]} : null;
   G.draft = !!(!online && freePlay && !long && S.draft && !G.whale && G.players.length>=3 && !G.teams);   /* 🎴 ドラフト（試作） */
   G.dr = G.draft ? draftInit() : null;
   G.sd = (!online && freePlay && !long && S.sd) ? sdInit() : null;   /* 📈 需要と供給（試作） */
@@ -13683,7 +13696,7 @@ function startGame(online, daily, chalId, cupRun, storyK, survLv, bossK, duel){
   scrollTo(0,0);
   beginTurn();
 }
-function restartGame(){ if(G && G.mirror) (G.mirror.gh ? startGhostDuel(G.mirror.gh) : startMirror(G.mirror.fl)); else if(G && G.online){ if(G.host) startOnlineGame(); } else if(G && G.daily) startDaily(); else if(G && G.chal) startGame(false,null,G.chal); else if(G && G.cup) cupNext(G.cup.id); else if(G && G.story) startStory(G.story); else if(G && G.surv!=null) survNext(); else if(G && G.boss) startBoss(); else if(G && G.duel) startDuel(G.duel); else startGame(); }
+function restartGame(){ if(ofhLock()) return; if(G && G.mirror) (G.mirror.gh ? startGhostDuel(G.mirror.gh) : startMirror(G.mirror.fl)); else if(G && G.online){ if(G.host) startOnlineGame(); } else if(G && G.daily) startDaily(); else if(G && G.chal) startGame(false,null,G.chal); else if(G && G.cup) cupNext(G.cup.id); else if(G && G.story) startStory(G.story); else if(G && G.surv!=null) survNext(); else if(G && G.boss) startBoss(); else if(G && G.duel) startDuel(G.duel); else startGame(); }
 const isHuman = p => p.type==='human';
 const humans = () => G.players.filter(isHuman).length;
 const nm = i => G.cfg.names[i];
@@ -15169,7 +15182,7 @@ function tmgBody(){ S.prof.tmgSeen=1; saveProfile();
     ['📺','NEWSを見る','アプリがNEWSを発表。<b>どの産業が何点</b>になるか、表を見よう。'],
     ['🤫','1枚えらぶ','産業カードを1枚、<b>うら向き</b>で前に出す。相談・はったりもOK！'],
     ['🎬','いっせいにOPEN','「3・2・1… OPEN！」の声で全員表向き。出した産業を<b>アプリでタップ</b>。'],
-    ['🧮','点数はアプリにおまかせ','だれとも被らなければ<b>独占ボーナス＋2</b>。被ったら表の点だけ。一度出したカードは、もう使えない。'],
+    ['🧮','点数はアプリにおまかせ','だれとも被らなければ<b>独占ボーナス＋2</b>。被ったら表の点だけ。一度出したカードは、もう使えない。<br>2〜3人のときは 🐋クジラ も参加（アプリが出す）。'],
     ['🏁','4ターンで決着','最後のNEWSは<b>伏せたまま</b>出して、点数<b>2倍</b>（大引け）。合計がいちばん多い人の勝ち！']];
   return `<div class="tmg"><span class="label">HOW TO PLAY · TABLE MODE</span><h3 class="ttl">🃏 はじめてのテーブルモード</h3><p class="note">印刷したカードとスマホ1台で遊べます。進行と計算はアプリ、カードを出すのはみんな。</p>
     <ol class="tmg-st">${st.map(([i,t,d],j)=>`<li style="--d:${j*80}ms"><span class="tmg-n">${j+1}</span><span class="tmg-i">${i}</span><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ol>
@@ -15192,6 +15205,16 @@ function gssResume(){ const d=gssGet(); if(!d){ toast('つづきのデータが�
     tcdOv(`<div class="tcd-in gsv-sp"><small>WELCOME BACK</small><b class="gsv-big">つづきから！</b><p>TURN ${G.turn+1} / ${TURNS}</p><ol>${G.players.map(p=>p).sort((a,b)=>b.score-a.score).slice(0,3).map((p,j)=>`<li><span>${j+1}</span>${esc(p.name)}<em>${p.score}pt</em></li>`).join('')}</ol></div>`,'gsv-ov');
     sfx('coin'); const o=document.getElementById('tcdOv'), done=()=>{ if(document.getElementById('tcdOv')===o) tcdEnd(); }; if(o) o.onclick=done; setTimeout(done,1800); } }
 try{ const __gssR=render; render=function(){ const r=__gssR.apply(this,arguments); try{ gssTick(); }catch(e){} return r; }; }catch(e){}
+const OFH_LOCK=10000, OFH_AUTO=45000, OFH_SET=8000;
+const ofhLock = () => !!(G && G.online && G.host && G.phase==='final' && G.finT && Date.now()-G.finT<OFH_LOCK);
+function guestGoNext(){ clearTimeout(NET.pendT); NET.pendT=0; NET.finGo=true; const st=NET.pendSt; NET.pendSt=null; if(st) guestApply(st); }
+const gwhU = v => v+(GM&&GM.unit==='player'?'人':'チーム');
+function gwhNext(n){ const h=GM&&GM.wh&&GM.wh.hand, row=GM&&GM.cfg&&GM.cfg.table[n]; if(!h||!h.length||!row) return null; return h.reduce((a,c)=>row[c]>row[a]?c:a, h[0]); }
+function gwhPanel(){
+  if(!GM || !GM.wh || !['news','talk'].includes(GM.phase)) return '';
+  const w = GM.hidden ? null : gwhNext(GM.deck[GM.turn]);
+  return `<section class="gwh"><span class="gwh-ic">🐋</span><div><b>クジラ</b>${w==null?'は、大引けの発表を見てから いちばん点が高い産業に出します':`はこのターン <b class="gwh-ind" style="--c:var(--i${w})">${svg(w,1.6)}${IND[w]}</b> に出します`}<small>クジラと同じ産業を出すと「被り」。クジラの点は数えません</small><div class="gwh-hand">${IND.map((d,c)=>`<i class="${GM.wh.hand.includes(c)?'':'used'}" style="--c:var(--i${c})" title="${d}">${svg(c,1.6)}</i>`).join('')}</div></div></section>`;
+}
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -15272,7 +15295,7 @@ const logDeck = () => G.log && G.log.length ? G.log : G.deck.slice(0,TURNS);
 const termName = r => G.cfg.hist && G.fullPool ? `${r===0?'前半':'後半'}` : `第${r+1}期`;
 function termRange(r){ if(!G.fullPool) return ''; const ids=G.fullPool.slice(r*LONG_PER,(r+1)*LONG_PER); return `${yearOf(ids[0])}–${yearOf(ids[ids.length-1])}`; }
 const turnLabel = () => (isLong()?`${termName(G.round)} · `:'')+`TURN ${G.turn+1}/${TURNS}`;
-function finishGame(){ G.phase='final'; G.ov=null; recordResult(); repSave(); achCheck(); autoDiffAfter(); practiceDone(); leagueRecord(); boardRecord(); partyReward(); render(); netSync(); scrollTo(0,0); startCeremony(); }
+function finishGame(){ G.phase='final'; G.ov=null; G.finT=Date.now(); if(G.online && G.host) setTimeout(()=>{ if(G&&G.phase==='final') render(); }, OFH_LOCK+100); recordResult(); repSave(); achCheck(); autoDiffAfter(); practiceDone(); leagueRecord(); boardRecord(); partyReward(); render(); netSync(); scrollTo(0,0); startCeremony(); }
 function brandOf(us, prev){
   const n=[0,0,0,0,0,0]; let lastMono=-1;
   us.forEach(u=>{ if(u.k===1){ n[u.ind]++; lastMono=u.ind; } });
@@ -15319,13 +15342,15 @@ function settleRound(){
     return {i, gain:gains[i], bonus, ct:p.contract?{...p.contract}:null, done, cv, brand, newBrand: brand!=null && brand!==before};
   });
   G.settles.push({round:G.round, rows});
-  G.phase='settle'; G.ov='settle'; G.active=-1;
+  G.phase='settle'; G.ov='settle'; G.active=-1; G.setT=Date.now();
+  if(G.online && G.host) setTimeout(()=>{ if(G&&G.phase==='settle') render(); }, OFH_SET+100);
   render(); netSync(); sfx('fanfare'); haptic(30);
   setTimeout(()=>{ if(G && G.ov==='settle') confetti(); },300);
 }
 function startNextRound(){
   if(!G || G.phase!=='settle') return;
   if(G.online && !G.host) return;
+  if(G.online && G.setT && Date.now()-G.setT<OFH_SET) return;
   if(G.round>=G.rounds-1){ finishGame(); return; }
   sfx('click'); G.ov=null; G.round++; G.turn=0;
   if(G.mkts) applyMarket();
@@ -15346,6 +15371,7 @@ function settleOverlay(){
   const next = lastTerm ? `<div class="snext"><span class="label">FINAL</span><b>これで全期が終了！</b><span class="note">決算ボーナスと契約を足した合計で順位が決まります</span></div>`
     : `<div class="snext"><span class="label">NEXT</span><b>${termName(nx)}${termRange(nx)?' · '+termRange(nx):''}</b>${G.mkts?marketCard(G.mkts[nx],"big flip"):""}<span class="note">手札6枚と${FORE[G.cfg.fore].short}が復活。新しい極秘契約が配られます</span></div>`;
   const btn = G.online && !G.host ? `<p class="note">ホストが次へ進めます<span class="dots"><i></i><i></i><i></i></span></p>`
+    : G.online && G.setT && Date.now()-G.setT<OFH_SET ? `<button class="btn gold big" disabled>⏳ みんなが決算を見ています…</button>`
     : `<button class="btn gold big pulse" onclick="startNextRound()">${lastTerm?'最終結果へ':termName(nx)+'をはじめる'}</button>`;
   return `<div class="overlay settle"><div class="box">
     <span class="label">${termName(G.round)}${termRange(G.round)?' · '+termRange(G.round):''} 終了</span>
@@ -15535,6 +15561,12 @@ function guestCfg(st){
 }
 function guestApply(st){
   if(!NET.room || !st || typeof st.ph!=='string') return;
+  if(st.ph==='final') NET.finGo=false;
+  if(G && G.online && !G.host && G.phase==='final' && st.ph!=='final' && !NET.finGo){
+    const first=!NET.pendSt; NET.pendSt=st; NET.st=st;
+    if(!NET.pendT) NET.pendT=setTimeout(guestGoNext, OFH_AUTO);
+    if(first){ try{ sfx('click'); toast(st.ph==='lobby'?'ホストがロビーにもどりました':'ホストが次の試合を始めました'); }catch(e){} render(); }
+    return; }
   NET.st=st;
   if(st.ph==='lobby'){ if(G){ G=null; } S.screen='online'; render(); return; }
   if(!Array.isArray(st.ps) || !Array.isArray(st.shown) || !st.r) return;
@@ -15599,6 +15631,7 @@ function showEmote(peer,data){
 }
 function toast(t){ const el=document.getElementById('toast'); if(!el) return; el.textContent=t; el.classList.add('on'); clearTimeout(toast.tm); toast.tm=setTimeout(()=>el.classList.remove('on'),3200); }
 const BOOKS={
+  score:{file:'score-sheet.pdf', name:'AZAKEI_MARKET_score_sheet_A4.pdf', title:'紙の得点表（2試合ぶん）＋NEWS得点早見表', sub:'アプリなしで遊ぶときに。4ターンの点・使った産業のチェック欄・独占回数・🐋クジラ（2〜3人）の欄つき · A4 2ページ'},
   pack2:{file:'jiji-pack2.pdf', name:'AZAKEI_MARKET_jiji_pack2_A4.pdf', title:'追加シート：時事パック2（6枚）', sub:'物価高・半導体ラッシュ・人手不足・万博開催・新作ゲーム機・貿易ブーム＋あそびかた3枚 · A4 2ページ（おもて→うら） · クラシックEXで使えます'},
   machi:{file:'machi-cards-A4.pdf', name:'AZAKEI_MARKET_print_cards_A4.pdf', title:'印刷用カードセット（本番用）', sub:'産業カード・NEWSカード（クラシック／EX／歴史／未来）・うら面・得点表 · A4 24ページ · おもて→うら の順で 両面印刷OK · 63×88mm トンボつき'},
   classic:{file:'rulebook-classic.pdf', png:'rulebook-classic.png', pngName:'AZAKEI_MARKET_rulebook.png', name:'AZAKEI_MARKET_rulebook.pdf', md:'AZAKEI_MARKET_rulebook.md', title:'β4 ルールブック', sub:'クラシック · A4 11ページ · 大引けサプライズ・上級ルール入り'},
@@ -16037,7 +16070,7 @@ function leaguePanel(){
     ${done?`<div class="chalbig">リーグ優勝！</div><div class="lgchamp">👑 ${champ.map(i=>esc(L.names[i])).join('・')}</div>`:`<h3>リーグ順位</h3>`}
     ${leagueTable(G.lgAdd)}
     <div class="lgdots">${Array.from({length:LEAGUE_GAMES},(_,i)=>`<i class="${i<L.games?'on':''}">${i+1}</i>`).join('')}</div>
-    ${G.online&&!G.host?'':`<div class="row" style="justify-content:center">${done?`<button class="btn gold big" onclick="leagueReset();restartGame()">新しいリーグ</button>`:`<button class="btn gold big pulse" onclick="restartGame()">第${L.games+1}戦へ！</button>`}</div>`}</section>`;
+    ${G.online&&!G.host?'':`<div class="row" style="justify-content:center">${done?`<button class="btn gold big" onclick="leagueReset();restartGame()">新しいリーグ</button>`:(ofhLock()?`<button class="btn gold big" disabled>⏳ みんなが結果を見ています…</button>`:`<button class="btn gold big pulse" onclick="restartGame()">第${L.games+1}戦へ！</button>`)}</div>`}</section>`;
 }
 function carDots(car){ const its=[...car.children], c=car.scrollLeft+car.clientWidth/2; let k=0, best=1e9; its.forEach((it,i)=>{ const d=Math.abs(it.offsetLeft-car.offsetLeft+it.clientWidth/2-c); if(d<best){ best=d; k=i; } }); document.querySelectorAll('#todayDots i').forEach((d,i)=>d.classList.toggle('on',i===k)); }
 function carGo(i){ const car=document.getElementById('todayCar'), it=car&&car.children[i]; if(!it) return; sfx('click'); car.scrollTo({left:it.offsetLeft-car.offsetLeft-(car.clientWidth-it.clientWidth)/2, behavior:reduced()?'auto':'smooth'}); }
@@ -16997,7 +17030,7 @@ function setupSummary(){
   const mode={classic:'クラシック',history:'歴史モード',future:'未来編',ex:'クラシックEX',my:'マイNEWS',month:'今月のNEWS'}[S.mode]||'クラシック';
   const hc=S.seats.filter(s=>s.type==='human').length, cpu=S.seats.length-hc, d=DIFFS.find(x=>x[0]===diffNow());
   const who = hc>1 ? `${hc}人で回す${cpu?`＋CPU ${cpu}人`:''}` : `CPU ${cpu}人${S.autoDiff?`・おまかせ（${AUTO_LV[autoLv()][1]}）`:d?`・${d[1]}`:''}`;
-  return `${mode}・${S.len==="long"?"ロング":"ショート"} ／ ${who}${S.b4&&S.mode!=="history"&&S.mode!=="future"&&S.len!=="long"?(S.seats.length===2?" ／ 🆕β4＋🐋クジラ":" ／ 🆕β4")+(S.pwOn?"＋🃏":""):S.closeX?" ／ 🔔大引け2倍":""}`;
+  return `${mode}・${S.len==="long"?"ロング":"ショート"} ／ ${who}${S.b4&&S.mode!=="history"&&S.mode!=="future"&&S.len!=="long"?(S.seats.length<=3?" ／ 🆕β4＋🐋クジラ":" ／ 🆕β4")+(S.pwOn?"＋🃏":""):S.closeX?" ／ 🔔大引け2倍":""}`;
 }
 function helpCtx(){
   if(G){ if(G.phase==='final') return 'final'; if(G.phase==='reveal'||G.phase==='settle') return 'reveal'; return 'choose'; }
@@ -19971,6 +20004,7 @@ function gmStart(){
   const cfg=cfgFor(GM.mode==='month'?'month':'classic'); TURNS=4;
   GM.cfg=cfg; GM.deck=buildDeck(cfg,Math.random); GM.turn=0; GM.osp=null;
   GM.teams=Array.from({length:GM.n},(_,i)=>({name:mnSafe(GM.names[i]||'').trim().slice(0,10)||`${gu()}${i+1}`, a:GM.unit==='player'?'ABCDEF'[i]:GM_ANI[i], c:GM.unit==='player'?GM_SEAT[i]:GM_COL[i], hand:[0,1,2,3,4,5], score:0, uniq:0, pick:null, hist:[0]}));
+  GM.wh = GM.n<=3 && GM.whOn!==false ? {hand:[0,1,2,3,4,5], pick:null} : null;   /* 2〜3人のルール：🐋クジラ */
   GM.log=[]; S.prof[GM.unit==='player'?'gmP':'gmN']=(GM.names||[]).map(x=>mnSafe(x).slice(0,10)); S.prof.gmMc=GM.mc||''; GM.mcKey=''; saveProfile();
   sfx('select'); tcdWake(true); gmNews();
 }
@@ -20000,9 +20034,10 @@ function gmOpenUp(){
 }
 function gmResolve(){
   const C=GM.cfg, n=GM.deck[GM.turn], cnt=[0,0,0,0,0,0]; GM.teams.forEach(t=>cnt[t.pick]++);
+  if(GM.wh){ const w=gwhNext(n); GM.wh.pick=w; if(w!=null){ cnt[w]++; GM.wh.hand=GM.wh.hand.filter(c=>c!==w); } }
   const x2 = GM.b4 && gmFinal() ? 2 : 1;
   GM.last=GM.teams.map(t=>{ const b=C.table[n][t.pick], k=cnt[t.pick], v=gain(C,b,k)*x2; t.score+=v; if(k===1) t.uniq++; t.hand=t.hand.filter(c=>c!==t.pick); t.hist.push(t.score); return {c:t.pick,k,v}; });
-  GM.log.push({n, x2, res:GM.last.slice(), cnt:cnt.slice()});
+  GM.log.push({n, x2, res:GM.last.slice(), cnt:cnt.slice(), wh:GM.wh?GM.wh.pick:null});
   GM.cnt=cnt; GM.phase='reveal'; gsvSave(); sfx('open'); GM.gflNow=false; gflSfx(cnt); render(); scrollTo(0,0);
 }
 function gmNext(){ if(gmFinal() && !GM.hsjGo){ hsjDrum(); return; } if(gmFinal()){ GM.hsjGo=false; GM.phase='final'; gsvClear(); tbrRec(); sfx('fanfare'); setTimeout(()=>{ try{ confetti(); }catch(e){} },200); render(); scrollTo(0,0); return; } GM.turn++; gmNews(); }
@@ -20072,6 +20107,7 @@ function gmView(){
       <span class="label">NEWS</span><div class="gm-chips"><button class="${GM.mode==='classic'?'on':''}" onclick="gmSet('mode','classic')">クラシック</button><button class="${GM.mode==='month'?'on':''}" onclick="gmSet('mode','month')">今月のNEWS（${monthPack().mon}）</button></div>
       <span class="label">${GM.unit==='player'?'考える時間（タイマー）':'相談タイム'}</span><div class="gm-chips">${[0,30,60,90,120].map(v=>`<button class="${GM.talk===v?'on':''}" onclick="gmSet('talk',${v})">${v?v+'秒':'なし'}</button>`).join('')}</div>
       <label class="check" style="margin:8px 0"><input type="checkbox" ${GM.b4?'checked':''} onchange="gmSet('b4',this.checked)"> 最後は「大引けサプライズ」（NEWSを伏せて、点数2倍）</label>
+      ${GM.n<=3?`<label class="check gwh-set" style="margin:0 0 8px"><input type="checkbox" ${GM.whOn!==false?'checked':''} onchange="gmSet('whOn',this.checked)"><span>🐋 クジラを入れる（${gwhU(GM.n)}のときのルール）<small>毎ターン、いちばん点が高い産業に出すダミー。クジラと同じ産業は「被り」になるので、${gwhU(GM.n)}でも${gwhU(4)}のような読み合いになります</small></span></label>`:''}
       <button class="btn go huge" onclick="gmStart()">スタート！</button>
       ${GM.unit==='player'?'<p class="note">先物取引・投資家カードは、紙のルールどおりに遊んでください（アプリの点数には入りません）。</p>':''}<p class="note" style="${GM.unit==='player'?'display:none':''}">7チーム以上だと、同じ産業に集まりやすくなります。「みんなと被らない」読みがいっそう大事に。</p></section></div>`;
   const T=GM.teams, n=GM.deck[GM.turn];
@@ -20081,7 +20117,7 @@ function gmView(){
     const talk = GM.phase==='talk' ? `<div class="gm-timer"><div class="gm-ring" id="gm-ring" style="--p:100%"><b id="gm-t">${GM.talk}</b><small>秒</small></div><p>${GM.unit==='player'?'考えて、1枚選ぼう！ 相談・はったりも自由':'チームで相談！ どの産業を出す？'}</p><p class="gm-hint">💡 ${GM_HINT[(GM.turn*2+(GM.hidden?1:0))%GM_HINT.length]}</p><button class="btn gold big" onclick="gmInput()">相談おわり → 入力へ</button></div>`
       : GM.talk ? `<div class="row" style="justify-content:center;gap:8px"><button class="btn go huge" onclick="gmTalk()">⏱ ${GM.unit==='player'?'タイマー':'相談'}スタート（${GM.talk}秒）</button><button class="btn ghost" onclick="gmInput()">すぐ入力</button></div>`
       : `<div class="gm-timer"><p>${GM.hidden?'NEWSを伏せたまま':'みんな'}、産業カードを1枚、裏向きで出そう</p><button class="btn go huge" onclick="tcdRun(gmInput)">🎬 3・2・1… OPEN！</button><p class="tcd-tip">アプリの「OPEN！」の声で、全員いっせいに表向き！</p></div>`;
-    return `<div class="col gm">${top}${gmMC()}${paper}${talk}${gmFinal()&&GM.turn?lchPanel():''}${gmBoard()}${GM.turn?gmHands():''}</div>`;
+    return `<div class="col gm">${top}${gmMC()}${paper}${talk}${gwhPanel()}${gmFinal()&&GM.turn?lchPanel():''}${gmBoard()}${GM.turn?gmHands():''}</div>`;
   }
   if(GM.phase==='input'){
     const all=T.every(t=>t.pick!=null);
@@ -20092,8 +20128,8 @@ function gmView(){
   if(GM.phase==='announce'){ GM.hidden=null; const real=GM.deck[GM.turn];
     return `<div class="col gm">${top}${gmMC()}<section class="gm-news ann"><span class="gm-k"><i>🔔</i>15:30 大引け速報</span><b class="gm-h">${esc(gmNm(real))}！</b><p>${esc(gmDesc(real))}</p>${gmPayout(real)}</section><button class="btn go huge" onclick="gmResolve()">結果を見る（点数2倍）</button></div>`; }
   if(GM.phase==='reveal'){
-    const lanes=IND.map((d,c)=>{ const who=T.map((t,i)=>({t,i})).filter(x=>x.t.pick===c), k=who.length;
-      return `<div class="gm-lane${k===0?' empty':k===1?' mono':' hit'}" style="--c:var(--i${c});--d:${gflD(c)}ms"><div class="gm-lh">${svg(c,2.2)}${d}</div><div class="gm-lb">${who.map((x,j)=>`<span style="--tc:${x.t.c};--d:${gflD(c)+220+j*70}ms"><em><i class="gfl-a">${x.t.a}</i>${esc(x.t.name)}</em><b>${sgn(GM.last[x.i].v)}</b></span>`).join('')}</div><div class="gm-lf">${k===0?'—':k===1?'独占！':`${k}${gn()}で被り`}</div>${k===1?'<i class="gm-stamp">独占</i>':''}</div>`; }).join('');
+    const lanes=IND.map((d,c)=>{ const who=T.map((t,i)=>({t,i})).filter(x=>x.t.pick===c), wh=!!(GM.wh&&GM.wh.pick===c), k=who.length+(wh?1:0), mono=k===1&&who.length===1;
+      return `<div class="gm-lane${who.length===0?' empty':mono?' mono':' hit'}${wh?' gwh-lane':''}" style="--c:var(--i${c});--d:${gflD(c)}ms"><div class="gm-lh">${svg(c,2.2)}${d}</div><div class="gm-lb">${who.map((x,j)=>`<span style="--tc:${x.t.c};--d:${gflD(c)+220+j*70}ms"><em><i class="gfl-a">${x.t.a}</i>${esc(x.t.name)}</em><b>${sgn(GM.last[x.i].v)}</b></span>`).join('')}${wh?`<span class="gwh-s" style="--tc:#2a8fd6;--d:${gflD(c)+220+who.length*70}ms"><em><i class="gfl-a">🐋</i>クジラ</em><b>—</b></span>`:''}</div><div class="gm-lf">${who.length===0?(wh?'クジラだけ':'—'):mono?'独占！':wh&&who.length===1?'クジラと被り':`${k}${wh?'（🐋こみ）':gn()}で被り`}</div>${mono?'<i class="gm-stamp">独占</i>':''}</div>`; }).join('');
     return `<div class="col gm gm-rvl${GM.gflNow?' gm-now':''}" style="--gfl:${gflD(6)}ms">${top}${gmMC()}<div class="gfl-bar"><span>${GM.gflNow?'✅ ぜんぶ めくったよ':'🃏 1つずつ めくっているよ…'}</span>${GM.gflNow?'':'<button class="btn ghost" onclick="gflSkip()">すぐ見る ⏩</button>'}</div><section class="gm-news gm-mini"><b class="gm-h">${esc(gmNm(n))}</b>${GM.b4&&gmFinal()?'<span class="gm-x2">×2</span>':''}</section><div class="gm-lanes">${lanes}</div>${gmBoard()}${wykPanel(n)}
       <button class="btn gold huge" onclick="gmNext()">${gmFinal()?'最終結果へ':'次のターンへ'}</button></div>`;
   }
@@ -20811,7 +20847,7 @@ function finalView(){
       ${C.tiebreak?'<p class="note" style="text-align:center">同点は独占回数が多い人を上位にしています。</p>':''}
       <button class="dgx-open" onclick="digestOpen()"><i>▶</i><span><b>試合ダイジェスト</b><small>${totalTurns()}ターンを名場面つきでふり返る</small></span></button>
       ${G.kmT?`<button class="dgx-open km-open" onclick="kmOpenLast()"><i>📖</i><span><b>この試合が4コマまんがに！</b><small>ミオの4コマ 第${(S.prof.km||[]).slice(-1)[0]?.no||''}話を読む</small></span></button>`:''}
-      <div class="row" style="justify-content:center"><button class="btn big pb-btn" onclick="photoShoot()">📸 記念撮影</button>${myIndex()>=0?'<button class="btn cyan big" onclick="openResultCard()">画像カード</button><button class="btn big" onclick="shareResult()">テキストでシェア</button>':''}${G.online&&!G.host?'<span class="note">ホストの操作を待っています</span><button class="btn big" onclick="leaveRoom()">退出</button>':`<button class="btn gold big pulse" onclick="restartGame()">もう一戦！</button><button class="btn big" onclick="quit()">${G.online?'ロビーへ':'タイトルへ'}</button>`}</div></section>
+      <div class="row" style="justify-content:center"><button class="btn big pb-btn" onclick="photoShoot()">📸 記念撮影</button>${myIndex()>=0?'<button class="btn cyan big" onclick="openResultCard()">画像カード</button><button class="btn big" onclick="shareResult()">テキストでシェア</button>':''}${G.online&&!G.host?(NET.pendSt?`<button class="btn gold big pulse" onclick="guestGoNext()">▶ ${NET.pendSt.ph==='lobby'?'ロビーへ もどる':'次の試合へ'}</button><span class="note ofh-note">ホストが${NET.pendSt.ph==='lobby'?'ロビーにもどりました':'次の試合を始めました'}。結果を見終わったら どうぞ（${OFH_AUTO/1000}秒で自動で進みます）</span>`:'<span class="note">ホストの操作を待っています</span>')+'<button class="btn big" onclick="leaveRoom()">退出</button>':(G.online&&ofhLock()?`<button class="btn gold big" disabled>⏳ みんなが結果を見ています…</button>`:`<button class="btn gold big pulse" onclick="restartGame()">もう一戦！</button>`)+`<button class="btn big" onclick="quit()" ${G.online&&ofhLock()?'disabled':''}>${G.online?'ロビーへ':'タイトルへ'}</button>`}</div></section>
     ${prdNote()}${pcNewPanel()}${mcStripPanel()}${endTalk()}${mioFinal()}${autoDiffNote()}${bondUpPanel()}${cgUpPanel()}${mailFinPanel()}${townFinPanel()}${recBrokePanel()}${goalPanel()}${labWinPanel()}${G.partyGot?`<section class="trwin" style="--rc:#ff9ad9"><span class="rva">🎉</span><span><span class="label">PARTY</span><b>みんなで遊んだボーナス</b><span class="note">この端末に +${G.partyGot.coin}コイン・+${G.partyGot.xp}XP（みんなで${G.partyGot.n}回目）</span></span></section>`:''}${boardPanel()}${G.reward&&G.reward.wm&&G.reward.wm.cleared.length?`<section class="trwin" style="--rc:#a77bff"><span class="rva">📅</span><span><span class="label">WEEKLY MISSION</span><b>${G.reward.wm.cleared.map(esc).join('・')} 達成！</b><span class="note">週間ミッション +${G.reward.wm.coin}コイン</span></span></section>`:''}${G.reward&&G.reward.luck?`<section class="trwin" style="--rc:var(--i${G.reward.luck.ind})"><span class="rva">🍀</span><span><span class="label">LUCKY</span><b>ラッキー産業で独占！</b><span class="note">今日のラッキー産業「${IND[G.reward.luck.ind]}」で独占して +${G.reward.luck.coin}コイン</span></span></section>`:''}${seasonWin()}${G.reward&&G.reward.trb?`<section class="trwin" style="--rc:${CHARS[G.reward.trk].c}"><span class="rva">${chIc(CHARS[G.reward.trk])}</span><span><span class="label">TODAY'S RIVAL</span><b>${G.reward.trk}を撃破！</b><span class="note">今日のライバルボーナス +${G.reward.trb}コイン</span></span></section>`:''}
     ${rewardPanel()}
     ${rpyBtn()}${kmbPanel()}${groFin()}${mskFinPanel()}${chalPanel()}${ordPanel()}
@@ -20912,7 +20948,7 @@ function ruleList(){
     S.b4 ? '最後の4ターン目だけ、NEWSは全員が出したあとに発表。点数は2倍（大引け）' : S.closeX ? '最後のターン（大引け）だけ点数が2倍' : '最後のターンも、NEWSを見てから出す（β3ルール）',
     `合計がいちばん多い人の勝ち。${CFG.tiebreak?'同点は独占した回数が多い人が上':'同点は同順位'}`];
   const X=[];
-  if(S.b4 && S.seats.length===2) X.push('2人のときは🐋クジラが参加。毎ターンいちばん点が高い産業に出す（点数は数えない）。クジラと同じ産業は「被り」');
+  if(S.b4 && S.seats.length<=3) X.push('2〜3人のときは🐋クジラが参加。毎ターンいちばん点が高い産業に出す（点数は数えない）。クジラと同じ産業は「被り」');
   if(S.futOn || S.pwOn) X.push(`上級ルール「${FORE.futures.name}」（1回だけ）：${FORE.futures.desc}`);
   return `<div class="rules">${R.map((t,i)=>`<div class="rule"><span class="no">${i+1}</span><span>${t}</span></div>`).join('')}${X.map(t=>`<div class="rule adv"><span class="no">＋</span><span>${t}</span></div>`).join('')}</div>`;
 }
@@ -23210,7 +23246,8 @@ function rulesView(){
       ${scoreTable(true)}<p class="note">変更はこのブラウザに保存されます。変えたら「ラボ」で確かめられます。</p></section>`;
   if(tab==='book') body=`<section class="panel dlmain"><span class="dlmain-tag">🖨️ 本番の 印刷は これ</span><h3>印刷用カードセット（PDF）</h3><p class="note">実際に印刷して遊ぶカードです。おもて → そのうら の順に並んでいるので、そのまま「両面印刷」で刷れます（長辺とじ・短辺とじ どちらでも そろいます）。はじめに 1〜2ページ目だけ 試し刷りして、うら面の 5cm ものさしが ちょうど 5cm か（倍率は「実寸・100%」）、光に すかして おもての ＋ が 赤い ○ に 入るかを 確かめてから 全部 刷ると安心です。刷ったら、トンボ（角の線）に合わせて切ってください。カードと カードの あいだは 3mm あるので、1本ずつ 2回 切ります。</p>
       <div class="dlrow"><button class="dl dlmain-b" onclick="downloadBook('machi')"><span class="dlic">PDF</span><span><b>${BOOKS.machi.title}</b><span class="note">${BOOKS.machi.sub}</span></span></button></div>
-      <div class="dlrow"><button class="dl" onclick="downloadBook('pack2')"><span class="dlic">PDF</span><span><b>🆕 ${BOOKS.pack2.title}</b><span class="note">${BOOKS.pack2.sub}</span></span></button></div></section>
+      <div class="dlrow"><button class="dl" onclick="downloadBook('pack2')"><span class="dlic">PDF</span><span><b>🆕 ${BOOKS.pack2.title}</b><span class="note">${BOOKS.pack2.sub}</span></span></button></div>
+      <div class="dlrow"><button class="dl" onclick="downloadBook('score')"><span class="dlic">PDF</span><span><b>🆕 ${BOOKS.score.title}</b><span class="note">${BOOKS.score.sub}</span></span></button></div></section>
     <section class="panel"><h3>ルールブック（PDF）</h3><p class="note">印刷して遊べるPDFです。カードを手作りするときの得点表や、歴史モードの年表チェックシートも入っています。</p>
       <div class="dlrow">${['classic','history','long','future'].map(k=>`<button class="dl${k==='history'?' hist':k==='long'?' long':k==='future'?' fut':''}" onclick="downloadBook('${k}')"><span class="dlic">PDF</span><span><b${k==='history'?' style="font-family:var(--serif)"':''}>${BOOKS[k].title}</b><span class="note">${BOOKS[k].sub}</span></span></button>`).join('')}</div>
       <div class="row" style="gap:8px">${['classic','history','long','future'].map(k=>`<button class="btn" onclick="downloadPng('${k}')">${k==='classic'?'クラシック':k==='long'?'ロング版':k==='future'?'未来編':'歴史モード'}を画像（PNG）で保存</button>`).join('')}${['classic','history','long','future'].map(k=>`<a class="btn ghost" href="${BOOKS[k].file}" target="_blank" rel="noopener" style="text-decoration:none">${k==='classic'?'クラシック':k==='long'?'ロング版':k==='future'?'未来編':'歴史モード'}のPDFを開く</a>`).join('')}${['classic','history','long','future'].map(k=>`<button class="btn ghost" onclick="downloadMd('${k}')">${k==='classic'?'クラシック':k==='long'?'ロング版':k==='future'?'未来編':'歴史モード'}のテキスト版（.md）</button>`).join('')}</div>
