@@ -7733,6 +7733,42 @@ html.light .tmg-st p b{color:#b36b00}
 .gyc-rr>b{font-size:12px;white-space:nowrap}.gyc-rr .gyc-rn{min-width:0;display:block;text-align:left;font-size:11.5px}.gyc-rv.gyc-me .gyc-rr>span:not(.gyc-rn){min-width:26px}
 .gyc-my{display:flex;justify-content:center;min-width:34px}.gyc-my em{width:20px;height:20px;border-radius:50%;background:var(--c);display:grid;place-items:center;opacity:.55}.gyc-my em svg{width:13px;height:13px}.gyc-my em.hit{opacity:1;box-shadow:0 0 0 2.5px #a77bff,0 0 10px #a77bff}
 .yo-pan{margin:8px 0}.yo-me{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;padding:4px 12px 4px 8px;border-radius:99px;border:1px solid var(--line,#444);font-size:12.5px;font-weight:700}.yo-me i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center}.yo-me svg{width:14px;height:14px}.yo-me.hit{border-color:#a77bff;background:color-mix(in srgb,#a77bff 25%,transparent);animation:gycIn .5s .3s both}.yo-me.none{opacity:.6}
+.mode{position:relative;overflow:hidden}
+.mdz-art{display:flex;align-items:center;height:42px;margin:-2px 0 4px;border-radius:12px;position:relative;overflow:hidden;pointer-events:none}
+.mdz-c{justify-content:center;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.mdz-c i{width:22px;height:30px;border-radius:5px;background:var(--c);display:grid;place-items:center;margin:0 -3px;transform:rotate(calc(var(--k)*7deg)) translateY(calc(var(--k)*var(--k)*.9px));box-shadow:0 2px 4px rgb(0 0 0 / .3);transition:transform .35s cubic-bezier(.2,1.4,.4,1),margin .35s}
+.mdz-c i svg{width:14px;height:14px}
+.mode.on .mdz-c i,.mode:hover .mdz-c i{margin:0 1px;transform:rotate(calc(var(--k)*4deg)) translateY(-2px)}
+.mdz-h{justify-content:center;gap:6px;background:repeating-linear-gradient(90deg,#3a2a18 0 6px,#2a1c10 6px 12px) top/100% 5px no-repeat,repeating-linear-gradient(90deg,#3a2a18 0 6px,#2a1c10 6px 12px) bottom/100% 5px no-repeat,linear-gradient(#6b5235,#4a3822);color:#f3e2bf;font-family:var(--serif)}
+.mdz-h b{font-size:14px}.mdz-h i{font-style:normal;font-size:10px;opacity:.75}
+.mdz-f{justify-content:flex-end;padding-right:10px;background:linear-gradient(#071226,#0b2440)}
+.mdz-f i{position:absolute;inset:0;background:linear-gradient(transparent 0 48%,#7af0ff55 50%,transparent 52%) 0 0/100% 10px,linear-gradient(90deg,transparent 0 48%,#7af0ff44 50%,transparent 52%) 0 0/14px 100%;transform:perspective(60px) rotateX(38deg) scale(1.6);transform-origin:bottom;animation:mdzGrid 3s linear infinite}
+.mdz-f b{position:relative;font-family:var(--display);font-weight:400;font-size:20px;color:#bff8ff;text-shadow:0 0 8px #7af0ff,0 0 18px #2aa8ff}
+@keyframes mdzGrid{to{background-position:0 10px,0 0}}
+.mdz-x{justify-content:center;background:radial-gradient(circle at 30% 30%,#ffc83a33,transparent 60%),radial-gradient(circle at 70% 70%,#a77bff33,transparent 60%)}
+.mdz-x i{position:absolute;width:24px;height:32px;border-radius:5px;border:2px solid #fff;background:linear-gradient(135deg,#ffc83a,#ff5c9a 55%,#a77bff);left:calc(50% - 46px);top:5px;box-shadow:0 2px 5px rgb(0 0 0 / .35)}
+.mdz-x i:nth-child(2){transform:translateX(9px) rotate(8deg)}.mdz-x i:nth-child(3){transform:translateX(18px) rotate(16deg)}
+.mdz-x b{position:relative;margin-left:50px;font-family:var(--display);font-weight:400;font-size:18px;background:linear-gradient(90deg,#ffc83a,#ff5c9a,#a77bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mode.on .mdz-x i:nth-child(3){animation:mdzDeal 1.6s ease-in-out infinite}
+@keyframes mdzDeal{50%{transform:translateX(26px) rotate(24deg) translateY(-3px)}}
+.mdz-m{gap:8px;padding:0 6px;background:color-mix(in srgb,#ff9ad9 12%,transparent)}
+.mdz-cal{display:flex;flex-direction:column;width:38px;border-radius:6px;overflow:hidden;background:#fff;color:#1d1b2e;box-shadow:0 2px 4px rgb(0 0 0 / .3);text-align:center;line-height:1.1}
+.mdz-cal i{font-style:normal;background:#e8364a;color:#fff;font-size:10px;font-weight:800;padding:1px 0}.mdz-cal b{font-size:8.5px;padding:2px 0;font-family:var(--display);font-weight:400}
+.mdz-m em{font-style:normal;font-size:11.5px;font-weight:800;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mdz-y{gap:8px;padding:0 10px;background:repeating-linear-gradient(transparent 0 9px,#7aa8ff44 9px 10px),#fffdf3;color:#3a3550}
+.mdz-y b{font-size:12px;white-space:nowrap;font-family:var(--display);font-weight:400}.mdz-y i{font-style:normal;font-size:20px;display:inline-block}
+.mode.on .mdz-y i{animation:mdzPen 1.2s ease-in-out infinite}
+@keyframes mdzPen{25%{transform:translate(3px,-2px) rotate(-8deg)}75%{transform:translate(-2px,1px) rotate(6deg)}}
+.mode.on .mdz-art::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255 / .35) 50%,transparent 65%);transform:translateX(-120%);animation:mdzShine 2.8s .2s ease-in-out infinite}
+@keyframes mdzShine{40%,100%{transform:translateX(120%)}}
+.mdz-for{font-style:normal;align-self:flex-start;margin-top:4px;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--muted)}
+.mode.on .mdz-for{background:var(--gold);color:#1d1b2e}
+.mdz-peek{margin-top:10px;padding:10px 12px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--gold-t) 55%,transparent);background:color-mix(in srgb,var(--gold) 7%,transparent);display:flex;flex-direction:column;gap:6px;animation:mdzIn .35s both}
+@keyframes mdzIn{from{opacity:0;transform:translateY(-6px)}}
+.mdz-pl{font-size:12.5px;font-weight:800}
+.mdz-ch{display:flex;flex-wrap:wrap;gap:5px}.mdz-ch span{font-size:11.5px;padding:3px 9px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);animation:mdzIn .35s var(--d,0ms) both}.mdz-ch span b{color:var(--gold-t);margin-right:4px;font-family:var(--display);font-weight:400}
+.mdz-ch .mdz-more{background:transparent;border-style:dashed;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.mdz-f i,.mode.on .mdz-art::after,.mode.on .mdz-x i,.mode.on .mdz-y i,.mdz-peek,.mdz-ch span{animation:none}}
 .trcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 0% 50%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 55%),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 5px 0 var(--rail),inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,var(--line))}
 .trcard::after{content:"VS";position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-size:96px;color:color-mix(in srgb,var(--rc) 18%,transparent);pointer-events:none}
 .tr-ava{width:64px;height:64px;font-size:32px;animation:trbob 2.4s ease-in-out infinite}
@@ -15305,6 +15341,33 @@ function yomiVsBox(){ if(!G||!G.yomi||!G.ycnt||!G.last||G.phase!=='reveal') retu
   const mine = r ? (r.guess==null ? '<span class="yo-me none">あなたは予想しませんでした</span>' : `<span class="yo-me${r.yomi?' hit':''}">あなたの予想：<i style="background:var(--i${r.guess})">${svg(r.guess,1.4)}</i>${IND[r.guess]} ${r.yomi?'<b>的中 +1！</b>':'<b>はずれ</b>'}</span>`) : '';
   return `<section class="gyc-pan yo-pan"><div class="gyc-h"><i>🔮</i><span>${head}</span></div>${mine}${gycVs(cnt,G.last.map(x=>({y:x.guess})),'人')}</section>`; }
 function yomiRevPanel(){ if(!G||!G.yomi||!G.ylog||!G.ylog.length) return ''; return gycRevBox(G.ylog, myIndex()); }
+const MDZ={
+  classic:{f:'はじめてならここ', l:'NEWSを読んで、どの産業がもうかるか考える'},
+  history:{f:'社会がすきな人に', l:'日本の経済の本当の出来事を、年の順に体験'},
+  future:{f:'SFがすきな人に', l:'これから起きるかもしれない未来（架空の出来事）'},
+  ex:{f:'なれてきたら', l:'毎回ちがう組み合わせ。山札を読む力がつく'},
+  month:{f:'今のきせつで', l:'行事やきせつと、お店・会社のつながり'},
+  my:{f:'先生・自由研究に', l:'自分で考えたNEWSで「なぜ上がる？」を作る'}};
+const mdzFor = k => `<i class="mdz-for">${MDZ[k].f}</i>`;
+function mdzArt(k){
+  if(k==='classic') return `<span class="mdz-art mdz-c" aria-hidden="true">${[0,1,2,3,4,5].map(c=>`<i style="--c:var(--i${c});--k:${c-2.5}">${svg(c,1.3)}</i>`).join('')}</span>`;
+  if(k==='history') return `<span class="mdz-art mdz-h" aria-hidden="true"><b>${HIST[0]?HIST[0].y:1964}</b><i>→</i><b>${(ERAS.all&&ERAS.all.ids.length?HIST[ERAS.all.ids[ERAS.all.ids.length-1]].y:2022)}</b></span>`;
+  if(k==='future') return `<span class="mdz-art mdz-f" aria-hidden="true"><i></i><b>2060</b></span>`;
+  if(k==='ex') return `<span class="mdz-art mdz-x" aria-hidden="true"><i></i><i></i><i></i><b>×24</b></span>`;
+  if(k==='month'){ const m=monthPack(); return `<span class="mdz-art mdz-m" aria-hidden="true"><span class="mdz-cal"><i>${esc(String(m.mon))}</i><b>NEWS</b></span><em>${esc(m.theme||'')}</em></span>`; }
+  return `<span class="mdz-art mdz-y" aria-hidden="true"><i>✏️</i><b>なぜ上がる？</b></span>`;
+}
+function mdzPeek(){
+  const k=S.mode; if(!MDZ[k]) return ''; let it=[], more=0;
+  try{
+    if(k==='history'||k==='future'){ const ids=(k==='future'?ERAS.future:(ERAS[S.era]||ERAS.all)).ids; it=ids.slice(0,4).map(i=>`<b>${HIST[i].y}</b>${esc(HIST[i].n)}`); more=ids.length-it.length; }
+    else if(k==='ex'){ it=ALL_NEWS.slice(6).filter((x,i)=>i%5===2).slice(0,4).map(esc); more=ALL_NEWS.length-it.length; }
+    else { const c=cfgFor(k,S.era); if(c&&c.names){ const n=k==='classic'?c.names.slice(0,6):c.names.slice(0,TURNS); it=n.slice(0,4).map(x=>esc(x)); more=n.length-it.length; } }
+  }catch(e){ it=[]; }
+  if(k==='my'&&myNewsN()<TURNS) return `<div class="mdz-peek"><span class="mdz-pl">✏️ ${MDZ[k].l}</span><span class="note">NEWSを${TURNS}つ作ると遊べます（いま ${myNewsN()}つ）</span></div>`;
+  if(!it.length) return '';
+  return `<div class="mdz-peek" data-k="${k}"><span class="mdz-pl">💡 ${MDZ[k].l}</span><div class="mdz-ch">${it.map((x,j)=>`<span style="--d:${j*60}ms">${x}</span>`).join('')}${more>0?`<span class="mdz-more" style="--d:${it.length*60}ms">ほか ${more}</span>`:''}</div></div>`;
+}
 function revealFx(){
   try{ voReact(); }catch(e){}
   const fast=reduced();
@@ -21063,13 +21126,13 @@ function playView(){
       <div class="row spread"><h2 class="ttl">あそぶ</h2><button class="btn ghost icon" onclick="go('chal')">★ チャレンジ</button></div>
       <div class="step"><span class="sn">1</span><b>モード</b></div>
       <div class="modes" role="group" aria-label="ゲームモード">
-        <button class="mode${S.mode==='classic'?' on':''}" onclick="S.mode='classic';sfx('click');render()"><b>クラシック</b><span class="note">6つのNEWSがランダムな順番で</span></button>
-        <button class="mode hist${S.mode==='history'?' on':''}" onclick="S.mode='history';sfx('click');render()"><b style="font-family:var(--serif)">歴史モード</b><span class="note">実際の出来事が年代順に起きる</span></button>
-        <button class="mode fut${S.mode==='future'?' on':''}" onclick="S.mode='future';sfx('click');render()"><b class="futb">未来編</b><span class="note">2027→2060 の未来シナリオ</span></button>
-        <button class="mode ex${S.mode==='ex'?' on':''}" onclick="S.mode='ex';sfx('click');render()"><b>クラシックEX</b><span class="note">24種のNEWSから毎回ちがう6種</span></button>
-        <button class="mode month${S.mode==='month'?' on':''}" onclick="S.mode='month';sfx('click');render()"><span class="newtag">${monthPack().mon}</span><b>今月のNEWS</b><span class="note">${monthPack().theme}の6枚。毎月入れかわる</span></button>
-        <button class="mode my${S.mode==='my'?' on':''}" onclick="pickMyNews()"><span class="newtag">NEW</span><b>マイNEWS ✏️</b><span class="note">${myNewsN()>=TURNS?`自分で作った${myNewsN()}つのNEWSで遊ぶ`:'自分でNEWSを作って遊ぶ'}</span></button>
-      </div>${S.mode==='my'?`<button class="btn ghost" onclick="openSheet('mynews')">✏️ マイNEWSを編集する（${myNewsN()}/6）</button>`:''}${S.len==='long'&&S.mode==='history'?'':eraSel}
+        <button class="mode${S.mode==='classic'?' on':''}" onclick="S.mode='classic';sfx('click');render()">${mdzArt('classic')}<b>クラシック</b><span class="note">6つのNEWSがランダムな順番で</span>${mdzFor('classic')}</button>
+        <button class="mode hist${S.mode==='history'?' on':''}" onclick="S.mode='history';sfx('click');render()">${mdzArt('history')}<b style="font-family:var(--serif)">歴史モード</b><span class="note">実際の出来事が年代順に起きる</span>${mdzFor('history')}</button>
+        <button class="mode fut${S.mode==='future'?' on':''}" onclick="S.mode='future';sfx('click');render()">${mdzArt('future')}<b class="futb">未来編</b><span class="note">2027→2060 の未来シナリオ</span>${mdzFor('future')}</button>
+        <button class="mode ex${S.mode==='ex'?' on':''}" onclick="S.mode='ex';sfx('click');render()">${mdzArt('ex')}<b>クラシックEX</b><span class="note">24種のNEWSから毎回ちがう6種</span>${mdzFor('ex')}</button>
+        <button class="mode month${S.mode==='month'?' on':''}" onclick="S.mode='month';sfx('click');render()">${mdzArt("month")}<b>今月のNEWS</b><span class="note">${monthPack().theme}の6枚。毎月入れかわる</span>${mdzFor('month')}</button>
+        <button class="mode my${S.mode==='my'?' on':''}" onclick="pickMyNews()">${mdzArt("my")}<b>マイNEWS</b><span class="note">${myNewsN()>=TURNS?`自分で作った${myNewsN()}つのNEWSで遊ぶ`:'自分でNEWSを作って遊ぶ'}</span>${mdzFor('my')}</button>
+      </div>${mdzPeek()}${S.mode==='my'?`<button class="btn ghost" onclick="openSheet('mynews')">✏️ マイNEWSを編集する（${myNewsN()}/6）</button>`:''}${S.len==='long'&&S.mode==='history'?'':eraSel}
       <div class="lens" role="group" aria-label="ゲームの長さ">
         <button class="len${S.len!=='long'?' on':''}" onclick="setLen('short')"><span class="lt">SHORT</span><b>ショート</b><span class="note">${CFG.turns||4}ターン · 5分 · 文化祭向け</span></button>
         <button class="len long${S.len==='long'?' on':''}" onclick="setLen('long')"><span class="lt">LONG</span><b>ロング版</b><span class="note">${S.mode==='future'?'12ターン · 2期 · 2027→2060 全部':S.mode==='history'?'12ターン · 2期 · 1964→2022 全部':'18ターン · 3期 · じっくり'}</span></button>
